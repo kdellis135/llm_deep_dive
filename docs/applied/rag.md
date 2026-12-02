@@ -15,6 +15,8 @@ description: "How RAG works: contrastive embedding training, BM25, dense retriev
     - S. Robertson & H. Zaragoza, [The Probabilistic Relevance Framework: BM25 and Beyond](https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf) (2009).
     - C. Manning, P. Raghavan, H. Schütze, [*Introduction to Information Retrieval*](https://nlp.stanford.edu/IR-book/) (free online), the classic textbook.
 
+    **MIT lectures:** 15.773 [LLMs and RAG](https://www.youtube.com/watch?v=KGDe1QvfKJ8) · 6.7960 [L12 Similarity-based representation learning](https://www.youtube.com/watch?v=yUh1fEGGdl4).
+
 ---
 
 ## 26.1 Why retrieve?

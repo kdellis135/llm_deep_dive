@@ -16,6 +16,8 @@ description: "Why gradients vanish or explode, Xavier and Kaiming initialization
 
     Reading: Karpathy, [A Recipe for Training Neural Networks](http://karpathy.github.io/2019/04/25/recipe/) (2019). S. Prince, [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/), Ch. 7 (initialization) and Ch. 11 (residual networks).
 
+    **MIT lectures:** 6.7960 [L02 How to train a neural net](https://www.youtube.com/watch?v=vidCX_dMCu0) · [L06 Generalization](https://www.youtube.com/watch?v=EiO8BBa-xdc) · [L09 Hacker's guide to deep learning](https://www.youtube.com/watch?v=DC2Hw9DiLCg).
+
 ---
 
 ## 8.1 Vanishing and exploding gradients

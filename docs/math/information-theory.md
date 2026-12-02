@@ -32,6 +32,8 @@ description: "Why information is -log p, entropy, the source-coding theorem (com
 
     Reading: T. Cover & J. Thomas, *Elements of Information Theory*, Ch. 2 and 5 (the standard text). D. MacKay, [*Information Theory, Inference, and Learning Algorithms*](https://www.inference.org.uk/itprnn/book.html) (free), Ch. 2, 4–6. MacKay's [lecture videos](https://www.inference.org.uk/itprnn_lectures/) are excellent.
 
+    **The full course:** [Advanced Math, Properly · Phase 8 · Information Theory](https://kdellis135.github.io/advanced_math/information-theory/), with every lesson paired to its MIT lectures.
+
 ---
 
 ## Roadmap

@@ -12,6 +12,8 @@ description: "Power laws on log-log plots, Kaplan scaling laws, the Chinchilla c
 !!! watch "Read"
     J. Kaplan et al., [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361) (2020) and J. Hoffmann et al., [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) (Chinchilla, 2022), the two foundational papers. Karpathy's [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) (1 h) gives the big-picture view of scaling. Stanford [CS336](https://stanford-cs336.github.io/) has two full lectures on scaling laws.
 
+    **MIT lectures:** 6.7960 [L20 Scaling laws](https://www.youtube.com/watch?v=7hbf4klU3ks) · [L07 Scaling rules for optimization](https://www.youtube.com/watch?v=VcGPE4s_oNw).
+
 ---
 
 ## 17.1 Power laws

@@ -76,6 +76,20 @@ flowchart LR
 4. **Watch the linked videos** when a concept doesn't click. They're placed where they add the most.
 5. **Do the exercises.** Each chapter ends with exercises, and the solutions are collapsible.
 
+## Study it alongside MIT courses
+
+Each chapter's **Watch** box links the matching MIT OpenCourseWare lectures. To go deeper, take the full courses in this order:
+
+| This site | Study alongside | Videos |
+|---|---|---|
+| **Part I** · Math | [Advanced Math, Properly](https://kdellis135.github.io/advanced_math/), the full math course this Part condenses, with every lesson paired to MIT 18.01, 18.06, 18.065, 18.02, 18.05 and 6.041 ([week-by-week plan](https://kdellis135.github.io/advanced_math/start/roadmap/#the-study-plan-week-by-week)) | in each lesson |
+| **Part II** · Neural networks | [MIT 6.036 Intro to Machine Learning](https://ocw.mit.edu/courses/6-036-introduction-to-machine-learning-fall-2020/), with the [official notes](https://introml.mit.edu/notes/) | [playlist](https://www.youtube.com/playlist?list=PLxC_ffO4q_rW0bqQB80_vcQB09HOA3ClV) |
+| **Part III** and **VII** · Transformers, RAG, fine-tuning | [MIT 15.773 Hands-On Deep Learning](https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/) | [playlist](https://www.youtube.com/playlist?list=PLUl4u3cNGP60YyhMjYmXuVmX562QcClSp) |
+| **Parts III–VI** · Why it works: generalization, scaling laws, language models | [MIT 6.7960 Deep Learning](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/) (graduate) | [playlist](https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8) |
+| **Parts III–V** · Build it all | Stanford [CS336 Language Modeling from Scratch](https://stanford-cs336.github.io/), the capstone | [playlist](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) |
+
+At 8–10 hours a week, the math takes about 12 months and the three MIT ML courses about 6 more. Andrej Karpathy's [*Neural Networks: Zero to Hero*](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) runs alongside Parts II–III.
+
 !!! llm "The one-sentence summary of an LLM"
     An LLM is a function $p_\theta(x_{t} \mid x_{<t})$, a **Transformer** with parameters $\theta$, trained by **gradient descent** to minimize the **cross-entropy** of predicting the next **token** on trillions of tokens of text, then **post-trained** with supervised examples and **reinforcement learning** to be a helpful, honest, harmless assistant, and finally **sampled** one token at a time at inference.
 

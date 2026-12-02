@@ -29,6 +29,8 @@ description: "Probability for LLMs from coin flips up: the chain rule of probabi
     - 3Blue1Brown: [Bayes' theorem, the geometry of changing beliefs](https://www.youtube.com/watch?v=HZGCoVF3YvM) · [But what is the Central Limit Theorem?](https://www.youtube.com/watch?v=zeJD6dqJ5lo)
     - Joe Blitzstein, [Harvard Stat 110: Probability](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo), the gold-standard full course ([course site & free book](https://projects.iq.harvard.edu/stat110)).
 
+    **MIT lectures:** 6.041 [full lectures (Tsitsiklis)](https://www.youtube.com/playlist?list=PLUl4u3cNGP61MdtwGTqZA0MreSaDybji8) · [L19 Law of large numbers](https://www.youtube.com/watch?v=3eiio3Tw7UQ) · [L20 Central limit theorem](https://www.youtube.com/watch?v=Tx7zzD4aeiA) · [L21 Bayesian inference](https://www.youtube.com/watch?v=1jDBM9UM9xk). **The full course:** [Advanced Math, Properly · Phases 5–6 · Probability and Statistics](https://kdellis135.github.io/advanced_math/probability/), with every lesson paired to its MIT lectures.
+
 ---
 
 ## Roadmap

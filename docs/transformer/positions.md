@@ -16,6 +16,8 @@ description: "Token embeddings and weight tying, why attention needs positions, 
 
     Reading: EleutherAI, [Rotary Embeddings: A Relative Revolution](https://blog.eleuther.ai/rotary-embeddings/) (2021). J. Su et al., [RoFormer](https://arxiv.org/abs/2104.09864) (2021).
 
+    **MIT lectures:** 15.773 [Embeddings](https://www.youtube.com/watch?v=LqFc0z-pQTg).
+
 ---
 
 ## 11.1 Token embeddings

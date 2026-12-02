@@ -16,6 +16,8 @@ description: "Backpropagation from first principles: computation graphs, reverse
 
     Then: Karpathy, [Building makemore Part 4: Becoming a Backprop Ninja](https://www.youtube.com/watch?v=q8SA3rM6ckI) (manual backprop through a whole MLP with BatchNorm). 3Blue1Brown, [Backpropagation, intuitively](https://www.youtube.com/watch?v=Ilg3gGewQ5U) and [Backpropagation calculus](https://www.youtube.com/watch?v=tIeHLnjs5U8). Reading: Karpathy, [Yes you should understand backprop](https://karpathy.medium.com/yes-you-should-understand-backprop-e2f06eab496b). Stanford [CS231n notes on backprop](https://cs231n.github.io/optimization-2/).
 
+    **MIT lectures:** 6.036 [L06 Neural networks](https://www.youtube.com/watch?v=N0uGnAfXUes) · 18.065 [L27 Backpropagation](https://www.youtube.com/watch?v=lZrIPRnoGQQ) · 15.773 [Training deep NNs](https://www.youtube.com/watch?v=3Lr8nVUDCpk).
+
 ---
 
 ## 7.1 Computation graphs

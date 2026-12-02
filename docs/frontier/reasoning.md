@@ -15,6 +15,8 @@ description: "Why chain-of-thought helps, test-time compute scaling, reinforceme
     - Karpathy's [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI) has an extended section on RL and "thinking" models.
     - N. Lambert, [*RLHF book*](https://rlhfbook.com/), chapters on reasoning and RLVR.
 
+    **MIT lectures:** 6.7960 [L24 Inference methods (test-time compute)](https://www.youtube.com/watch?v=mbgFTqKxR7A).
+
 ---
 
 ## 22.1 Chain of thought

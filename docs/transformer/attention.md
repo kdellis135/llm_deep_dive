@@ -16,6 +16,8 @@ description: "Scaled dot-product attention with exact shapes, why scores are div
 
     Then Andrej Karpathy, [Let's build GPT: from scratch, in code, spelled out](https://www.youtube.com/watch?v=kCc8FmEb1nY): the section "the mathematical trick in self-attention" builds attention from a running average, exactly as in §12.1. Reading: J. Alammar, [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/); L. Weng, [Attention? Attention!](https://lilianweng.github.io/posts/2018-06-24-attention/). Interactive: [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) and B. Bycroft's [LLM Visualization](https://bbycroft.net/llm).
 
+    **MIT lectures:** 15.773 [Transformers I](https://www.youtube.com/watch?v=IeF7aATDaw4) · 6.7960 [L08 Transformers](https://www.youtube.com/watch?v=Q1HOKrNeh2M).
+
 ---
 
 ## 12.1 From averaging to attention

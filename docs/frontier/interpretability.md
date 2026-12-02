@@ -15,6 +15,8 @@ description: "Linear probes, superposition, sparse autoencoders with a working i
     - 3Blue1Brown, [How might LLMs store facts](https://www.youtube.com/watch?v=9-Jl0dxWQs8), which ends with superposition.
     - N. Nanda, [A Comprehensive Mechanistic Interpretability Explainer & Glossary](https://www.neelnanda.io/mechanistic-interpretability/glossary), and the [ARENA](https://arena-chapter1-transformer-interp.streamlit.app/) course for hands-on exercises.
 
+    **MIT lectures:** 6.7960 [L11 Representation learning](https://www.youtube.com/watch?v=QxOzQRtd440) · [L13 Architectural bias on representations](https://www.youtube.com/watch?v=-eC0-5mXHQg).
+
 ---
 
 ## 24.1 Three levels of understanding

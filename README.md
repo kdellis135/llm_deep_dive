@@ -6,6 +6,8 @@
 
 A structured, 29-chapter path from linear algebra and the chain rule to Transformers, scaling laws, efficient inference, RLHF/DPO/GRPO, reasoning models, interpretability, and building production applications with RAG, agents and the Claude API. Every key formula is derived step by step, every major component is implemented in tested Python, and each chapter links the best videos (Karpathy, 3Blue1Brown, and others) and primary papers.
 
+Each chapter also links its matching MIT OpenCourseWare lectures (6.036, 15.773, 6.7960, 18.065), and the home page lays out the MIT courses to study alongside each Part. For the full math behind Part I, see the companion site [Advanced Math, Properly](https://kdellis135.github.io/advanced_math/).
+
 | Part | Chapters |
 |---|---|
 | Start here | Setup & study method, Notation |

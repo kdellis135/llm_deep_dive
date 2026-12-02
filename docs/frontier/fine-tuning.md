@@ -14,6 +14,8 @@ description: "When to fine-tune vs prompt or retrieve, the memory cost of full f
     - S. Raschka, [Practical Tips for Finetuning LLMs Using LoRA](https://magazine.sebastianraschka.com/p/practical-tips-for-finetuning-llms) (2023), with hundreds of controlled experiments.
     - Hugging Face [PEFT](https://huggingface.co/docs/peft) and [TRL](https://huggingface.co/docs/trl) documentation.
 
+    **MIT lectures:** 15.773 [Parameter-efficient fine-tuning](https://www.youtube.com/watch?v=d-tngNnaG4U) · 6.7960 [L18 Transfer learning I](https://www.youtube.com/watch?v=tNfuZ9Imt3M) · [L19 Transfer learning II](https://www.youtube.com/watch?v=RUdQMHV-7KM).
+
 ---
 
 ## 23.1 Should you fine-tune?

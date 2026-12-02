@@ -16,6 +16,8 @@ description: "Anatomy of a pre-norm decoder block, the feed-forward network and 
 
     3Blue1Brown, [How might LLMs store facts](https://www.youtube.com/watch?v=9-Jl0dxWQs8) (Deep Learning Ch. 7), on the MLP half of the block. Brendan Bycroft's [LLM Visualization](https://bbycroft.net/llm) shows every tensor of a GPT block in 3-D.
 
+    **MIT lectures:** 15.773 [Transformers II](https://www.youtube.com/watch?v=v-lHsawHyaI) · 6.7960 [L08 Transformers](https://www.youtube.com/watch?v=Q1HOKrNeh2M).
+
 ---
 
 ## 13.1 Anatomy of a block

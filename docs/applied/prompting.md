@@ -16,6 +16,8 @@ description: "What a prompt does mechanically, in-context learning as Bayesian i
 
     Anthropic, [AI prompt engineering: a deep dive](https://www.youtube.com/watch?v=T9aRN5JkmL8) (a roundtable of Anthropic's prompt engineers). Reading: Anthropic's [prompt engineering guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) and [interactive tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial); Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (2025).
 
+    **MIT lectures:** 6.7960 [L21 Language models (prompting, chain-of-thought)](https://www.youtube.com/watch?v=9GWd3SAWLbA).
+
 ---
 
 ## 25.1 What a prompt does

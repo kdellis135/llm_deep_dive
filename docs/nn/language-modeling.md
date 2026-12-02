@@ -16,6 +16,8 @@ description: "What a language model is: the autoregressive factorization, n-gram
 
     Reading: D. Jurafsky & J. H. Martin, [*Speech and Language Processing*](https://web.stanford.edu/~jurafsky/slp3/) (3rd ed. draft), Ch. 3 (n-grams), Ch. 6 (embeddings), Ch. 8 (RNNs). C. Olah, [Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/). A. Karpathy, [The Unreasonable Effectiveness of Recurrent Neural Networks](http://karpathy.github.io/2015/05/21/rnn-effectiveness/).
 
+    **MIT lectures:** 6.036 [L11 Recurrent neural networks](https://www.youtube.com/watch?v=JZ0WVuk4mt8) · 6.7960 [L10 Memory and sequence modeling](https://www.youtube.com/watch?v=IiHknRHA-Gk).
+
 ---
 
 ## 9.1 What a language model is

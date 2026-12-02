@@ -16,6 +16,8 @@ description: "From base model to assistant: SFT with loss masking, Bradley-Terry
 
     Reading: N. Lambert, [*Reinforcement Learning from Human Feedback*](https://rlhfbook.com/) (free online book, 2025). L. Ouyang et al., [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) (InstructGPT, 2022). R. Rafailov et al., [Direct Preference Optimization](https://arxiv.org/abs/2305.18290) (2023). Y. Bai et al., [Constitutional AI](https://arxiv.org/abs/2212.08073) (Anthropic, 2022).
 
+    **MIT lectures:** 6.036 [L10 Reinforcement learning](https://www.youtube.com/watch?v=Ir93m9OmOHo) · 6.7960 [L21 Language models (instruction tuning)](https://www.youtube.com/watch?v=9GWd3SAWLbA).
+
 ---
 
 ## 21.1 From base model to assistant

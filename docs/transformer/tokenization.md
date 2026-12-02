@@ -16,6 +16,8 @@ description: "Why LLMs use subword tokens: Unicode and UTF-8, byte-pair encoding
 
     Play: [Tiktokenizer](https://tiktokenizer.vercel.app/) shows how real tokenizers split any text you type.
 
+    **MIT lectures:** 15.773 [Text vectorization](https://www.youtube.com/watch?v=duBLxHjaecQ).
+
 ---
 
 ## 10.1 Characters, words or subwords?

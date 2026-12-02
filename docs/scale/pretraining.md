@@ -16,6 +16,8 @@ description: "The end-to-end LLM pretraining pipeline: web data cleaning, MinHas
 
     Reading: Hugging Face, [FineWeb: decanting the web for the finest text data at scale](https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1) (2024). The [Llama 3 paper](https://arxiv.org/abs/2407.21783) §3 (pretraining data and recipe) is the most detailed public account of a frontier-scale run. Stanford [CS336: Language Modeling from Scratch](https://stanford-cs336.github.io/) covers this whole Part with lecture videos.
 
+    **MIT lectures:** 15.773 [Self-supervised learning](https://www.youtube.com/watch?v=v-lHsawHyaI) · 6.7960 [L21 Language models](https://www.youtube.com/watch?v=9GWd3SAWLbA).
+
 ---
 
 ## 15.1 The pipeline

@@ -16,6 +16,8 @@ description: "A complete ~200-line GPT-2 implementation with the shape of every 
 
     Code: [nanoGPT](https://github.com/karpathy/nanoGPT), [build-nanogpt](https://github.com/karpathy/build-nanogpt), [llm.c](https://github.com/karpathy/llm.c), [nanochat](https://github.com/karpathy/nanochat). Our [`code/gpt.py`](https://github.com/kdellis135/llm_deep_dive/blob/main/code/gpt.py) follows nanoGPT's structure and naming so you can read both side by side.
 
+    **MIT lectures:** 15.773 [LLMs and RAG](https://www.youtube.com/watch?v=KGDe1QvfKJ8) · 6.7960 [L21 Language models](https://www.youtube.com/watch?v=9GWd3SAWLbA).
+
 ---
 
 ## 14.1 The forward pass, tensor by tensor

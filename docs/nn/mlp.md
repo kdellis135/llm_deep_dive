@@ -16,6 +16,8 @@ description: "The artificial neuron, every activation function used in LLMs (ReL
 
     Then play with the [TensorFlow Playground](https://playground.tensorflow.org/): train tiny MLPs in your browser and watch each neuron's decision boundary form. M. Nielsen, [*Neural Networks and Deep Learning*, Ch. 4](http://neuralnetworksanddeeplearning.com/chap4.html), has an interactive visual proof of universality.
 
+    **MIT lectures:** 6.036 [L06 Neural networks](https://www.youtube.com/watch?v=N0uGnAfXUes) · 6.7960 [L01 Introduction](https://www.youtube.com/watch?v=6FkRvTtUc-o) · [L03 Approximation theory](https://www.youtube.com/watch?v=ySaoWrv3T_Q) · 15.773 [Intro to neural networks](https://www.youtube.com/watch?v=kyQ0CRkYhy4).
+
 ---
 
 ## 6.1 One neuron: linear and logistic regression

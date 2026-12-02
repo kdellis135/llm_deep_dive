@@ -102,3 +102,5 @@ The site uses the same colored boxes everywhere:
 ## 5. A note on the math prerequisites
 
 You need high-school algebra and the willingness to read notation slowly. Part I rebuilds everything else. If a symbol is ever unclear, the [Notation](notation.md) page and the [Glossary](../appendix/glossary.md) define it once for the whole site.
+
+Part I is a condensed version of the math. If you want the full treatment, with proofs at a slower pace and MIT lecture videos for every lesson, work through [Advanced Math, Properly](https://kdellis135.github.io/advanced_math/) first, or alongside. Its Phases 1–8 cover everything this site uses; Phases 9–10 are optional.

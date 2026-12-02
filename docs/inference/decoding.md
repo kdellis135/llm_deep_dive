@@ -12,6 +12,8 @@ description: "Greedy and beam search, why the most likely text is bad text, temp
 !!! watch "Read & watch"
     A. Holtzman et al., [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751) (ICLR 2020), the paper behind nucleus sampling. Hugging Face, [How to generate text](https://huggingface.co/blog/how-to-generate). Karpathy's [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI) covers inference as sampling ("the model is a token tumbler").
 
+    **MIT lectures:** 6.7960 [L24 Inference methods](https://www.youtube.com/watch?v=mbgFTqKxR7A).
+
 ---
 
 ## 18.1 The generation loop
