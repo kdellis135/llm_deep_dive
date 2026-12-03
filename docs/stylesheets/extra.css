@@ -107,3 +107,60 @@ mjx-container[display="true"] { margin: 1.1em 0 !important; }
 .md-nav--primary .md-nav--secondary .md-nav .md-nav__link { font-size: .9em; color: var(--md-default-fg-color--light); }
 /* Guide line on the left of the section list */
 .md-nav--primary .md-nav--secondary > .md-nav__list { border-left: 2px solid var(--md-default-fg-color--lightest); margin-left: .6rem; }
+
+/* ---------- Math in Depth section ---------- */
+/* "Where this shows up" boxes */
+:root {
+  --icon-ml: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 4h12v2h2v2h-2v3h2v2h-2v3h2v2h-2v2H6v-2H4v-2h2v-3H4v-2h2V8H4V6h2zm2 4v8h8V8zm2 2h4v4h-4z"/></svg>');
+}
+.md-typeset .admonition.ml, .md-typeset details.ml { border-color: #12a37f; }
+.md-typeset .ml > .admonition-title, .md-typeset .ml > summary { background-color: rgba(18,163,127,.1); }
+.md-typeset .ml > .admonition-title::before, .md-typeset .ml > summary::before { background-color: #12a37f; -webkit-mask-image: var(--icon-ml); mask-image: var(--icon-ml); }
+
+/* Lesson header strip (phase, time, prerequisites, MIT lectures) */
+.md-typeset .lesson-meta {
+  display: flex; flex-wrap: wrap; gap: .4rem 1.2rem;
+  padding: .6rem .9rem; margin: 0 0 1.4rem;
+  border-radius: .4rem;
+  background: var(--md-code-bg-color);
+  font-size: .75rem; color: var(--md-default-fg-color--light);
+}
+.md-typeset .lesson-meta p { margin: 0; }
+.md-typeset .lesson-meta p + p { flex-basis: 100%; }
+
+/* Interactive figures (javascripts/viz.js) */
+.md-typeset .viz {
+  margin: 1.4rem 0; padding: .8rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .5rem;
+  background: var(--md-default-bg-color);
+}
+.viz canvas { display: block; width: 100%; touch-action: none; border-radius: .3rem; }
+.viz .viz-title { font-weight: 700; font-size: .8rem; margin-bottom: .4rem; }
+.viz .viz-controls { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: .6rem; font-size: .72rem; align-items: center; }
+.viz .viz-controls label { display: inline-flex; align-items: center; gap: .4rem; }
+.viz .viz-controls input[type=range] { width: 8.5rem; accent-color: var(--md-accent-fg-color); }
+.viz .viz-controls select, .viz .viz-controls button {
+  font: inherit; padding: .15rem .55rem; border-radius: .25rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color); cursor: pointer;
+}
+.viz .viz-controls button:hover { border-color: var(--md-accent-fg-color); }
+.viz .viz-readout { font-family: var(--md-code-font-family); font-size: .7rem; margin-top: .45rem; color: var(--md-default-fg-color--light); white-space: pre-wrap; }
+.viz .viz-hint { font-size: .68rem; color: var(--md-default-fg-color--light); margin-top: .3rem; font-style: italic; }
+.viz .val { font-family: var(--md-code-font-family); min-width: 2.6rem; display: inline-block; }
+
+/* Lesson progress (javascripts/progress.js) */
+.lesson-done-bar { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--md-default-fg-color--lightest); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.lesson-done-bar button {
+  font: inherit; font-size: .8rem; padding: .45rem 1rem; border-radius: 2rem; cursor: pointer;
+  border: 2px solid #12a37f; background: transparent; color: #12a37f; font-weight: 600;
+}
+.lesson-done-bar button.done { background: #12a37f; color: #fff; }
+.lesson-done-bar span { font-size: .72rem; color: var(--md-default-fg-color--light); }
+.md-typeset .progress-list a.is-done::after { content: " ✓"; color: #12a37f; font-weight: 700; }
+.progress-meter { height: .6rem; border-radius: 1rem; background: var(--md-default-fg-color--lightest); overflow: hidden; margin: .5rem 0 1.5rem; }
+.progress-meter > div { height: 100%; width: 0; background: linear-gradient(90deg, #12a37f, #2f6fde); transition: width .4s; }
+
+/* Exercises: each "Check yourself" question gets a little separation */
+.md-typeset details.success { margin-top: .6em; margin-bottom: 1.8em; }

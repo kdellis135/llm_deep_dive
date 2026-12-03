@@ -27,7 +27,7 @@ description: "Gradient descent with convergence proofs, ill-conditioning, SGD an
 
     Reading: G. Goh, [Why Momentum Really Works](https://distill.pub/2017/momentum/) (Distill, 2017), an interactive masterpiece. S. Boyd & L. Vandenberghe, [*Convex Optimization*](https://web.stanford.edu/~boyd/cvxbook/), Ch. 9. Goodfellow et al., [*Deep Learning*](https://www.deeplearningbook.org/), Ch. 8.
 
-    **MIT lectures:** 18.065 [L22 Gradient descent](https://www.youtube.com/watch?v=AeRwohPuUHQ) · [L23 Momentum](https://www.youtube.com/watch?v=wrEcHhoJxjM) · [L25 SGD](https://www.youtube.com/watch?v=k3AiUhwHQ28) · 6.7960 [L07 Scaling rules for optimization](https://www.youtube.com/watch?v=VcGPE4s_oNw) · [L23 Metrized deep learning](https://www.youtube.com/watch?v=zBvsoxC6tAo). **The full course:** [Advanced Math, Properly · Phase 7 · Optimization](https://kdellis135.github.io/advanced_math/optimization/), with every lesson paired to its MIT lectures.
+    **MIT lectures:** 18.065 [L22 Gradient descent](https://www.youtube.com/watch?v=AeRwohPuUHQ) · [L23 Momentum](https://www.youtube.com/watch?v=wrEcHhoJxjM) · [L25 SGD](https://www.youtube.com/watch?v=k3AiUhwHQ28) · 6.7960 [L07 Scaling rules for optimization](https://www.youtube.com/watch?v=VcGPE4s_oNw) · [L23 Metrized deep learning](https://www.youtube.com/watch?v=zBvsoxC6tAo). **The full course:** [Math in Depth · Phase 7 · Optimization](../math-in-depth/optimization/index.md), with every lesson paired to its MIT lectures.
 
 ---
 

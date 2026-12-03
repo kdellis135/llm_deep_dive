@@ -81,6 +81,9 @@ markdown_extensions:
       alternate_style: true
   - pymdownx.tasklist:
       custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 extra:
   # Paste the content value of Google Search Console's HTML-tag verification here.
@@ -90,6 +93,8 @@ extra_javascript:
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3.2.2/es5/tex-mml-chtml.js
   - javascripts/widgets.js
+  - javascripts/viz.js
+  - javascripts/progress.js
 
 extra_css:
   - stylesheets/extra.css
@@ -105,6 +110,80 @@ nav:
       - 3. Probability & Statistics: math/probability.md
       - 4. Information Theory: math/information-theory.md
       - 5. Optimization: math/optimization.md
+  - "Math in Depth (full course)":
+      - Overview: math-in-depth/index.md
+      - Getting Started:
+          - math-in-depth/start/index.md
+          - How to learn this without losing again: math-in-depth/start/how-to-learn.md
+          - The roadmap: math-in-depth/start/roadmap.md
+      - 1 · Foundations:
+          - math-in-depth/foundations/index.md
+          - Logic and proofs: math-in-depth/foundations/logic-and-proofs.md
+          - Sets, functions and notation: math-in-depth/foundations/sets-functions.md
+          - Exponentials, logarithms and trig: math-in-depth/foundations/exp-log-trig.md
+          - Complex numbers: math-in-depth/foundations/complex-numbers.md
+      - 2 · Calculus:
+          - math-in-depth/calculus/index.md
+          - Limits and continuity: math-in-depth/calculus/limits.md
+          - Derivatives: math-in-depth/calculus/derivatives.md
+          - Using derivatives: math-in-depth/calculus/applications.md
+          - Integrals: math-in-depth/calculus/integrals.md
+          - Series and Taylor expansions: math-in-depth/calculus/series-taylor.md
+      - 3 · Linear Algebra:
+          - math-in-depth/linear-algebra/index.md
+          - Vectors and the dot product: math-in-depth/linear-algebra/vectors.md
+          - Matrices are transformations: math-in-depth/linear-algebra/matrices.md
+          - Solving linear systems: math-in-depth/linear-algebra/linear-systems.md
+          - Vector spaces, basis, rank: math-in-depth/linear-algebra/vector-spaces.md
+          - Determinants: math-in-depth/linear-algebra/determinants.md
+          - Orthogonality and least squares: math-in-depth/linear-algebra/orthogonality.md
+          - Eigenvalues and eigenvectors: math-in-depth/linear-algebra/eigen.md
+          - Symmetric matrices and the spectral theorem: math-in-depth/linear-algebra/spectral.md
+          - SVD and PCA: math-in-depth/linear-algebra/svd.md
+      - 4 · Multivariable Calculus:
+          - math-in-depth/multivariable/index.md
+          - Partial derivatives and the gradient: math-in-depth/multivariable/gradient.md
+          - Jacobians, the chain rule and backprop: math-in-depth/multivariable/chain-rule.md
+          - The Hessian and second-order Taylor: math-in-depth/multivariable/hessian.md
+          - Matrix calculus for ML: math-in-depth/multivariable/matrix-calculus.md
+          - Multiple integrals and change of variables: math-in-depth/multivariable/integrals.md
+          - Lagrange multipliers: math-in-depth/multivariable/lagrange.md
+      - 5 · Probability:
+          - math-in-depth/probability/index.md
+          - Counting: math-in-depth/probability/counting.md
+          - Probability, conditioning and Bayes: math-in-depth/probability/foundations.md
+          - Random variables and expectation: math-in-depth/probability/random-variables.md
+          - The distribution zoo: math-in-depth/probability/distributions.md
+          - Several random variables: math-in-depth/probability/joint.md
+          - Inequalities and limit theorems: math-in-depth/probability/limit-theorems.md
+      - 6 · Statistics:
+          - math-in-depth/statistics/index.md
+          - Estimation, MLE and MAP: math-in-depth/statistics/estimation.md
+          - Bias, variance and generalization: math-in-depth/statistics/bias-variance.md
+          - Confidence intervals and tests: math-in-depth/statistics/inference.md
+      - 7 · Optimization:
+          - math-in-depth/optimization/index.md
+          - Convexity and Jensen: math-in-depth/optimization/convexity.md
+          - Gradient descent and friends: math-in-depth/optimization/gradient-descent.md
+          - Constraints, KKT and duality: math-in-depth/optimization/constrained.md
+      - 8 · Information Theory:
+          - math-in-depth/information-theory/index.md
+          - Entropy: math-in-depth/information-theory/entropy.md
+          - Cross-entropy, KL and mutual information: math-in-depth/information-theory/kl-divergence.md
+          - Compression and coding: math-in-depth/information-theory/coding.md
+      - 9 · Discrete Math & Algorithms:
+          - math-in-depth/discrete/index.md
+          - Asymptotics and Big-O: math-in-depth/discrete/asymptotics.md
+          - Recurrences and divide and conquer: math-in-depth/discrete/recurrences.md
+          - Graphs: math-in-depth/discrete/graphs.md
+          - Number theory for computing: math-in-depth/discrete/number-theory.md
+      - 10 · Signals & Dynamics:
+          - math-in-depth/further/index.md
+          - Differential equations: math-in-depth/further/differential-equations.md
+          - Fourier series and transforms: math-in-depth/further/fourier.md
+      - Reference:
+          - Notation cheat sheet: math-in-depth/reference/notation.md
+          - Free resources: math-in-depth/reference/resources.md
   - "Part II · Neural Networks":
       - 6. Neurons & MLPs: nn/mlp.md
       - 7. Backpropagation & Autograd: nn/backprop.md

@@ -28,7 +28,7 @@ Full university courses, free on MIT OpenCourseWare. **Notes** opens the officia
 
 | Order | Course | Pairs with | Videos | Notes |
 |---|---|---|---|---|
-| 1 | The math: [Advanced Math, Properly](https://kdellis135.github.io/advanced_math/) (MIT 18.01, 18.06, 18.065, 18.02, 18.05, 6.041 and MacKay, lesson by lesson) | Part I | in each lesson | [study plan](https://kdellis135.github.io/advanced_math/start/roadmap/#the-study-plan-week-by-week) |
+| 1 | The math: [Math in Depth](../math-in-depth/index.md), this site's full math course (MIT 18.01, 18.06, 18.065, 18.02, 18.05, 6.041 and MacKay, lesson by lesson) | Part I | in each lesson | [study plan](../math-in-depth/start/roadmap.md#the-study-plan-week-by-week) |
 | 2 | [6.036 Introduction to Machine Learning](https://ocw.mit.edu/courses/6-036-introduction-to-machine-learning-fall-2020/) (Broderick) | Part II | [playlist](https://www.youtube.com/playlist?list=PLxC_ffO4q_rW0bqQB80_vcQB09HOA3ClV) | [notes](https://introml.mit.edu/notes/) |
 | 3 | [15.773 Hands-On Deep Learning](https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/) (Ramakrishnan) | Parts III and VII | [playlist](https://www.youtube.com/playlist?list=PLUl4u3cNGP60YyhMjYmXuVmX562QcClSp) | [download](https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/download/) |
 | 4 | [6.7960 Deep Learning](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/) (graduate) | Parts III–VI | [playlist](https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8) | [download](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/download/) |

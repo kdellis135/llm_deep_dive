@@ -34,7 +34,7 @@ description: "Linear algebra from scratch for deep learning: vectors, dot produc
 
     Textbook: Deisenroth, Faisal & Ong, [*Mathematics for Machine Learning*](https://mml-book.github.io/), Ch. 2–4.
 
-    **MIT lectures:** 18.06 [full lectures](https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8) · 18.065 [L6 SVD](https://www.youtube.com/watch?v=rYz83XPxiZo) · [L7 Eckart–Young (low rank)](https://www.youtube.com/watch?v=Y4f7K9XF04k). **The full course:** [Advanced Math, Properly · Phase 3 · Linear Algebra](https://kdellis135.github.io/advanced_math/linear-algebra/), with every lesson paired to its MIT lectures.
+    **MIT lectures:** 18.06 [full lectures](https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8) · 18.065 [L6 SVD](https://www.youtube.com/watch?v=rYz83XPxiZo) · [L7 Eckart–Young (low rank)](https://www.youtube.com/watch?v=Y4f7K9XF04k). **The full course:** [Math in Depth · Phase 3 · Linear Algebra](../math-in-depth/linear-algebra/index.md), with every lesson paired to its MIT lectures.
 
 !!! tip "How to read the math chapters"
     - Every idea comes in the same order: **one-line idea → definition → worked example with numbers → theorem → step-by-step proof → where it shows up in LLMs.**

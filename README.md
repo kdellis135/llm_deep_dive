@@ -6,12 +6,13 @@
 
 A structured, 29-chapter path from linear algebra and the chain rule to Transformers, scaling laws, efficient inference, RLHF/DPO/GRPO, reasoning models, interpretability, and building production applications with RAG, agents and the Claude API. Every key formula is derived step by step, every major component is implemented in tested Python, and each chapter links the best videos (Karpathy, 3Blue1Brown, and others) and primary papers.
 
-Each chapter also links its matching MIT OpenCourseWare lectures (6.036, 15.773, 6.7960, 18.065), and the home page lays out the MIT courses to study alongside each Part. For the full math behind Part I, see the companion site [Advanced Math, Properly](https://kdellis135.github.io/advanced_math/).
+Each chapter also links its matching MIT OpenCourseWare lectures (6.036, 15.773, 6.7960, 18.065), and the home page lays out the MIT courses to study alongside each Part. For the full math behind Part I, see the [Math in Depth](https://kdellis135.github.io/llm_deep_dive/math-in-depth/) section: 45 lessons in 10 phases, from logic and proofs to Fourier analysis, each paired with its MIT lectures. (It was previously the separate site *Advanced Math, Properly*.)
 
 | Part | Chapters |
 |---|---|
 | Start here | Setup & study method, Notation |
 | I · Math foundations | Linear algebra, Calculus, Probability, Information theory, Optimization |
+| Math in Depth (full course) | 10 phases, 45 lessons: Foundations, Calculus, Linear algebra, Multivariable calculus, Probability, Statistics, Optimization, Information theory, Discrete math, Signals & dynamics |
 | II · Neural networks | MLPs, Backpropagation, Training deep nets, Language modeling basics |
 | III · The Transformer | Tokenization, Embeddings & positions, Attention, The block, GPT from scratch |
 | IV · Training at scale | Pretraining, Distributed training & precision, Scaling laws |

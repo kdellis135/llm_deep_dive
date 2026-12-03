@@ -18,7 +18,19 @@ window.MathJax = {
       tr: "\\operatorname{tr}",
       rank: "\\operatorname{rank}",
       Var: "\\operatorname{Var}",
-      Cov: "\\operatorname{Cov}"
+      Cov: "\\operatorname{Cov}",
+      // Used by the Math in Depth section
+      N: "\\mathbb{N}",
+      Z: "\\mathbb{Z}",
+      Q: "\\mathbb{Q}",
+      C: "\\mathbb{C}",
+      sgn: "\\operatorname{sgn}",
+      d: "\\mathrm{d}",
+      T: "^{\\top}",
+      vv: ["\\mathbf{#1}", 1],
+      norm: ["\\left\\lVert #1 \\right\\rVert", 1],
+      abs: ["\\left\\lvert #1 \\right\\rvert", 1],
+      inner: ["\\left\\langle #1, #2 \\right\\rangle", 2]
     }
   },
   options: {

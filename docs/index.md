@@ -61,6 +61,7 @@ flowchart LR
 |---|---|---|
 | **Start here** | [Setup](start/setup.md), [Notation](start/notation.md) | Run all code; read every formula on this site unambiguously |
 | **I · Math foundations** | 1–5 | Manipulate vectors, matrices, gradients, Jacobians, distributions, entropy, KL; prove convergence of gradient descent; derive Adam |
+| **Math in Depth** *(full course)* | [10 phases, 45 lessons](math-in-depth/index.md) | The slow, complete version of Part I and more: proofs, limits, integrals, linear systems, counting, statistical tests, KKT, Big-O, Fourier. Interactive figures and MIT lectures in every lesson |
 | **II · Neural networks** | 6–9 | Build an autograd engine; derive backprop by hand; explain initialization and normalization from variance arguments; train an n-gram, MLP and RNN language model |
 | **III · The Transformer** | 10–14 | Implement BPE, embeddings, RoPE, attention, the full block, and GPT-2 (124M) from an empty file |
 | **IV · Training at scale** | 15–17 | Estimate FLOPs and memory; explain data/tensor/pipeline parallelism, ZeRO, mixed precision; derive compute-optimal scaling |
@@ -82,7 +83,7 @@ Each chapter's **Watch** box links the matching MIT OpenCourseWare lectures. To 
 
 | This site | Study alongside | Videos |
 |---|---|---|
-| **Part I** · Math | [Advanced Math, Properly](https://kdellis135.github.io/advanced_math/), the full math course this Part condenses, with every lesson paired to MIT 18.01, 18.06, 18.065, 18.02, 18.05 and 6.041 ([week-by-week plan](https://kdellis135.github.io/advanced_math/start/roadmap/#the-study-plan-week-by-week)) | in each lesson |
+| **Part I** · Math | [Math in Depth](math-in-depth/index.md), this site's full math course, which Part I condenses, with every lesson paired to MIT 18.01, 18.06, 18.065, 18.02, 18.05 and 6.041 ([week-by-week plan](math-in-depth/start/roadmap.md#the-study-plan-week-by-week)) | in each lesson |
 | **Part II** · Neural networks | [MIT 6.036 Intro to Machine Learning](https://ocw.mit.edu/courses/6-036-introduction-to-machine-learning-fall-2020/), with the [official notes](https://introml.mit.edu/notes/) | [playlist](https://www.youtube.com/playlist?list=PLxC_ffO4q_rW0bqQB80_vcQB09HOA3ClV) |
 | **Part III** and **VII** · Transformers, RAG, fine-tuning | [MIT 15.773 Hands-On Deep Learning](https://ocw.mit.edu/courses/15-773-hands-on-deep-learning-spring-2024/) | [playlist](https://www.youtube.com/playlist?list=PLUl4u3cNGP60YyhMjYmXuVmX562QcClSp) |
 | **Parts III–VI** · Why it works: generalization, scaling laws, language models | [MIT 6.7960 Deep Learning](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/) (graduate) | [playlist](https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8) |

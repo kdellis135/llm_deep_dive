@@ -27,7 +27,7 @@ description: "Derivatives, the chain rule with proof, gradients, Jacobians and v
 
     Reading: T. Parr & J. Howard, [*The Matrix Calculus You Need For Deep Learning*](https://arxiv.org/abs/1802.01528) (2018); Deisenroth et al., [*MML*](https://mml-book.github.io/) Ch. 5.
 
-    **MIT lectures:** 18.01 [full lectures](https://www.youtube.com/playlist?list=PL590CCC2BC5AF3BC1) · 18.02 [full lectures](https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38) · 18.065 [L15 dA/dt](https://www.youtube.com/watch?v=z3SmljnD_nQ) · [L27 Backpropagation](https://www.youtube.com/watch?v=lZrIPRnoGQQ). **The full course:** [Advanced Math, Properly · Phases 2 and 4 · Calculus](https://kdellis135.github.io/advanced_math/multivariable/), with every lesson paired to its MIT lectures.
+    **MIT lectures:** 18.01 [full lectures](https://www.youtube.com/playlist?list=PL590CCC2BC5AF3BC1) · 18.02 [full lectures](https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38) · 18.065 [L15 dA/dt](https://www.youtube.com/watch?v=z3SmljnD_nQ) · [L27 Backpropagation](https://www.youtube.com/watch?v=lZrIPRnoGQQ). **The full course:** [Math in Depth · Phases 2 and 4 · Calculus](../math-in-depth/multivariable/index.md), with every lesson paired to its MIT lectures.
 
 !!! tip "Reading this chapter"
     Same format as Ch. 1: idea → definition → worked example → theorem → numbered proof steps. Do the worked examples with a pen. Every formula used later in the site is derived here, with no steps skipped.
