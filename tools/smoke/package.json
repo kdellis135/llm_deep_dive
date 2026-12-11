@@ -1,0 +1,9 @@
+{
+  "name": "llm-deep-dive-smoke",
+  "private": true,
+  "type": "module",
+  "description": "Headless-Chrome smoke test for the built site: figures, widgets, MathJax and console errors.",
+  "dependencies": {
+    "puppeteer-core": "26.1.0"
+  }
+}

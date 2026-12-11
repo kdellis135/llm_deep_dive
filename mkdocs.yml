@@ -95,6 +95,9 @@ extra_javascript:
   - javascripts/widgets.js
   - javascripts/viz.js
   - javascripts/progress.js
+  # Library figures: core.js first, then one module per area (see AUTHORING.md)
+  - javascripts/figs/core.js
+  - javascripts/figs/start.js
 
 extra_css:
   - stylesheets/extra.css

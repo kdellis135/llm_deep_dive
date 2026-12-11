@@ -31,7 +31,7 @@ sequenceDiagram
   App->>Tool: get_weather("Paris")
   Tool-->>App: "18°C, light rain"
   App->>LLM: tool_result "18°C, light rain"
-  LLM-->>App: "It's 18°C with light rain in Paris; take an umbrella."
+  LLM-->>App: "It's 18°C with light rain in Paris, so take an umbrella."
 ```
 
 The model never executes anything itself. It only produces text, some of which your code interprets as calls. Models learn to call tools in post-training: SFT on tool-use transcripts, then RL in environments where tools return real results and the reward depends on the final outcome (Ch. 21–22). Schema-valid arguments can be **guaranteed** with constrained decoding against the tool's JSON schema (§18.7), which the Claude API exposes as `strict: true` on a tool.

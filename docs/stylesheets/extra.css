@@ -164,3 +164,99 @@ mjx-container[display="true"] { margin: 1.1em 0 !important; }
 
 /* Exercises: each "Check yourself" question gets a little separation */
 .md-typeset details.success { margin-top: .6em; margin-bottom: 1.8em; }
+
+/* =====================================================================
+   Learner-first layer (figures, levels, prerequisites)
+   ===================================================================== */
+
+/* ---------- Library figures (javascripts/figs/core.js) ---------- */
+.md-typeset .fig {
+  margin: 1.6rem 0; padding: .75rem .9rem .7rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .55rem;
+  background: var(--md-default-bg-color);
+  min-height: 3rem;
+}
+.md-typeset .fig[data-fig-state="pending"], .md-typeset .fig[data-fig-state="loading"] {
+  min-height: 12rem;
+  background: linear-gradient(90deg, var(--md-default-bg-color) 0%, var(--md-code-bg-color) 50%, var(--md-default-bg-color) 100%);
+  background-size: 200% 100%; animation: fig-shimmer 1.6s linear infinite;
+}
+@keyframes fig-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.fig .fig-title { font-weight: 650; font-size: .8rem; margin-bottom: .45rem; display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
+.fig .fig-kicker { font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--md-accent-fg-color); }
+.fig .fig-body { position: relative; }
+.fig .fig-stage { width: 100%; position: relative; }
+.fig .fig-stage + .fig-stage { margin-top: .6rem; }
+.fig .fig-row { display: flex; gap: .8rem; flex-wrap: wrap; }
+.fig .fig-row > * { flex: 1 1 16rem; min-width: 0; }
+.fig .fig-controls { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; margin-top: .6rem; font-size: .72rem; align-items: center; }
+.fig .fig-controls label { display: inline-flex; align-items: center; gap: .4rem; }
+.fig .fig-controls input[type=range] { width: 8.5rem; accent-color: var(--md-accent-fg-color); }
+.fig .fig-controls select, .fig .fig-controls button, .fig .fig-controls input[type=text], .fig .fig-controls input[type=number] {
+  font: inherit; padding: .15rem .55rem; border-radius: .25rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+}
+.fig .fig-controls button { cursor: pointer; }
+.fig .fig-controls button:hover { border-color: var(--md-accent-fg-color); }
+.fig .fig-controls button.primary { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); font-weight: 600; }
+.fig .fig-label { color: var(--md-default-fg-color--light); }
+.fig .fig-val { font-family: var(--md-code-font-family); min-width: 2.8rem; display: inline-block; }
+.fig .fig-readout { font-family: var(--md-code-font-family); font-size: .7rem; margin-top: .45rem; color: var(--md-default-fg-color--light); white-space: pre-wrap; line-height: 1.6; }
+.fig .fig-hint { font-size: .68rem; color: var(--md-default-fg-color--light); margin-top: .4rem; font-style: italic; }
+.fig .fig-error { font-size: .72rem; color: #c62828; padding: .6rem; border: 1px dashed #c62828; border-radius: .3rem; }
+.fig .fig-svg text { fill: currentColor; }
+.fig .fig-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .68rem; color: var(--md-default-fg-color--light); margin-top: .35rem; }
+.fig .fig-legend i { display: inline-block; width: .8rem; height: .22rem; border-radius: .1rem; vertical-align: middle; margin-right: .3rem; }
+/* JSXGraph boards blend into the page in both schemes */
+.fig .jxgbox { border: none !important; border-radius: .3rem; background: transparent !important; }
+.fig .JXGtext { font-family: var(--md-text-font-family), system-ui, sans-serif; }
+.fig .JXGinfobox { background: var(--md-default-bg-color) !important; color: var(--md-default-fg-color) !important; border: 1px solid var(--md-default-fg-color--lightest) !important; font-size: .7rem; padding: 2px 4px; }
+/* Figure captions written in Markdown right after a figure: <p class="fig-caption"> or *Figure: …* */
+.md-typeset .fig + p > em:only-child, .md-typeset .fig-caption { display: block; font-size: .74rem; color: var(--md-default-fg-color--light); margin-top: -.9rem; }
+
+/* ---------- Page header line: level and time (front matter `level`, `time`) ---------- */
+.md-typeset .page-kicker { display: flex; flex-wrap: wrap; gap: .3rem .9rem; align-items: center; font-size: .7rem; color: var(--md-default-fg-color--light); margin: 0 0 -.6rem; }
+.md-typeset .page-kicker .lvl { font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: .62rem; padding: .1rem .55rem; border-radius: 1rem; }
+.md-typeset .page-kicker .lvl.core { background: rgba(18,163,127,.14); color: #0e8a6b; }
+.md-typeset .page-kicker .lvl.optional { background: rgba(120,120,140,.14); color: var(--md-default-fg-color--light); }
+[data-md-color-scheme="slate"] .md-typeset .page-kicker .lvl.core { color: #3fcf9c; }
+
+/* ---------- Section levels: `## 6.6 Universal approximation { .optional }` ---------- */
+.md-typeset h2.optional::after, .md-typeset h3.optional::after, .md-typeset h4.optional::after {
+  content: "Optional"; display: inline-block; vertical-align: middle;
+  margin-left: .6rem; padding: .05rem .5rem; border-radius: 1rem;
+  font-size: .55rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  background: rgba(120,120,140,.14); color: var(--md-default-fg-color--light);
+}
+.md-typeset h2.optional, .md-typeset h3.optional { color: var(--md-default-fg-color--light); }
+/* …and the matching entry in the left sidebar (marked by javascripts/progress.js) */
+.md-nav__link.is-optional { opacity: .62; }
+.md-nav__link.is-optional::after { content: "opt"; font-size: .6em; margin-left: .35em; padding: 0 .3em; border-radius: .2em; border: 1px solid currentColor; opacity: .8; }
+
+/* ---------- New admonitions ---------- */
+/* "prereq": Before you start (the math/ideas this page assumes, with links) */
+:root {
+  --icon-prereq: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5h2v14H3zm4 0h2v14H7zm4 0h10v2H11zm0 6h10v2H11zm0 6h10v2H11z"/></svg>');
+  --icon-deeper: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2 1 9l11 7 9-5.73V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>');
+  --icon-keyidea: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm5.65-4A5.99 5.99 0 0 0 7 6a6 6 0 0 0 0 12 5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4z"/></svg>');
+}
+.md-typeset .admonition.prereq, .md-typeset details.prereq { border-color: #5c6bc0; }
+.md-typeset .prereq > .admonition-title, .md-typeset .prereq > summary { background-color: rgba(92,107,192,.1); }
+.md-typeset .prereq > .admonition-title::before, .md-typeset .prereq > summary::before { background-color: #5c6bc0; -webkit-mask-image: var(--icon-prereq); mask-image: var(--icon-prereq); }
+/* "deeper": Go deeper (optional reading, videos and proofs for the curious) */
+.md-typeset .admonition.deeper, .md-typeset details.deeper { border-color: #78909c; }
+.md-typeset .deeper > .admonition-title, .md-typeset .deeper > summary { background-color: rgba(120,144,156,.1); }
+.md-typeset .deeper > .admonition-title::before, .md-typeset .deeper > summary::before { background-color: #78909c; -webkit-mask-image: var(--icon-deeper); mask-image: var(--icon-deeper); }
+/* "key": the one idea to remember from a section */
+.md-typeset .admonition.key, .md-typeset details.key { border-color: #12a37f; }
+.md-typeset .key > .admonition-title, .md-typeset .key > summary { background-color: rgba(18,163,127,.1); }
+.md-typeset .key > .admonition-title::before, .md-typeset .key > summary::before { background-color: #12a37f; -webkit-mask-image: var(--icon-keyidea); mask-image: var(--icon-keyidea); }
+
+/* ---------- Learning path ---------- */
+.md-typeset .path-stage { border-left: 3px solid var(--md-accent-fg-color); padding: .1rem 0 .1rem 1rem; margin: 1.4rem 0; }
+.md-typeset .path-stage > p:first-child { margin-bottom: .4rem; }
+.md-typeset .progress-list li { list-style: none; margin-left: -1.2rem; }
+.md-typeset .progress-list li::before { content: "○"; display: inline-block; width: 1.2rem; color: var(--md-default-fg-color--lighter); }
+.md-typeset .progress-list li.is-done::before { content: "●"; color: #12a37f; }

@@ -36,6 +36,14 @@ pip install -r requirements-docs.txt
 mkdocs serve                   # http://127.0.0.1:8000
 ```
 
+Before writing or changing a page, read [AUTHORING.md](AUTHORING.md): the page template, readability rules, the figure framework (Plotly, JSXGraph and D3, loaded lazily) and the checks a page must pass:
+
+```bash
+python tools/check_links.py                       # every external link; YouTube IDs verified via oEmbed
+cd tools/smoke && npm install && cd ../..         # once
+node tools/smoke/smoke.mjs --site site --dark     # render every page and figure in headless Chrome
+```
+
 The site is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
 
 ## License

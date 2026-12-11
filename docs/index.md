@@ -96,6 +96,18 @@ At 8–10 hours a week, the math takes about 12 months and the three MIT ML cour
 
     Every bolded word is a chapter of this site. By the end you'll understand each one completely.
 
+<div class="fig" data-fig="llm-pipeline"></div>
+
+## What "learning" means, in two pictures
+
+Every model on this site, from a straight line to Claude, is trained the same way: pick a **loss** that measures how wrong the model is, then nudge the parameters to make it smaller.
+
+<div class="fig" data-fig="fit-line"></div>
+
+With millions or billions of parameters you can't drag handles by hand. Instead, **gradient descent** computes which direction is downhill for every parameter at once and takes a small step that way, again and again.
+
+<div class="fig" data-fig="loss-landscape"></div>
+
 ## Primary sources this site is built on
 
 The explanations here follow the authoritative sources: original papers (linked by arXiv ID throughout), standard textbooks (Goodfellow et al., *Deep Learning*; Deisenroth et al., *Mathematics for Machine Learning*; Prince, *Understanding Deep Learning*; Cover & Thomas, *Elements of Information Theory*; Boyd & Vandenberghe, *Convex Optimization*), Karpathy's code (micrograd, makemore, nanoGPT, minbpe, build-nanogpt, nanochat), and official documentation from Anthropic, PyTorch and Hugging Face. See [Resources](appendix/resources.md) for the full list.

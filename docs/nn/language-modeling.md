@@ -103,7 +103,7 @@ The test suite checks this: gradient descent drives the neural model's loss to t
 Embeddings learned this way turned out to be useful on their own. **word2vec** ([Mikolov et al., 2013](https://arxiv.org/abs/1301.3781)) trained them cheaply by predicting nearby words (skip-gram) with **negative sampling**: for each real (word, context) pair, push $\sigma(\mathbf{u}_w^\top\mathbf{v}_c)$ toward 1, and for $k$ random "negative" contexts, push it toward 0. The resulting vectors famously support analogies by vector arithmetic: $\mathbf{v}_\text{king}-\mathbf{v}_\text{man}+\mathbf{v}_\text{woman}\approx\mathbf{v}_\text{queen}$.
 
 !!! theorem "Fact 9.3 (word2vec factorizes a PMI matrix)"
-    Levy & Goldberg ([2014](https://papers.nips.cc/paper/2014/hash/feab05aa91085b7a8012516bc3533958-Abstract.html)) showed that at the optimum, skip-gram with $k$ negative samples satisfies $\mathbf{u}_w^\top\mathbf{v}_c = \operatorname{PMI}(w,c)-\log k$, where $\operatorname{PMI}(w,c) = \log\frac{p(w,c)}{p(w)p(c)}$ is the pointwise mutual information (the per-pair version of §4.8).
+    Levy & Goldberg ([2014](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html)) showed that at the optimum, skip-gram with $k$ negative samples satisfies $\mathbf{u}_w^\top\mathbf{v}_c = \operatorname{PMI}(w,c)-\log k$, where $\operatorname{PMI}(w,c) = \log\frac{p(w,c)}{p(w)p(c)}$ is the pointwise mutual information (the per-pair version of §4.8).
 
 So word embeddings are a **low-rank factorization** of a word–context statistics matrix, the same idea as the truncated SVD (Thm 1.12). Linear structure such as analogies appears because PMI ratios encode it. Embeddings inside an LLM are similar but **contextual**: by the middle layers, the vector for "bank" depends on whether the sentence is about rivers or money.
 
@@ -195,7 +195,7 @@ The model outputs logits of shape `(B, T, V)`, one next-token distribution **per
 
 - Y. Bengio, R. Ducharme, P. Vincent, C. Jauvin, [A Neural Probabilistic Language Model](https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf) (JMLR 2003).
 - T. Mikolov et al., [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781) (2013).
-- O. Levy & Y. Goldberg, [Neural Word Embedding as Implicit Matrix Factorization](https://papers.nips.cc/paper/2014/hash/feab05aa91085b7a8012516bc3533958-Abstract.html) (NeurIPS 2014).
+- O. Levy & Y. Goldberg, [Neural Word Embedding as Implicit Matrix Factorization](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) (NeurIPS 2014).
 - S. Hochreiter & J. Schmidhuber, Long Short-Term Memory, *Neural Computation* 9 (1997).
 - R. Pascanu, T. Mikolov, Y. Bengio, [On the difficulty of training recurrent neural networks](https://arxiv.org/abs/1211.5063) (ICML 2013).
 - D. Bahdanau, K. Cho, Y. Bengio, [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473) (ICLR 2015).

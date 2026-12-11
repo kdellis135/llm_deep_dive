@@ -13,7 +13,21 @@
   {%- endif -%}
 {% endblock %}
 
+{#- Learner header: a "Core / Optional · time" line above the title, from front matter. -#}
+{% block content %}
+  {%- if page.meta and (page.meta.level or page.meta.time) %}
+  <div class="page-kicker">
+    {%- if page.meta.level %}<span class="lvl {{ page.meta.level | e }}">{{ 'Core path' if page.meta.level == 'core' else 'Optional · deeper' }}</span>{% endif -%}
+    {%- if page.meta.time %}<span>⏱ {{ page.meta.time | e }}</span>{% endif -%}
+  </div>
+  {%- endif %}
+  {{ super() }}
+{% endblock %}
+
 {% block extrahead %}
+  {%- if page.meta and page.meta.level %}
+  <meta name="ldd-level" content="{{ page.meta.level | e }}">
+  {%- endif %}
   {%- set seo_title = (page.meta.seo_title if page.meta and page.meta.seo_title else (page.title | striptags if page.title else config.site_name)) -%}
   {%- set seo_desc = (page.meta.description if page.meta and page.meta.description else config.site_description) -%}
   {%- set seo_image = config.site_url ~ "assets/social-card.png" -%}
