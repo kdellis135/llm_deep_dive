@@ -979,4 +979,373 @@
       return draw();
     }
   });
+
+  /* =================================================================== Ch. 19 */
+
+  /* Llama 3 8B in bf16 with the text's round numbers (§19.1): 8×10⁹ parameters, 16 GB of weights.
+     KV cache: 2 × 32 layers × 8 KV heads × 128 × 2 bytes = 128 KB per token (Exercise 19.2). */
+  var LL8 = { params: 8e9, wbytes: 16e9, kvTok: 2 * 32 * 8 * 128 * 2 };
+  function themeAxis(sel, t) {
+    sel.selectAll("text").attr("fill", t.muted).attr("font-size", 11);
+    sel.selectAll("line,path").attr("stroke", t.faint);
+  }
+  function supNum(n) { return String(n).split("").map(function (ch) { return SUP[ch] || ch; }).join(""); }
+
+  Figs.define("c19-prefill-decode", {
+    title: "One request to Llama 3 8B: a quick prefill, then hundreds of slow decode steps",
+    libs: ["d3"],
+    hint: "Estimates for one H100 under the worked example's assumptions: prefill does 2 FLOPs per parameter per prompt token at 50% of the 989 TFLOP/s peak; each decode step reads the 16 GB of bf16 weights plus the KV cache so far (128 KB per token) at 3.35 TB/s. Change the lengths, then tick “compare” to see what recomputing everything at every step would cost (no KV cache, §19.2).",
+    render: function (F) {
+      var t = F.t, d3 = window.d3;
+      var stage = F.stage(160, "fig-ratio");
+      stage.style.height = "auto";
+      var narrow = stage.clientWidth > 0 && stage.clientWidth < 600;   // phones: a narrower drawing, so text stays legible
+      var W = narrow ? 420 : 820;
+      var svg = F.svg(stage, W, 260);
+      var g = svg.append("g");
+      var PROMPTS = [100, 250, 500, 1000, 2000, 4000, 8000], ANSWERS = [10, 50, 100, 200, 500, 1000, 2000];
+      var iP = 3, iA = 4, cmp = false;
+      var mfu = 0.5, peak = H100.flops, bw = H100.bw;
+      var onCol = t.dark ? "#11141b" : "#fff";
+      var X0 = narrow ? 92 : 128, X1 = W - (narrow ? 8 : 14), laneH = 28;
+      function dur(sec) { return sec < 1 ? trimNum(sec * 1000, 1) + " ms" : trimNum(sec, 2) + " s"; }
+      function prefill(Tp) { return Math.max(2 * LL8.params * Tp / (mfu * peak), LL8.wbytes / bw); }
+      // The prefill pass yields token 1; each later token takes one step over a context of Tp + k tokens.
+      function timeline(Tp, n, cached) {
+        var pre = prefill(Tp), steps = [], now = pre;
+        for (var k = 1; k < n; k++) {
+          var ctx = Tp + k;
+          var d = cached ? (LL8.wbytes + LL8.kvTok * ctx) / bw : Math.max(2 * LL8.params * ctx / (mfu * peak), LL8.wbytes / bw);
+          steps.push([now, now + d]); now += d;
+        }
+        return { pre: pre, steps: steps, end: now };
+      }
+      function tickFmt(max) {
+        return function (v) { return v === 0 ? "0" : max >= 1 ? trimNum(v, 2) + " s" : trimNum(v * 1000, 0) + " ms"; };
+      }
+      function bar(x0, x1, y, col, a) {
+        g.append("rect").attr("x", x0).attr("y", y).attr("width", Math.max(1.5, x1 - x0)).attr("height", laneH).attr("rx", 3)
+          .attr("fill", F.alpha(col, a));
+      }
+      function txt(x, y, s, o) {
+        o = o || {};
+        return g.append("text").attr("x", x).attr("y", y).attr("text-anchor", o.anchor || "start").attr("font-size", o.size || 12)
+          .attr("font-weight", o.bold ? 650 : 400).attr("fill", o.color || t.fg).text(s);
+      }
+      function axis(scale, y, max) {
+        g.append("g").attr("transform", "translate(0," + y + ")")
+          .call(d3.axisBottom(scale).ticks(narrow ? 4 : 7).tickSizeOuter(0).tickFormat(tickFmt(max))).call(function (s) { themeAxis(s, t); });
+      }
+      function draw() {
+        g.selectAll("*").remove();
+        var Tp = PROMPTS[iP], n = ANSWERS[iA];
+        var A = timeline(Tp, n, true);
+        var lanes = [{ name: "with KV cache", tl: A, col: t.c.blue }];
+        if (cmp) lanes.push({ name: "no KV cache", tl: timeline(Tp, n, false), col: t.c.orange });
+        var stepA = A.steps.length ? (A.steps[0][1] - A.steps[0][0]) : 0;
+        var Z = Math.min(A.pre + 12.5 * stepA, A.end);
+        if (Z <= A.pre) Z = A.pre * 1.25;
+
+        /* ---- 1. the whole request, to scale */
+        var tmax = d3.max(lanes, function (L) { return L.tl.end; });
+        var xs = d3.scaleLinear().domain([0, tmax]).range([X0, X1]);
+        txt(8, 18, "The whole request, to scale", { size: 13, bold: true });
+        var y = 46, top1 = y;
+        lanes.forEach(function (L) {
+          var tl = L.tl;
+          txt(4, y + laneH / 2 + 4, narrow ? L.name.replace("with ", "") : L.name, { size: narrow ? 11.5 : 12.5 });
+          bar(xs(0), xs(tl.pre), y, t.c.green, 0.9);
+          var px = (xs(tl.end) - xs(tl.pre)) / Math.max(1, tl.steps.length), solid = px < 12;
+          if (!solid) tl.steps.forEach(function (s) { bar(xs(s[0]) + 0.6, xs(s[1]) - 0.6, y, L.col, 0.85); });
+          else if (tl.steps.length) bar(xs(tl.pre), xs(tl.end), y, L.col, 0.85);
+          txt(xs(0), y - 8, "▾ prefill " + dur(tl.pre), { size: 11.5, color: t.c.green, bold: true });
+          var dw = xs(tl.end) - xs(tl.pre), steps = "";
+          if (tl.steps.length) {
+            var first = tl.steps[0][1] - tl.steps[0][0], last = tl.steps[tl.steps.length - 1][1] - tl.steps[tl.steps.length - 1][0];
+            var grow = last / first > 1.15;
+            var each = grow ? dur(first) + " → " + dur(last) + (narrow ? " each" : " each, growing") : "≈ " + dur(first) + " each";
+            steps = tl.steps.length.toLocaleString("en-US") + (narrow ? " steps, " : " decode steps, ") + each;
+          }
+          var inside = steps && solid && dw > 290;
+          if (inside) txt((xs(tl.pre) + xs(tl.end)) / 2, y + laneH / 2 + 4, steps, { anchor: "middle", color: onCol, bold: true });
+          var done = (steps && !inside && solid ? "" : steps && !inside ? steps + " · " : "") + "done at " + dur(tl.end);
+          if (X1 - xs(tl.end) > 110) txt(xs(tl.end) + 6, y + laneH / 2 + 4, "done at " + dur(tl.end), { size: 12 });
+          else txt(xs(tl.end), y - 8, done, { size: 11.5, anchor: "end" });
+          y += laneH + 26;
+        });
+        var bot1 = y - 26;
+        axis(xs, bot1 + 6, tmax);
+        // the zoomed window, marked on the full timeline
+        g.append("rect").attr("x", xs(0) - 2).attr("y", top1 - 3).attr("width", Math.max(4, xs(Z) - xs(0) + 4)).attr("height", bot1 - top1 + 6)
+          .attr("fill", "none").attr("stroke", t.fg).attr("stroke-width", 1.2).attr("stroke-dasharray", "3 2");
+
+        /* ---- 2. zoom on the first Z seconds */
+        y = bot1 + 62;
+        txt(8, y, "Zoom: the first " + dur(Z), { size: 13, bold: true });
+        txt(X1, y, narrow ? "1 block = 1 step = 1 token" : "one blue block = one decode step = one new token", { size: 11.5, anchor: "end", color: t.muted });
+        g.append("path").attr("d", "M" + (xs(0) - 2) + "," + (bot1 + 3) + " L" + X0 + "," + (y + 12) + " M" + (xs(Z) + 2) + "," + (bot1 + 3) + " L" + X1 + "," + (y + 12))
+          .attr("stroke", t.faint).attr("stroke-dasharray", "3 3").attr("fill", "none");
+        var xz = d3.scaleLinear().domain([0, Z]).range([X0, X1]);
+        y += 30;
+        lanes.forEach(function (L, li) {
+          var tl = L.tl, pw = xz(Math.min(tl.pre, Z)) - xz(0);
+          txt(4, y + laneH / 2 + 4, narrow ? L.name.replace("with ", "") : L.name, { size: narrow ? 11.5 : 12.5 });
+          bar(xz(0), xz(Math.min(tl.pre, Z)), y, t.c.green, 0.9);
+          var plab = pw > 300 ? "prefill: all " + Tp.toLocaleString("en-US") + " prompt tokens in one pass" : pw > 64 ? "prefill" : "";
+          if (plab) txt(xz(0) + pw / 2, y + laneH / 2 + 4, plab, { anchor: "middle", color: onCol, bold: true });
+          tl.steps.forEach(function (s, k) {
+            if (s[0] >= Z) return;
+            var a = xz(s[0]) + 1, b = xz(Math.min(s[1], Z)) - 1;
+            bar(a, b, y, L.col, 0.85);
+            var w = b - a, lab = w > 230 ? "token " + (k + 2) + ": a full pass over " + (Tp + k + 1).toLocaleString("en-US") + " tokens" : w > 60 ? "token " + (k + 2) : w > 16 ? String(k + 2) : "";
+            if (lab) txt((a + b) / 2, y + laneH / 2 + 4, lab, { anchor: "middle", color: onCol, size: w > 60 ? 12 : 11, bold: true });
+          });
+          if (li === 0) {
+            txt(xz(Math.min(tl.pre, Z)), y - 7, "▾ token 1", { size: 11.5, anchor: pw > 80 ? "end" : "start", color: t.c.green, bold: true });
+            // brackets: TTFT under the prefill, TPOT under one decode step
+            var yb = y + laneH + 7;
+            var brk = function (x0, x1, label, col) {
+              g.append("path").attr("d", "M" + x0 + "," + (yb - 4) + " L" + x0 + "," + yb + " L" + x1 + "," + yb + " L" + x1 + "," + (yb - 4))
+                .attr("stroke", col).attr("stroke-width", 1.4).attr("fill", "none");
+              txt((x0 + x1) / 2, yb + 15, label, { anchor: "middle", size: 12, color: col, bold: true });
+            };
+            var cT = (xz(0) + xz(Math.min(tl.pre, Z))) / 2;
+            brk(xz(0) + 1, xz(Math.min(tl.pre, Z)) - 1, "TTFT ≈ " + dur(tl.pre), t.c.green);
+            var j = -1;
+            tl.steps.forEach(function (s, k) { if (j < 0 && s[1] <= Z && (xz(s[0]) + xz(s[1])) / 2 - cT >= 120) j = k; });
+            if (j < 0) j = 0;
+            if (tl.steps.length) brk(xz(tl.steps[j][0]) + 1, xz(Math.min(tl.steps[j][1], Z)) - 1, "TPOT ≈ " + dur(tl.steps[j][1] - tl.steps[j][0]), t.c.blue);
+            y += laneH + 50;
+          } else y += laneH + 22;
+        });
+        var bot2 = y - (lanes.length > 1 ? 22 : 50);
+        axis(xz, (lanes.length > 1 ? bot2 + 6 : bot2 + 34), Z);
+        var H = (lanes.length > 1 ? bot2 + 6 : bot2 + 34) + 26;
+        svg.attr("viewBox", "0 0 " + W + " " + H);
+        stage.style.aspectRatio = W + " / " + H;
+
+        /* ---- readout */
+        var flops = 2 * LL8.params * Tp, memBound = flops / (mfu * peak) < LL8.wbytes / bw;
+        var dec = A.end - A.pre, avg = A.steps.length ? dec / A.steps.length : 0;
+        var kvMax = LL8.kvTok * (Tp + n - 1);
+        var lines = [
+          "TTFT ≈ " + dur(A.pre) + ": the prefill does 2 × 8×10⁹ × " + Tp.toLocaleString("en-US") + " = " + sci(flops, 1) + " FLOPs" +
+            (memBound ? ", too few to keep the GPU busy: even prefill waits on reading the 16 GB of weights (memory-bound)" : " (compute-bound)"),
+          "TPOT ≈ " + dur(avg) + ": each decode step reads 16 GB of weights + up to " + gb(kvMax) + " of KV cache (memory-bound)",
+          "total ≈ " + dur(A.end) + ", " + Math.round(100 * dec / A.end) + "% of it decoding"
+        ];
+        if (cmp) {
+          var B = lanes[1].tl;
+          lines.push("no KV cache: every step re-runs the model over the whole text (" + dur(B.steps[0][1] - B.steps[0][0]) + " → " +
+            dur(B.steps[B.steps.length - 1][1] - B.steps[B.steps.length - 1][0]) + " per step): " + dur(B.end) + ", " + trimNum(B.end / A.end, 1) + "× slower");
+        }
+        out.set(lines.join("\n"));
+      }
+      var c = F.controls();
+      F.slider(c, "prompt", { min: 0, max: PROMPTS.length - 1, step: 1, value: iP, format: function (v) { return PROMPTS[v].toLocaleString("en-US") + " tokens"; } }, function (v) { iP = v; draw(); });
+      F.slider(c, "answer", { min: 0, max: ANSWERS.length - 1, step: 1, value: iA, format: function (v) { return ANSWERS[v].toLocaleString("en-US") + " tokens"; } }, function (v) { iA = v; draw(); });
+      F.toggle(c, "compare: no KV cache", false, function (on) { cmp = on; draw(); });
+      var out = F.readout();
+      draw();
+    }
+  });
+
+  Figs.define("c19-kv-growth", {
+    title: "KV-cache memory grows with every token: MHA vs GQA vs MQA",
+    libs: ["plotly"],
+    hint: "The Llama 3 70B architecture (80 layers, 64 query heads of size 128; Llama 3 paper, Table 3), given 64, 8 (the real model) or 1 KV heads. Each line is Proposition 19.1; the dashed line is one 80 GB H100. Sizes use binary units, as in the text (1 GB = 2³⁰ bytes). Raise the batch or switch the cache to fp8.",
+    render: function (F) {
+      var t = F.t;
+      var stage = F.stage(360);
+      var lT = 17, lB = 0, kvb = 2, TMAX = 131072, GiB = Math.pow(2, 30);
+      var KINDS = [
+        { name: "MHA, 64 KV heads", h: 64, c: t.c.red },
+        { name: "GQA, 8 KV heads (Llama 3 70B)", h: 8, c: t.c.blue },
+        { name: "MQA, 1 KV head", h: 1, c: t.c.green }
+      ];
+      function perTok(h) { return 2 * 80 * h * 128 * kvb; }
+      function bin(b) {
+        if (b >= Math.pow(2, 40)) return trimNum(b / Math.pow(2, 40), 2) + " TB";
+        if (b >= GiB) return trimNum(b / GiB, 1) + " GB";
+        if (b >= Math.pow(2, 20)) return trimNum(b / Math.pow(2, 20), 1) + " MB";
+        return trimNum(b / 1024, 0) + " KB";
+      }
+      var xs = F.linspace(0, TMAX, 65);
+      var TV = [0, 32768, 65536, 98304, 131072];
+      function draw() {
+        var T = Math.pow(2, lT), B = Math.pow(2, lB);
+        var traces = KINDS.map(function (k) {
+          return { x: xs, y: xs.map(function (x) { return perTok(k.h) * x * B / GiB; }), mode: "lines", line: { color: k.c, width: 3 },
+            name: k.name + ": " + bin(perTok(k.h) * T * B),
+            hovertemplate: k.name + "<br>%{x:,} tokens → %{y:,.1f} GB<extra></extra>" };
+        });
+        traces.push({ x: [T, T, T], y: KINDS.map(function (k) { return perTok(k.h) * T * B / GiB; }), mode: "markers", showlegend: false,
+          marker: { size: 12, color: KINDS.map(function (k) { return k.c; }), line: { color: t.bg, width: 2 } }, hoverinfo: "skip" });
+        var ymax = perTok(64) * TMAX * B / GiB * 1.06;
+        out.set("per token: " + KINDS.map(function (k) { return k.name.split(",")[0] + " " + bin(perTok(k.h)); }).join(" · ") +
+          "   (= 2 × 80 layers × H_kv × 128 × " + kvb + " bytes)" +
+          "\nat T = " + (T / 1024) + "K tokens, batch " + B + ": " + KINDS.map(function (k) { return k.name.split(",")[0] + " " + bin(perTok(k.h) * T * B); }).join(" · ") +
+          "   (one H100 has 80 GB in total)");
+        return F.plot(stage, traces, {
+          xaxis: { title: { text: "context length T (tokens)" }, range: [0, TMAX * 1.02], tickvals: TV, ticktext: TV.map(function (v) { return v ? (v / 1024) + "K" : "0"; }) },
+          yaxis: { title: { text: "KV cache (GB)" }, range: [0, ymax], rangemode: "tozero" },
+          showlegend: true, legend: { orientation: "h", x: 0, y: 1.02, yanchor: "bottom", font: { size: 11.5 } },
+          shapes: [
+            { type: "line", xref: "paper", x0: 0, x1: 1, y0: 80, y1: 80, line: { color: t.c.purple, width: 1.5, dash: "dash" } },
+            { type: "line", x0: T, x1: T, y0: 0, y1: ymax, line: { color: t.muted, width: 1, dash: "dot" } }
+          ],
+          annotations: [{ xref: "paper", x: 1, xanchor: "right", y: 80, yanchor: "bottom", text: "80 GB: one H100", showarrow: false, font: { size: 11.5, color: t.c.purple } }],
+          margin: { l: 60, r: 16, t: 34, b: 48 }
+        });
+      }
+      var c = F.controls();
+      F.slider(c, "context T", { min: 10, max: 17, step: 1, value: lT, format: function (v) { return (Math.pow(2, v) / 1024) + "K"; } }, function (v) { lT = v; draw(); });
+      F.slider(c, "batch", { min: 0, max: 6, step: 1, value: lB, format: function (v) { return String(Math.pow(2, v)); } }, function (v) { lB = v; draw(); });
+      F.select(c, "cache in", [["2", "bf16 (2 bytes)"], ["1", "fp8 (1 byte)"]], "2", function (v) { kvb = parseFloat(v); draw(); });
+      var out = F.readout();
+      return draw();
+    }
+  });
+
+  /* 32 toy weights: one row of a matrix (normal, σ = 0.4, rounded to 2 decimals). */
+  var QW = [-0.57, -0.37, 0.16, -0.21, 0.21, 0.32, -0.58, 0.41, -0.24, 0.84, 0.29, -0.22, 0.08, 0.09, 0.13, 0.56,
+    0.21, 0.66, 0.25, -0.07, -0.61, -0.62, 0.08, 0.28, 0.58, -0.25, 0.03, -0.33, -0.17, -0.91, 0.3, -0.29];
+  function absmaxQuant(w, bits, group) {
+    var qmax = Math.pow(2, bits - 1) - 1, deq = [], q = [], scales = [];
+    for (var g0 = 0; g0 < w.length; g0 += group) {
+      var blk = w.slice(g0, g0 + group);
+      var s = Math.max.apply(null, blk.map(Math.abs)) / qmax;
+      scales.push(s);
+      blk.forEach(function (v) { var k = Math.max(-qmax, Math.min(qmax, Math.round(v / s))); q.push(k); deq.push(k * s); });
+    }
+    return { deq: deq, q: q, scales: scales, qmax: qmax };
+  }
+
+  Figs.define("c19-quant", {
+    title: "One outlier stretches the scale for every weight that shares it",
+    libs: ["plotly"],
+    hint: "32 toy weights (one row of a matrix), quantized with symmetric absmax. Blue dots: the weights; orange dashes: what comes back after quantizing; faint lines: the levels the scale allows. With one scale for the row, the outlier (6.0, off the top) makes the step so coarse that most weights round to 0. Switch to groups of 8 (real formats use 64–128): only the outlier's own group suffers.",
+    render: function (F) {
+      var t = F.t;
+      var stage = F.stage(360);
+      var bits = 4, group = 32, outlier = true, OI = 13, OV = 6, YR = 1.22;
+      function stats(w, r, skip) {
+        var err = 0, zeros = 0, lv = {}, n = 0;
+        w.forEach(function (v, i) {
+          if (i === skip) return;
+          n++; err += Math.abs(r.deq[i] - v);
+          if (r.q[i] === 0) zeros++;
+          lv[r.q[i]] = 1;
+        });
+        return { err: err / n, zeros: zeros, n: n, levels: Object.keys(lv).length };
+      }
+      function draw() {
+        var w = QW.slice();
+        if (outlier) w[OI] = OV;
+        var r = absmaxQuant(w, bits, group), r0 = absmaxQuant(QW, bits, group);
+        var skip = outlier ? OI : -1;
+        var st = stats(w, r, skip), st0 = stats(QW, r0, skip);
+        var idx = w.map(function (v, i) { return i; });
+        var shapes = [], ann = [];
+        r.scales.forEach(function (s, gi) {
+          var xa = gi * group - 0.5, xb = xa + group;
+          if (s >= 0.028) {
+            for (var k = -r.qmax; k <= r.qmax; k++) {
+              if (Math.abs(k * s) <= YR) shapes.push({ type: "line", x0: xa + 0.1, x1: xb - 0.1, y0: k * s, y1: k * s, layer: "below",
+                line: { color: k === 0 ? t.axis : t.faint, width: k === 0 ? 1.2 : 1 } });
+            }
+          }
+          if (gi > 0) shapes.push({ type: "line", x0: xa, x1: xa, y0: -YR, y1: YR, line: { color: t.muted, width: 1, dash: "dot" } });
+          var big = outlier && Math.floor(OI / group) === gi;
+          ann.push({ x: (xa + xb) / 2, y: YR, yanchor: "bottom", yshift: 4, showarrow: false, text: (group < 32 ? "group " + (gi + 1) + ": " : "one scale for the row: ") + "s = " + F.fmt(s, 3),
+            font: { size: 11.5, color: big ? t.c.red : t.muted } });
+        });
+        var ex = [], ey = [];
+        idx.forEach(function (i) { if (i === skip) return; ex.push(i, i, null); ey.push(w[i], r.deq[i], null); });
+        var traces = [
+          { x: ex, y: ey, mode: "lines", line: { color: F.alpha(t.c.red, 0.75), width: 2 }, name: "rounding error", hoverinfo: "skip" },
+          { x: idx.filter(function (i) { return i !== skip; }), y: idx.filter(function (i) { return i !== skip; }).map(function (i) { return w[i]; }),
+            mode: "markers", name: "original weight", marker: { size: 8, color: t.c.blue }, hovertemplate: "w = %{y:.2f}<extra></extra>" },
+          { x: idx.filter(function (i) { return i !== skip; }), y: idx.filter(function (i) { return i !== skip; }).map(function (i) { return r.deq[i]; }),
+            mode: "markers", name: "after quantizing", marker: { symbol: "line-ew", size: 15, color: t.c.orange, line: { color: t.c.orange, width: 3 } },
+            hovertemplate: "ŵ = %{y:.3f}<extra></extra>" }
+        ];
+        if (outlier) traces.push({ x: [OI], y: [YR * 0.9], mode: "markers+text", showlegend: false, text: ["outlier: 6.0 ↑"], textposition: "middle left",
+          marker: { symbol: "triangle-up", size: 13, color: t.c.red }, textfont: { size: 12, color: t.c.red }, hoverinfo: "skip" });
+        var head = group === 32 ? "one scale for the row: s = max|w| / " + r.qmax + " = " + F.fmt(outlier ? OV : 0.91, 2) + " / " + r.qmax + " = " + F.fmt(r.scales[0], 3)
+          : "4 groups of 8, one scale each: s = " + r.scales.map(function (s) { return F.fmt(s, 3); }).join(", ");
+        var tail = (outlier ? "the 31 ordinary weights: " : "the 32 weights: ") + st.zeros + " round to 0" +
+          (group === 32 ? ", using " + st.levels + " of the " + (2 * r.qmax + 1) + " int" + bits + " levels" : "") +
+          "; mean error " + F.fmt(st.err, 3) + (outlier ? "  (" + F.fmt(st0.err, 3) + " if the outlier weren't there)" : "");
+        out.set(head + "\n" + tail);
+        return F.plot(stage, traces, {
+          xaxis: { title: { text: "weight index (one row of the matrix)" }, range: [-0.7, 31.7], dtick: 4, showgrid: false, zeroline: false },
+          yaxis: { title: { text: "weight value" }, range: [-YR, YR], showgrid: false, zeroline: false },
+          shapes: shapes, annotations: ann,
+          showlegend: true, legend: { orientation: "h", x: 0, y: -0.2, font: { size: 11.5 } },
+          margin: { l: 54, r: 14, t: 32, b: 78 }
+        });
+      }
+      var c = F.controls();
+      F.select(c, "format", [["4", "int4 (levels −7…7)"], ["8", "int8 (levels −127…127)"]], "4", function (v) { bits = parseInt(v, 10); draw(); });
+      F.select(c, "scales", [["32", "one per row"], ["8", "one per group of 8"]], "32", function (v) { group = parseInt(v, 10); draw(); });
+      F.toggle(c, "outlier", true, function (on) { outlier = on; draw(); });
+      var out = F.readout();
+      return draw();
+    }
+  });
+
+  Figs.define("c19-spec", {
+    title: "Speculative decoding: how long should the draft be?",
+    libs: ["plotly"],
+    hint: "Blue: expected tokens per call of the big model, (1 − α^(γ+1))/(1 − α) (Proposition 19.6); it can never pass 1/(1 − α). Orange: the wall-clock speed-up once you pay for γ draft steps, each costing a fraction c of a target step (Leviathan et al., Thm 3.8). Lower the acceptance rate α or raise the draft cost c, and the best draft length shrinks.",
+    render: function (F) {
+      var t = F.t;
+      var stage = F.stage(340);
+      var a = 0.8, c = 0.05, gam = 4, GMAX = 16;
+      function E(g) { return (1 - Math.pow(a, g + 1)) / (1 - a); }
+      function S(g) { return E(g) / (1 + g * c); }
+      function draw() {
+        var gs = [];
+        for (var g = 1; g <= GMAX; g++) gs.push(g);
+        var best = 1;
+        gs.forEach(function (g) { if (S(g) > S(best) + 1e-12) best = g; });
+        var ceil = 1 / (1 - a), ymax = Math.max(E(GMAX), 2) * 1.15;
+        var traces = [
+          { x: gs, y: gs.map(E), mode: "lines+markers", name: "tokens per target call", line: { color: t.c.blue, width: 3 }, marker: { size: 6 },
+            hovertemplate: "γ = %{x}: %{y:.2f} tokens per call<extra></extra>" },
+          { x: gs, y: gs.map(S), mode: "lines+markers", name: "wall-clock speed-up (×)", line: { color: t.c.orange, width: 3 }, marker: { size: 6 },
+            hovertemplate: "γ = %{x}: %{y:.2f}× faster<extra></extra>" },
+          { x: [gam, gam], y: [E(gam), S(gam)], mode: "markers", showlegend: false, hoverinfo: "skip",
+            marker: { size: 15, color: [t.c.blue, t.c.orange], line: { color: t.bg, width: 2 } } },
+          { x: [best], y: [S(best)], mode: "markers+text", showlegend: false, hoverinfo: "skip", text: ["best γ = " + best], textposition: best >= 14 ? "bottom left" : best <= 2 ? "top right" : "bottom center",
+            marker: { symbol: "star", size: 16, color: t.c.orange, line: { color: t.bg, width: 1 } }, textfont: { size: 12, color: t.c.orange } }
+        ];
+        var shapes = [], ann = [];
+        if (ceil < ymax) {
+          shapes.push({ type: "line", xref: "paper", x0: 0, x1: 1, y0: ceil, y1: ceil, line: { color: t.muted, dash: "dot", width: 1.5 } });
+          ann.push({ xref: "paper", x: 1, xanchor: "right", y: ceil, yanchor: "bottom", showarrow: false, text: "ceiling 1/(1 − α) = " + trimNum(ceil, 2), font: { size: 11.5, color: t.muted } });
+        }
+        shapes.push({ type: "line", y0: 1, y1: 1, xref: "paper", x0: 0, x1: 1, line: { color: t.faint, width: 1 } });
+        ann.push({ xref: "paper", x: 0.995, xanchor: "right", y: 1, yanchor: "top", showarrow: false, text: "1 = plain decoding", font: { size: 11, color: t.muted } });
+        out.set("γ = " + gam + ":  tokens per call = (1 − " + trimNum(a, 2) + supNum(gam + 1) + ") / (1 − " + trimNum(a, 2) + ") = " + E(gam).toFixed(2) +
+          ";   speed-up = " + E(gam).toFixed(2) + " / (1 + " + gam + " × " + trimNum(c, 2) + ") = " + S(gam).toFixed(2) + "×" + (S(gam) < 1 ? " (slower than plain decoding)" : "") +
+          "\nbest draft length for α = " + trimNum(a, 2) + ", c = " + trimNum(c, 2) + ":  γ = " + best + " → " + S(best).toFixed(2) + "×" +
+          "   (ceiling: 1/(1 − α) = " + trimNum(ceil, 2) + " tokens per call)");
+        return F.plot(stage, traces, {
+          xaxis: { title: { text: "draft length γ (tokens proposed per round)" }, range: [0.5, GMAX + 0.5], dtick: 1 },
+          yaxis: { title: { text: "tokens per call  ·  speed-up" }, range: [0, ymax] },
+          showlegend: true, legend: { orientation: "h", x: 0, y: 1.02, yanchor: "bottom", font: { size: 11.5 } },
+          shapes: shapes, annotations: ann,
+          margin: { l: 52, r: 16, t: 34, b: 46 }
+        });
+      }
+      var ctl = F.controls();
+      F.slider(ctl, "acceptance α", { min: 0.3, max: 0.95, step: 0.05, value: a, format: function (v) { return v.toFixed(2); } }, function (v) { a = v; draw(); });
+      F.slider(ctl, "draft cost c", { min: 0, max: 0.3, step: 0.01, value: c, format: function (v) { return v.toFixed(2); } }, function (v) { c = v; draw(); });
+      F.slider(ctl, "draft length γ", { min: 1, max: GMAX, step: 1, value: gam, format: function (v) { return String(v); } }, function (v) { gam = v; draw(); });
+      var out = F.readout();
+      return draw();
+    }
+  });
 })();
