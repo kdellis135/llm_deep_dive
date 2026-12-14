@@ -108,6 +108,7 @@ extra_javascript:
   - javascripts/figs/nn.js
   - javascripts/figs/transformer.js
   - javascripts/figs/scale.js
+  - javascripts/figs/frontier.js
 
 extra_css:
   - stylesheets/extra.css
