@@ -106,6 +106,7 @@ extra_javascript:
   - javascripts/figs/ml-a.js
   - javascripts/figs/ml-b.js
   - javascripts/figs/nn.js
+  - javascripts/figs/transformer.js
 
 extra_css:
   - stylesheets/extra.css
