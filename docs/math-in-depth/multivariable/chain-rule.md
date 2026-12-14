@@ -1,5 +1,6 @@
 ---
 description: "Jacobians and the multivariable chain rule, computational graphs, forward vs reverse mode autodiff, and backpropagation derived by hand for a neuron and a full layer."
+level: optional
 ---
 
 # Jacobians, the chain rule and backprop

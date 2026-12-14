@@ -1,5 +1,6 @@
 ---
 description: "Partial derivatives and the gradient: what differentiability really means in many dimensions, directional derivatives, steepest ascent and a first look at gradient descent."
+level: optional
 ---
 
 # Partial derivatives and the gradient

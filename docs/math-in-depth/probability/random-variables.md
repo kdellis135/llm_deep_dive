@@ -1,5 +1,6 @@
 ---
 description: "Random variables, expectation, linearity of expectation, variance, and expected loss: the quantity every machine learning model is trained to minimize."
+level: optional
 ---
 
 # Random variables and expectation

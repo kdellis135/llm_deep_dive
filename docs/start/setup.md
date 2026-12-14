@@ -1,6 +1,8 @@
 ---
 seo_title: "Setup & How to Study LLMs"
 description: "Set up a Python environment that runs every code sample on LLM Deep Dive, learn the repository layout, and adopt a study method that turns reading into understanding."
+level: core
+time: "25 min"
 ---
 
 # Setup & How to Study
@@ -47,6 +49,7 @@ llm_deep_dive/
 │   ├── sae.py            # Ch 24 — sparse autoencoder recovering features from superposition
 │   ├── rag.py            # Ch 26 — chunking, BM25, dense search, RRF
 │   └── test_all.py       # 60 checks, many against PyTorch reference implementations
+├── tools/                # site checks: link checker, headless-browser smoke test
 └── mkdocs.yml
 ```
 
@@ -61,19 +64,42 @@ mkdocs serve      # open http://127.0.0.1:8000
 
 Understanding comes from **retrieval and generation**, not re-reading. A method that works:
 
-1. **Preview.** Read the chapter's "In this chapter" box and the headings (2 minutes).
-2. **Read actively.** When you hit a **Theorem**, stop and try to prove it before opening the **Proof**. Even a failed attempt makes the proof stick.
-3. **Re-derive on paper.** After each section, close the page and write the key equation from memory, with shapes.
-4. **Code it.** Re-type the code rather than copy-pasting it. Change one thing and predict the effect before running it.
-5. **Explain it.** Write a 5-sentence explanation for a colleague. If you can't, re-read the gap.
-6. **Space it.** Revisit the [Formula Sheet](../appendix/formulas.md) after 1 day, 1 week and 1 month.
+1. **Preview.** Read the page's "In this lesson/chapter" box and skim the headings (2 minutes).
+2. **Play first.** Before reading a figure's explanation, move its sliders and predict what will happen. Being surprised is how intuition gets built.
+3. **Check yourself.** Answer each "Check yourself" box *before* opening the answers. A wrong guess you then correct sticks better than a right answer you read.
+4. **Write it down.** After each section, close the page and write the key equation from memory, with shapes.
+5. **Code it.** Re-type the code rather than copy-pasting it. Change one thing and predict the effect before running it.
+6. **Explain it.** Write a 5-sentence explanation for a colleague. If you can't, re-read the gap.
+7. **Space it.** Mark the page complete, and come back to its "Check yourself" questions after a few days. Revisit the [Formula Sheet](../appendix/formulas.md) after 1 day, 1 week and 1 month.
+
+Proofs are optional on the core path. When you do read one, try to prove the result yourself first, then open the fold.
 
 !!! tip "Shape discipline"
     About 80% of the bugs (and the confusion) in deep learning are **shape** problems. Whenever you see a tensor expression, annotate its shape, e.g. `(B, T, C)`. Every code sample on this site does this, and you should too.
 
-## 4. Admonition legend
+## 4. How to read a page
+
+Above each title, a label says whether the page is on the **Core path** or **Optional · deeper**, with a time estimate. Inside a page, sections a first-time reader can skip carry an **Optional** badge, and are dimmed in the left sidebar too.
 
 The site uses the same colored boxes everywhere:
+
+!!! prereq "Before you start"
+    What the page assumes, with links to where it's taught.
+
+!!! key "Key idea"
+    The one sentence to remember from a section.
+
+!!! recall "Refresher"
+    A quick reminder of background math, right where it's needed.
+
+!!! example "Worked example"
+    The idea with real numbers, step by step.
+
+!!! question "Check yourself"
+    A 30-second self-test. Answer before opening the answers.
+
+!!! deeper "Optional: go deeper"
+    Pointers to fuller treatments, proofs, books and longer videos.
 
 !!! definition "Definition"
     A precise statement of what a term means. Terms are used **only** in their defined sense from then on.
@@ -101,6 +127,11 @@ The site uses the same colored boxes everywhere:
 
 ## 5. A note on the math prerequisites
 
-You need high-school algebra and the willingness to read notation slowly. Part I rebuilds everything else. If a symbol is ever unclear, the [Notation](notation.md) page and the [Glossary](../appendix/glossary.md) define it once for the whole site.
+You need school algebra and the willingness to read notation slowly. [Math Essentials](../essentials/index.md) (M1–M8, about seven hours) teaches everything else the core path uses, visually and with numbers. If a symbol is ever unclear, the [Notation](notation.md) page and the [Glossary](../appendix/glossary.md) define it once for the whole site.
 
-Part I is a condensed version of the math. If you want the full treatment, with proofs at a slower pace and MIT lecture videos for every lesson, work through [Math in Depth](../math-in-depth/index.md) first, or alongside. Its Phases 1–8 cover everything this site uses; Phases 9–10 are optional.
+There are two optional layers of depth behind the Essentials:
+
+- **[Math Reference (Ch. 1–5)](../math/linear-algebra.md):** the full math with proofs, matrix calculus, eigenvalues and the SVD. Chapters link to it as "for the full derivation, see §2.5".
+- **[Math in Depth](../math-in-depth/index.md):** a 45-lesson university-style course with MIT lecture videos for every lesson. Its Phases 1–8 cover everything this site uses; Phases 9–10 go further.
+
+Follow the [Learning Path](path.md) for the order to take everything in.

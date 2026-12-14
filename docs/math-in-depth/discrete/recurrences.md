@@ -1,5 +1,6 @@
 ---
 description: "Recurrences for divide-and-conquer algorithms: analyzing merge sort, the master theorem with proof, and solving linear recurrences like Fibonacci."
+level: optional
 ---
 
 # Recurrences and divide and conquer

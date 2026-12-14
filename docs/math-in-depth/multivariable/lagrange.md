@@ -1,5 +1,6 @@
 ---
 description: "Lagrange multipliers explained with the level-set picture: the method, eigenvectors as constrained optima, maximum entropy, several constraints and the meaning of λ."
+level: optional
 ---
 
 # Lagrange multipliers

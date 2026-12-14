@@ -1,5 +1,6 @@
 ---
 description: "Sets, functions, injections and bijections, and summation notation, made precise, plus the notation you will meet on page one of every machine learning paper."
+level: optional
 ---
 
 # Sets, functions and notation

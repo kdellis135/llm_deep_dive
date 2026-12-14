@@ -1,5 +1,6 @@
 ---
 description: "Learn to read and write mathematical proofs: logical connectives, quantifiers, direct proof, contrapositive, contradiction, induction and proving if-and-only-if."
+level: optional
 ---
 
 # Logic and proofs

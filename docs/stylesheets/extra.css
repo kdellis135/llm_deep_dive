@@ -206,7 +206,8 @@ mjx-container[display="true"] { margin: 1.1em 0 !important; }
 .fig .fig-readout { font-family: var(--md-code-font-family); font-size: .7rem; margin-top: .45rem; color: var(--md-default-fg-color--light); white-space: pre-wrap; line-height: 1.6; }
 .fig .fig-hint { font-size: .68rem; color: var(--md-default-fg-color--light); margin-top: .4rem; font-style: italic; }
 .fig .fig-error { font-size: .72rem; color: #c62828; padding: .6rem; border: 1px dashed #c62828; border-radius: .3rem; }
-.fig .fig-svg text { fill: currentColor; }
+/* Default fill for SVG text is the page colour (inherited, so explicit fill attributes still win). */
+.fig .fig-svg { fill: currentColor; }
 .fig .fig-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .68rem; color: var(--md-default-fg-color--light); margin-top: .35rem; }
 .fig .fig-legend i { display: inline-block; width: .8rem; height: .22rem; border-radius: .1rem; vertical-align: middle; margin-right: .3rem; }
 /* JSXGraph boards blend into the page in both schemes */
@@ -257,6 +258,5 @@ mjx-container[display="true"] { margin: 1.1em 0 !important; }
 /* ---------- Learning path ---------- */
 .md-typeset .path-stage { border-left: 3px solid var(--md-accent-fg-color); padding: .1rem 0 .1rem 1rem; margin: 1.4rem 0; }
 .md-typeset .path-stage > p:first-child { margin-bottom: .4rem; }
-.md-typeset .progress-list li { list-style: none; margin-left: -1.2rem; }
-.md-typeset .progress-list li::before { content: "○"; display: inline-block; width: 1.2rem; color: var(--md-default-fg-color--lighter); }
-.md-typeset .progress-list li.is-done::before { content: "●"; color: #12a37f; }
+.md-typeset .path-stage h3 { margin-top: .4rem; }
+.md-typeset .path-meta { font-size: .74rem; color: var(--md-default-fg-color--light); }

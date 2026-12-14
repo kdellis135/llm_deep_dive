@@ -1,5 +1,6 @@
 ---
 description: "Maximum likelihood estimation and MAP: what makes an estimator good, how MLE explains squared-error and cross-entropy loss, and Bayesian inference with priors."
+level: optional
 ---
 
 # Estimation, MLE and MAP

@@ -1,5 +1,6 @@
 ---
 description: "Constrained optimization: inequality constraints, the KKT conditions, Lagrangian duality, and support vector machines as a worked example."
+level: optional
 ---
 
 # Constraints, KKT and duality

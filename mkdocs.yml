@@ -72,6 +72,9 @@ markdown_extensions:
   - pymdownx.snippets:
       base_path: ["."]
       check_paths: true
+      # Hover definitions for acronyms (MLE, KL, RoPE, …) on every page
+      auto_append:
+        - includes/abbreviations.md
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -98,6 +101,10 @@ extra_javascript:
   # Library figures: core.js first, then one module per area (see AUTHORING.md)
   - javascripts/figs/core.js
   - javascripts/figs/start.js
+  - javascripts/figs/essentials-a.js
+  - javascripts/figs/essentials-b.js
+  - javascripts/figs/ml-a.js
+  - javascripts/figs/ml-b.js
 
 extra_css:
   - stylesheets/extra.css
@@ -105,9 +112,59 @@ extra_css:
 nav:
   - Home: index.md
   - Start Here:
+      - The Learning Path: start/path.md
       - Setup & How to Study: start/setup.md
       - Notation & Conventions: start/notation.md
-  - "Part I · Math Foundations":
+  - "Math Essentials":
+      - essentials/index.md
+      - M1. Functions, Exp & Log: essentials/functions.md
+      - M2. Vectors & Dot Products: essentials/vectors.md
+      - M3. Matrices: essentials/matrices.md
+      - M4. Derivatives & Chain Rule: essentials/derivatives.md
+      - M5. Gradients & Gradient Descent: essentials/gradients.md
+      - M6. Probability: essentials/probability.md
+      - M7. Mean, Variance & Likelihood: essentials/statistics.md
+      - M8. Entropy & Cross-Entropy: essentials/information.md
+  - "ML Fundamentals":
+      - ml/index.md
+      - ML1. What Is Machine Learning?: ml/what-is-ml.md
+      - ML2. Linear Regression: ml/linear-regression.md
+      - ML3. Classification: ml/classification.md
+      - ML4. Overfitting & Validation: ml/generalization.md
+      - ML5. Evaluating Models: ml/evaluation.md
+      - ML6. k-NN, Trees & Ensembles: ml/classic-models.md
+      - ML7. Unsupervised Learning: ml/unsupervised.md
+  - "Part II · Neural Networks":
+      - 6. Neurons & MLPs: nn/mlp.md
+      - 7. Backpropagation & Autograd: nn/backprop.md
+      - 8. Training Deep Networks: nn/training.md
+      - 9. Language Modeling Basics: nn/language-modeling.md
+  - "Part III · The Transformer":
+      - 10. Tokenization: transformer/tokenization.md
+      - 11. Embeddings & Positions: transformer/positions.md
+      - 12. Attention: transformer/attention.md
+      - 13. The Transformer Block: transformer/block.md
+      - 14. GPT from Scratch: transformer/gpt.md
+  - "Part IV · Training at Scale":
+      - 15. Pretraining: scale/pretraining.md
+      - 16. Distributed Training & Precision: scale/distributed.md
+      - 17. Scaling Laws: scale/scaling-laws.md
+  - "Part V · Inference":
+      - 18. Decoding & Sampling: inference/decoding.md
+      - 19. Efficient Inference: inference/efficient.md
+  - "Part VI · Frontier Models":
+      - 20. Modern Architectures: frontier/architectures.md
+      - 21. Post-Training & Alignment: frontier/post-training.md
+      - 22. Reasoning Models: frontier/reasoning.md
+      - 23. Fine-Tuning in Practice: frontier/fine-tuning.md
+      - 24. Interpretability: frontier/interpretability.md
+  - "Part VII · Applying LLMs":
+      - 25. Prompt & Context Engineering: applied/prompting.md
+      - 26. Embeddings & RAG: applied/rag.md
+      - 27. Tool Use & Agents: applied/agents.md
+      - 28. Building with Claude: applied/claude-api.md
+      - 29. Evaluation & Production: applied/production.md
+  - "Math Reference (Ch. 1–5)":
       - 1. Linear Algebra: math/linear-algebra.md
       - 2. Calculus & Matrix Calculus: math/calculus.md
       - 3. Probability & Statistics: math/probability.md
@@ -187,37 +244,12 @@ nav:
       - Reference:
           - Notation cheat sheet: math-in-depth/reference/notation.md
           - Free resources: math-in-depth/reference/resources.md
-  - "Part II · Neural Networks":
-      - 6. Neurons & MLPs: nn/mlp.md
-      - 7. Backpropagation & Autograd: nn/backprop.md
-      - 8. Training Deep Networks: nn/training.md
-      - 9. Language Modeling Basics: nn/language-modeling.md
-  - "Part III · The Transformer":
-      - 10. Tokenization: transformer/tokenization.md
-      - 11. Embeddings & Positions: transformer/positions.md
-      - 12. Attention: transformer/attention.md
-      - 13. The Transformer Block: transformer/block.md
-      - 14. GPT from Scratch: transformer/gpt.md
-  - "Part IV · Training at Scale":
-      - 15. Pretraining: scale/pretraining.md
-      - 16. Distributed Training & Precision: scale/distributed.md
-      - 17. Scaling Laws: scale/scaling-laws.md
-  - "Part V · Inference":
-      - 18. Decoding & Sampling: inference/decoding.md
-      - 19. Efficient Inference: inference/efficient.md
-  - "Part VI · Frontier Models":
-      - 20. Modern Architectures: frontier/architectures.md
-      - 21. Post-Training & Alignment: frontier/post-training.md
-      - 22. Reasoning Models: frontier/reasoning.md
-      - 23. Fine-Tuning in Practice: frontier/fine-tuning.md
-      - 24. Interpretability: frontier/interpretability.md
-  - "Part VII · Applying LLMs":
-      - 25. Prompt & Context Engineering: applied/prompting.md
-      - 26. Embeddings & RAG: applied/rag.md
-      - 27. Tool Use & Agents: applied/agents.md
-      - 28. Building with Claude: applied/claude-api.md
-      - 29. Evaluation & Production: applied/production.md
   - Appendix:
       - Formula Sheet: appendix/formulas.md
       - Glossary: appendix/glossary.md
       - Resources: appendix/resources.md
+
+# Fail strict builds on links to missing pages or section anchors.
+validation:
+  links:
+    anchors: warn

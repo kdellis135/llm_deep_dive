@@ -1,5 +1,6 @@
 ---
 description: "The singular value decomposition for every matrix, where it comes from, low-rank approximation (Eckart–Young), principal component analysis (PCA) and the pseudoinverse."
+level: optional
 ---
 
 # SVD and PCA

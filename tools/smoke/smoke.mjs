@@ -11,9 +11,11 @@
 // Usage (from the repo root, after `python -m mkdocs build -d <dir>`):
 //   node tools/smoke/smoke.mjs --site <dir> [--pages nn/mlp,essentials/vectors]
 //                              [--dark] [--shots <dir>] [--fullpage] [--jobs 4]
+//                              [--width 1280]
 // --pages takes page paths relative to the site root (with or without a trailing
 // slash); without it, every page is checked. --shots saves one PNG per figure
-// (and per page with --fullpage) so you can look at them.
+// (and per page with --fullpage) so you can look at them. --width sets the
+// viewport width in px (default 1280); use --width 390 to check phone layouts.
 // Exit code 1 if any problem is found.
 
 import http from "node:http";
@@ -30,6 +32,7 @@ const SHOTS = opt("shots", null);
 const FULLPAGE = !!opt("fullpage", false);
 const JOBS = parseInt(opt("jobs", "4"), 10);
 const TIMEOUT = parseInt(opt("timeout", "45000"), 10);
+const WIDTH = parseInt(opt("width", "1280"), 10);
 
 if (!fs.existsSync(path.join(SITE, "index.html"))) {
   console.error("No built site at " + SITE + " (run: python -m mkdocs build -d <dir>)");
@@ -114,7 +117,7 @@ async function settle(page, label) {
 
 async function check(rel) {
   const page = await browser.newPage();
-  await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
+  await page.setViewport({ width: WIDTH, height: 900, deviceScaleFactor: 1 });
   const errors = [];
   page.on("pageerror", (e) => errors.push("JS error: " + (e.message || e).toString().split("\n")[0]));
   page.on("console", (m) => {

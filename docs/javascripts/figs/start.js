@@ -313,4 +313,84 @@
       });
     }
   });
+  /* ------------------------------------------------- D3: learning-path map */
+  // Built from the .path-stage blocks on the page, so the list lives in one place.
+  Figs.define("p1-path-map", {
+    title: "Your map of the path",
+    libs: ["d3"],
+    hint: "Green: pages you have marked complete. Orange: where to continue. Click any stop to open it.",
+    render: function (F) {
+      var t = F.t, d3 = window.d3;
+      var prog = window.LDDProgress ? window.LDDProgress.load() : {};
+      var keyOf = window.LDDProgress ? window.LDDProgress.keyOf : function () { return null; };
+      var stages = Array.prototype.map.call(document.querySelectorAll(".path-stage"), function (st) {
+        var h = st.querySelector("h3");
+        var name = h ? h.textContent.replace(/^Stage\s*/, "").replace(/¶$/, "").trim() : "";
+        var items = Array.prototype.map.call(st.querySelectorAll(".progress-list a[href]"), function (a) {
+          var txt = a.textContent.trim();
+          var m = txt.match(/^(M\d+|ML\d+|\d+)\./);
+          return { title: txt, id: m ? m[1] : txt.split(/[\s:&]/)[0], href: a.href, done: !!prog[keyOf(a.href)] };
+        });
+        return { name: name, items: items };
+      }).filter(function (s) { return s.items.length; });
+      if (!stages.length) { F.readout().set("(no stages on this page)"); return; }
+
+      var W = 820, rowH = 46, top = 22, x0 = 300, maxN = d3.max(stages, function (s) { return s.items.length; });
+      var dx = Math.min(92, (W - x0 - 70) / Math.max(1, maxN - 1));
+      var H = top + stages.length * rowH + 4;
+      var stage = F.stage(H);
+      stage.style.height = "auto"; stage.style.aspectRatio = W + " / " + H;
+      var svg = F.svg(stage, W, H);
+
+      var pts = [], next = null;
+      stages.forEach(function (s, i) {
+        s.items.forEach(function (it, j) {
+          it.x = x0 + j * dx; it.y = top + i * rowH + 8; it.stage = i;
+          pts.push(it);
+          if (!it.done && !next) next = it;
+        });
+      });
+      // the line through every stop, in order
+      var line = [];
+      pts.forEach(function (p, k) {
+        if (k > 0 && p.stage !== pts[k - 1].stage) {
+          var q = pts[k - 1];   // go right of the last label, down, then back left above the next row
+          line.push([q.x + 20, q.y], [q.x + 20, p.y - 14], [p.x, p.y - 14]);
+        }
+        line.push([p.x, p.y]);
+      });
+      svg.append("path").attr("d", d3.line().curve(d3.curveLinear)(line))
+        .attr("fill", "none").attr("stroke", t.faint).attr("stroke-width", 3).attr("stroke-linejoin", "round");
+
+      // stage labels + per-stage progress
+      svg.selectAll("text.st").data(stages).enter().append("text")
+        .attr("x", 6).attr("y", function (s, i) { return top + i * rowH + 12; })
+        .attr("font-size", 12.5).attr("font-weight", 600).attr("fill", t.fg)
+        .text(function (s) { var n = s.name.split(/[:,]/)[0]; return n.length > 40 ? n.slice(0, 39) + "…" : n; });
+      svg.selectAll("text.cnt").data(stages).enter().append("text")
+        .attr("x", W - 6).attr("text-anchor", "end").attr("y", function (s, i) { return top + i * rowH + 12; })
+        .attr("font-size", 11).attr("fill", t.muted).attr("font-family", t.mono)
+        .text(function (s) { return s.items.filter(function (x) { return x.done; }).length + "/" + s.items.length; });
+
+      var g = svg.selectAll("g.stop").data(pts).enter().append("a")
+        .attr("href", function (p) { return p.href; }).append("g").attr("class", "stop").style("cursor", "pointer");
+      g.append("title").text(function (p) { return p.title + (p.done ? "  ✓ complete" : ""); });
+      g.filter(function (p) { return p === next; }).append("circle")
+        .attr("cx", function (p) { return p.x; }).attr("cy", function (p) { return p.y; }).attr("r", 15)
+        .attr("fill", "none").attr("stroke", t.c.orange).attr("stroke-width", 2).attr("opacity", 0.6);
+      g.append("circle").attr("cx", function (p) { return p.x; }).attr("cy", function (p) { return p.y; }).attr("r", 9)
+        .attr("fill", function (p) { return p.done ? t.c.green : p === next ? t.c.orange : t.bg; })
+        .attr("stroke", function (p) { return p.done ? t.c.green : p === next ? t.c.orange : t.muted; })
+        .attr("stroke-width", 2);
+      g.append("text").attr("x", function (p) { return p.x; }).attr("y", function (p) { return p.y + 23; })
+        .attr("text-anchor", "middle").attr("font-size", 10.5).attr("font-family", t.mono)
+        .attr("fill", function (p) { return p === next ? t.c.orange : t.muted; })
+        .text(function (p) { return p.id; });
+
+      var done = pts.filter(function (p) { return p.done; }).length;
+      var out = F.readout();
+      if (next) out.html(done + " of " + pts.length + " pages complete.  Next up: <a href=\"" + next.href + "\">" + next.title + "</a>");
+      else out.set("All " + pts.length + " pages complete. Time for the optional depth sections!");
+    }
+  });
 })();

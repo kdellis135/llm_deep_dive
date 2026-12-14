@@ -1,5 +1,6 @@
 ---
 description: "The epsilon-delta definition of a limit built up step by step, with limit laws, the squeeze theorem, sin(x)/x, limits of sequences and continuity."
+level: optional
 ---
 
 # Limits and continuity

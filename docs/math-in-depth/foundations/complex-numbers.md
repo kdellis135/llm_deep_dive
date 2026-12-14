@@ -1,5 +1,6 @@
 ---
 description: "Complex numbers as rotations: the complex plane, polar form, Euler's formula, roots of unity and the fundamental theorem of algebra, with interactive figures."
+level: optional
 ---
 
 # Complex numbers

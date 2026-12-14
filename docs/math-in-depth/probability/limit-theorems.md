@@ -1,5 +1,6 @@
 ---
 description: "Markov's and Chebyshev's inequalities, the law of large numbers, the central limit theorem and Hoeffding's inequality, with proofs and interactive simulations."
+level: optional
 ---
 
 # Inequalities and limit theorems

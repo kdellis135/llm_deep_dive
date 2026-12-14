@@ -1,5 +1,6 @@
 ---
 description: "Matrices are linear transformations: two ways to read a matrix times a vector, why matrix multiplication is composition, the transpose and special matrices."
+level: optional
 ---
 
 # Matrices are transformations

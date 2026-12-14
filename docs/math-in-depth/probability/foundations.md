@@ -1,5 +1,6 @@
 ---
 description: "The axioms of probability, conditional probability, the law of total probability, Bayes' theorem, independence and the Monty Hall problem, with worked examples."
+level: optional
 ---
 
 # Probability, conditioning and Bayes

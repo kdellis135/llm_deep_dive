@@ -1,5 +1,6 @@
 ---
 description: "Using derivatives: finding extrema, the mean value theorem, concavity, one-dimensional least squares, L'Hôpital's rule and Newton's method, with proofs."
+level: optional
 ---
 
 # Using derivatives

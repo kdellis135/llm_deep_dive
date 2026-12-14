@@ -1,5 +1,6 @@
 ---
 description: "Compression and coding: prefix-free codes, Kraft's inequality, Shannon's source coding theorem, Huffman coding and why prediction is compression."
+level: optional
 ---
 
 # Compression and coding

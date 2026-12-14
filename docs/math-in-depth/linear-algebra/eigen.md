@@ -1,5 +1,6 @@
 ---
 description: "Eigenvalues and eigenvectors explained visually: the characteristic equation, diagonalization, matrix powers and dynamics, and why complex eigenvalues mean rotation."
+level: optional
 ---
 
 # Eigenvalues and eigenvectors

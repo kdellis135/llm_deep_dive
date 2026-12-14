@@ -1,5 +1,6 @@
 ---
 description: "Solving Ax = b: the row and column pictures, Gaussian elimination, when a system has zero, one or infinitely many solutions, LU decomposition and the inverse."
+level: optional
 ---
 
 # Solving linear systems

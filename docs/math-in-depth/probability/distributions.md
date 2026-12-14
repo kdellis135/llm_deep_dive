@@ -1,5 +1,6 @@
 ---
 description: "The probability distributions that matter most: Bernoulli, binomial, geometric, Poisson, uniform, exponential and Gaussian, with means, variances and an interactive explorer."
+level: optional
 ---
 
 # The distribution zoo

@@ -1,5 +1,6 @@
 ---
 description: "Double integrals, change of variables and the Jacobian determinant, the Gaussian integral, and how probability densities transform under a change of variables."
+level: optional
 ---
 
 # Multiple integrals and change of variables

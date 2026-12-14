@@ -1,5 +1,6 @@
 ---
 description: "Standard errors, confidence intervals and hypothesis tests explained from first principles, with A/B testing of two proportions and the multiple comparisons trap."
+level: optional
 ---
 
 # Confidence intervals and tests

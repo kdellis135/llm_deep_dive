@@ -1,5 +1,6 @@
 ---
 description: "Integrals as limits of sums, the fundamental theorem of calculus with proof, substitution and integration by parts, improper integrals and integrals as averages."
+level: optional
 ---
 
 # Integrals

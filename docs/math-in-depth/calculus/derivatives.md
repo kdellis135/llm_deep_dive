@@ -1,5 +1,6 @@
 ---
 description: "The derivative as the best linear approximation, with proofs of the product, quotient and chain rules and worked examples of derivatives used in machine learning."
+level: optional
 ---
 
 # Derivatives

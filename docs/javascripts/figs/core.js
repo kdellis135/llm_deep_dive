@@ -113,7 +113,9 @@
   }
   function alpha(color, a) {
     if (color[0] === "#") {
-      var n = parseInt(color.slice(1), 16);
+      var h = color.slice(1);
+      if (h.length === 3 || h.length === 4) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];   // #fff → #ffffff
+      var n = parseInt(h.slice(0, 6), 16);
       return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
     }
     var m = color.match(/[\d.]+/g);

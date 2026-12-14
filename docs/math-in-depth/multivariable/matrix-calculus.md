@@ -1,5 +1,6 @@
 ---
 description: "Matrix calculus for machine learning: layout conventions, the differential method, core gradient identities, the softmax cross-entropy gradient and numerical gradient checks."
+level: optional
 ---
 
 # Matrix calculus for ML

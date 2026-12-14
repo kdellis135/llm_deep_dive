@@ -26,7 +26,7 @@ The **core path** is what the reader must learn; everything else is optional dep
 | Part V · Inference | `docs/inference/` | Ch. 18–19 | core, with optional sections |
 | Part VI · Frontier models | `docs/frontier/` | Ch. 20–24 | core, with optional sections |
 | Part VII · Applying LLMs | `docs/applied/` | Ch. 25–29 | core |
-| Math Reference | `docs/math/` | Ch. 1–5, the full math behind Essentials | core sections + optional sections |
+| Math Reference | `docs/math/` | Ch. 1–5, the full math behind Essentials | optional (pages are `level: optional`; core pages link into them for full derivations) |
 | Math in Depth | `docs/math-in-depth/` | 45-lesson university-style course | optional |
 | Appendix | `docs/appendix/` | Formula sheet, glossary, resources | reference |
 

@@ -1,5 +1,6 @@
 ---
 description: "Orthogonal projection onto lines and subspaces, least squares regression and the normal equations, orthonormal bases, Gram–Schmidt and the QR decomposition."
+level: optional
 ---
 
 # Orthogonality and least squares

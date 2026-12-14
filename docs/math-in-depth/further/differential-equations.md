@@ -1,5 +1,6 @@
 ---
 description: "Differential equations explained: exponential growth and decay, separable and linear first-order equations, oscillations, systems via eigenvalues and Euler's method."
+level: optional
 ---
 
 # Differential equations

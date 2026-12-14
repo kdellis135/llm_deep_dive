@@ -1,5 +1,6 @@
 ---
 description: "Infinite series, power series and Taylor polynomials, with Taylor's theorem on the error, Euler's formula, and why Taylor expansions underpin optimization and ML."
+level: optional
 ---
 
 # Series and Taylor expansions
