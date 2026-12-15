@@ -1,13 +1,12 @@
 ---
 seo_title: "Optimization: Gradient Descent, SGD, Adam & AdamW"
 description: "Gradient descent with convergence proofs, ill-conditioning, SGD and batch size, momentum, Adam derived from scratch, AdamW, learning-rate schedules, gradient clipping and Muon."
+level: optional
 ---
 
 # 5. Optimization
 
 !!! abstract "In this chapter"
-    **Prerequisites:** [Ch. 1](linear-algebra.md) (eigenvalues), [Ch. 2](calculus.md) (gradients, Taylor, Hessian, convexity), [Ch. 3](probability.md) (expectation, variance).
-
     **You will learn:**
 
     - gradient descent, first on a parabola with numbers, then in general
@@ -20,6 +19,15 @@ description: "Gradient descent with convergence proofs, ill-conditioning, SGD an
     - warmup, cosine and WSD schedules; gradient clipping; newer optimizers such as Muon
 
     **Why it matters:** every LLM is trained by AdamW (or a close relative) with warmup, a decay schedule and gradient clipping. These choices decide whether a \$10M training run converges or diverges. You should know *why* each piece is there.
+
+!!! prereq "Before you start"
+    This chapter is **optional depth**. The optimization the LLM chapters need is in one short core lesson. Do it first:
+
+    - [M5. Gradients & Gradient Descent](../essentials/gradients.md): the gradient, gradient descent and the learning rate, SGD and mini-batches, momentum and Adam in pictures.
+
+    Use this chapter when you want the convergence proofs and the derivations of Adam and AdamW, or when a later chapter links to one of its sections.
+
+    It assumes eigenvalues ([Ch. 1](linear-algebra.md)), gradients, Taylor expansions, the Hessian and convexity ([Ch. 2](calculus.md)), and expectation and variance ([Ch. 3](probability.md)).
 
 !!! watch "Watch"
     - 3Blue1Brown, [Gradient descent, how neural networks learn](https://www.youtube.com/watch?v=IHZwWFHWa-w).
@@ -134,6 +142,8 @@ Each step multiplies $x$ by the same factor $1 - 2\eta$. Starting at $x_0 = 1$:
     $$
 
 **Read the first inequality as a picture.** The right-hand side is a parabola (a quadratic bowl) touching $f$ at $\mathbf{x}$: "tangent line + $\frac L2\cdot$distance²". Smoothness says $f$ never rises above this bowl. So if a step lowers the bowl, it lowers $f$ too.
+
+<div class="fig" data-fig="c5-descent-lemma"></div>
 
 ???+ proof "Proof"
     **Part 1, Step 1 · Write the change in $f$ as an integral along the segment.** Let $\mathbf{d} = \mathbf{y}-\mathbf{x}$ and walk from $\mathbf{x}$ to $\mathbf{y}$ along $\mathbf{x}+t\mathbf{d}$, $t\in[0,1]$. By the fundamental theorem of calculus (§2.8), with the chain rule giving the slope $\nabla f(\mathbf{x}+t\mathbf{d})^\top\mathbf{d}$:
@@ -431,6 +441,10 @@ The bound has two terms, and they tell you how to train:
 With a constant learning rate, SGD bounces around in a region whose size scales with $\eta$. To converge you must eventually lower $\eta$. (Classically, the Robbins–Monro conditions $\sum\eta_k = \infty$, $\sum\eta_k^2<\infty$: big enough to get anywhere, shrinking fast enough to settle.)
 
 This is the theory behind learning-rate decay (§5.7), and why the loss drops sharply at the end of a cosine or WSD schedule.
+
+Watch the floor appear, and see both cures (a smaller rate, a bigger batch) and the decaying schedule:
+
+<div class="fig" data-fig="c5-noise-floor"></div>
 
 !!! llm "Batch size and the critical batch size"
     Doubling $B$ halves the gradient variance but doubles the compute per step.

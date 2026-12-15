@@ -813,7 +813,7 @@
       var Qy = b.create("point", [y, function () { return q(y()); }], dot(t.c.orange, { size: 5, fixed: true, fillColor: t.bg, fillOpacity: 1 }));
       var Fy = b.create("point", [y, function () { return f(y()); }], dot(t.c.green, { size: 6, fixed: true, name: "after the step", label: { offset: [8, -12], strokeColor: t.c.green, fontSize: 13 } }));
       b.create("segment", [Qy, Fy], ink(t.c.green, 1.5, { dash: 2 }));
-      b.create("text", [-4.85, 6.95, "f (blue)  ≤  bowl f(x) + f′(x)(y − x) + (L/2)(y − x)²  (orange)"], txt(t.muted, 12, { anchorX: "left", anchorY: "top" }));
+      b.create("text", [4.85, 0.45, "f (blue)  ≤  bowl f(x) + f′(x)(y − x) + (L/2)(y − x)²  (orange)"], txt(t.muted, 12, { anchorX: "right", anchorY: "bottom" }));
 
       var c = F.controls();
       F.slider(c, "step size η", { min: 0.1, max: 2.4, step: 0.05, value: etaL, format: function (v) { return F.fmt(v, 2) + " / L"; } }, function (v) { etaL = v; b.update(); upd(); });
