@@ -9,6 +9,8 @@ level: optional
 **Phase 9 · Lesson 4** · ⏱ ~3 hours · Needs: [Logic and proofs](../foundations/logic-and-proofs.md)
 
 :material-youtube: **MIT lectures:** 6.042J [Euclidean algorithm](https://www.youtube.com/watch?v=dW0f62lcCLE) · [Congruence mod n](https://www.youtube.com/watch?v=KvtLWgCTwn4) · [Euler's function](https://www.youtube.com/watch?v=TeRYL7kkhqs) · [RSA](https://www.youtube.com/watch?v=ZUZ8VbX1YNQ)
+
+:material-map-marker-path: **Core path:** not needed for it. Used later: hashing. Deduplicating training data with MinHash ([Ch. 15](../../scale/pretraining.md#deduplication-with-minhash)) needs hash functions that shuffle their inputs. A common choice is $y = (ax+b)\bmod p$ with $p$ prime and $a\not\equiv0\pmod p$. §3's inverses undo it, $x\equiv a^{-1}(y-b)$, so no two inputs land in the same place.
 </div>
 
 Integers and remainders are the native arithmetic of computers:

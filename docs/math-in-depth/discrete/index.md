@@ -19,6 +19,8 @@ description: "Phase 9 of a free math course: Big-O and asymptotics, recurrences 
 
 **Time:** about 10–12 hours.
 
+**On the core path**, nothing in this phase is required. Three ideas come back: cost in Big-O terms (attention's cost grows with the square of the context length, [Ch. 12 §12.6](../../transformer/attention.md#126-multi-head-attention)); topological order (backpropagation runs a computation graph backwards, [Ch. 7 §7.1](../../nn/backprop.md#71-computation-graphs)); and hashing (deduplicating training data, [Ch. 15](../../scale/pretraining.md#deduplication-with-minhash)).
+
 This phase depends only on [Phase 1](../foundations/index.md), so you can start it at any time. It's a good change of pace between the heavier phases.
 
 <div class="progress-list" markdown>

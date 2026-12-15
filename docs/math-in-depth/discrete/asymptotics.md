@@ -9,6 +9,8 @@ level: optional
 **Phase 9 · Lesson 1** · ⏱ ~2.5 hours · Needs: [Logic and proofs](../foundations/logic-and-proofs.md), [Exponentials and logarithms](../foundations/exp-log-trig.md); L'Hôpital from [Using derivatives](../calculus/applications.md) helps
 
 :material-youtube: **MIT lectures:** 6.042J [Arithmetic sums](https://www.youtube.com/watch?v=v6axtBS6IF8) · [Integral method](https://www.youtube.com/watch?v=EegG5TPL29c) · [Asymptotic notation](https://www.youtube.com/watch?v=CWkh5kb4TGc) · [Asymptotic properties](https://www.youtube.com/watch?v=HeyEK0TWiBw)
+
+:material-map-marker-path: **Core path:** not needed for it. Used later: the LLM chapters count costs this way. Attention costs $O(T^2)$ in the context length $T$ ([Ch. 12 §12.6](../../transformer/attention.md#126-multi-head-attention)), and training costs about $6N$ FLOPs per token for $N$ parameters ([Ch. 7 §7.6](../../nn/backprop.md#76-the-cost-of-training-why-6n-flops-per-token)).
 </div>
 
 How fast is an algorithm? Wall-clock time depends on the machine, the language and the compiler.

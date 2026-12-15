@@ -9,6 +9,8 @@ level: optional
 **Phase 9 · Lesson 3** · ⏱ ~3 hours · Needs: [Logic and proofs](../foundations/logic-and-proofs.md) (induction), [Asymptotics](asymptotics.md); [Matrices](../linear-algebra/matrices.md) and [Eigenvalues](../linear-algebra/eigen.md) for §6
 
 :material-youtube: **MIT lectures:** 6.042J [Digraphs](https://www.youtube.com/watch?v=MX-mBxt6huU) · [DAGs](https://www.youtube.com/watch?v=Sdw8_0RDZuw) · [Degree](https://www.youtube.com/watch?v=TIpnudrzvgg) · [Trees](https://www.youtube.com/watch?v=ZEsk64C0fJg) · 18.06 [L12 Graphs and incidence matrices](https://www.youtube.com/watch?v=6-wh6yvk6uc)
+
+:material-map-marker-path: **Core path:** [M4.6](../../essentials/derivatives.md#m46-computation-graphs-and-backprop-by-hand) and [Ch. 7 §7.1](../../nn/backprop.md#71-computation-graphs) use computation graphs; §4 here is why backpropagation can visit their nodes in reverse order.
 </div>
 
 A graph is the simplest structure that captures *relationships*: road networks, social networks, the web, molecules, dependencies between tasks, and the computational graph of a neural network.
@@ -227,6 +229,10 @@ A **DAG** (directed acyclic graph) is a directed graph with no directed cycles. 
 
 - the forward pass evaluates nodes in topological order;
 - the backward pass goes in reverse topological order, so that each node's gradient is complete before it's passed on ([Jacobians and backprop](../multivariable/chain-rule.md#3-computational-graphs)).
+
+Run the algorithm yourself. Then switch to the computation graph of the loss $L = (wx+b-y)^2$: the order you get is the order the forward pass uses, and reversing it gives the backward pass.
+
+<div class="fig" data-fig="mid-dm-toposort"></div>
 
 ## 5. Shortest paths with weights: Dijkstra
 

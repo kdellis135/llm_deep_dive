@@ -9,6 +9,8 @@ level: optional
 **Phase 1 · Lesson 1** · ⏱ ~3 hours · Needs: high-school algebra
 
 :material-youtube: **MIT lectures:** 6.042J [Intro to proofs](https://www.youtube.com/watch?v=GyFVgJZ0hIs) · [Contradiction](https://www.youtube.com/watch?v=CpW0ZJ7i0oc) · [Propositional logic](https://www.youtube.com/watch?v=0exBzsexUoI) · [Predicate logic](https://www.youtube.com/watch?v=UroprmQHTLc) · [Induction](https://www.youtube.com/watch?v=XnV8GAuAqJM) · [Strong induction](https://www.youtube.com/watch?v=TUueMeRooBk)
+
+:material-map-marker-path: **Core path:** not needed for it. The core lessons show *why* results hold with pictures and worked numbers. This lesson is for reading the full proofs in the [Math Reference](../../math/linear-algebra.md) chapters and in the rest of Math in Depth.
 </div>
 
 A proof is an argument that leaves no room for doubt. You need proofs for two reasons:
