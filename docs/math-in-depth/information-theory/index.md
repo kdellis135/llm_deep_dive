@@ -25,6 +25,8 @@ Entropy is the average surprise. Everything else is built from comparing surpris
 
 **Time:** about 8–10 hours.
 
+**On the core path**, [M8. Surprise, Entropy, Cross-Entropy & KL](../../essentials/information.md) covers the information theory the LLM chapters use. This phase proves it and adds coding theory and mutual information; [Math Reference Ch. 4](../../math/information-theory.md) is the shorter version with proofs.
+
 <div class="progress-list" markdown>
 
 1. [Entropy](entropy.md): surprise, bits, maximum entropy, joint and conditional entropy.

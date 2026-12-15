@@ -9,6 +9,8 @@ level: optional
 **Phase 10 · Lesson 1** · ⏱ ~4 hours · Needs: [Derivatives](../calculus/derivatives.md), [Complex numbers](../foundations/complex-numbers.md), [Eigenvalues and eigenvectors](../linear-algebra/eigen.md)
 
 :material-youtube: **MIT lectures:** 18.03SC [Separable equations](https://www.youtube.com/watch?v=76WdBlGpxVw) · [Euler's method](https://www.youtube.com/watch?v=X5-ucBtneVM) · [Damped oscillators](https://www.youtube.com/watch?v=2-5oq-igwtU) · [Linear systems](https://www.youtube.com/watch?v=YUjdyKhWt6E) · [Phase portraits](https://www.youtube.com/watch?v=zmzyW1rP-hk) · 18.06 [L23 Differential equations and exp(At)](https://www.youtube.com/watch?v=IZqwi0wJovM)
+
+:material-map-marker-path: **Core path:** not needed for it. One link to it: gradient descent ([M5.3](../../essentials/gradients.md#m53-gradient-descent)) is Euler's method (§5) applied to the gradient-flow equation $\theta' = -\nabla L(\theta)$, with the learning rate as the step size.
 </div>
 
 A differential equation describes a system by its **rule of change**: how fast the population grows given its size, how a spring accelerates given its stretch. The solution is the trajectory that obeys the rule.

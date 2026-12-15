@@ -25,6 +25,8 @@ description: "Phase 10 of a free math course: differential equations and Fourier
 
 **Time:** about 8–10 hours.
 
+**On the core path**, nothing in this phase is required. Two ideas come back: Transformers encode positions with sines and cosines at many frequencies ([Ch. 11](../../transformer/positions.md)), and gradient descent is Euler's method for the gradient-flow equation ([M5.3](../../essentials/gradients.md#m53-gradient-descent)).
+
 <div class="progress-list" markdown>
 
 1. [Differential equations](differential-equations.md): growth and decay, oscillators, systems solved by eigenvalues, stability, numerical methods.

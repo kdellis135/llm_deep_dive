@@ -9,6 +9,8 @@ level: optional
 **Phase 8 · Lesson 2** · ⏱ ~3.5 hours · Needs: [Entropy](entropy.md), [Estimation, MLE and MAP](../statistics/estimation.md)
 
 :material-book-open-variant: **Read alongside:** MacKay, [*ITILA*](https://www.inference.org.uk/itila/) Ch. 2 and 8 · [lecture videos](https://www.inference.org.uk/itprnn_lectures/)
+
+:material-map-marker-path: **Core path:** [M8.3](../../essentials/information.md#m83-cross-entropy-the-llm-training-loss) (cross-entropy, the LLM training loss) and [M8.4](../../essentials/information.md#m84-kl-divergence-the-price-of-a-wrong-model) (KL divergence). Used later: RLHF keeps the model close to where it started with a KL penalty ([Ch. 21 §21.4](../../frontier/post-training.md#214-the-rlhf-objective-and-its-optimal-policy)).
 </div>
 
 Entropy measures the uncertainty of one distribution. ML is constantly *comparing* distributions:

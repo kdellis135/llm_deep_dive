@@ -9,6 +9,8 @@ level: optional
 **Phase 8 · Lesson 3** · ⏱ ~2.5 hours · Needs: [Entropy](entropy.md), [Cross-entropy and KL](kl-divergence.md)
 
 :material-book-open-variant: **Read alongside:** MacKay, [*ITILA*](https://www.inference.org.uk/itila/) Ch. 4–6 · [lecture videos](https://www.inference.org.uk/itprnn_lectures/) 2–4
+
+:material-map-marker-path: **Core path:** not needed for it. Its main idea, that a model which predicts well compresses well (§5), is why perplexity ([M8.5](../../essentials/information.md#m85-perplexity)) and bits-per-byte measure language models. The shorter version is [Math Reference §4.3](../../math/information-theory.md#43-source-coding-compression-is-prediction).
 </div>
 
 Entropy was defined as average surprise. This lesson proves it has a hard operational meaning:

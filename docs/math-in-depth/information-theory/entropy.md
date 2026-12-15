@@ -9,6 +9,8 @@ level: optional
 **Phase 8 · Lesson 1** · ⏱ ~3 hours · Needs: [Random variables and expectation](../probability/random-variables.md), [Convexity and Jensen](../optimization/convexity.md)
 
 :material-book-open-variant: **Read alongside:** MacKay, [*Information Theory, Inference, and Learning Algorithms*](https://www.inference.org.uk/itila/) Ch. 2 and 4 · [lecture videos](https://www.inference.org.uk/itprnn_lectures/) 1–2
+
+:material-map-marker-path: **Core path:** [M8.1–M8.2](../../essentials/information.md#m82-entropy-the-average-surprise) cover surprise and entropy. Temperature ([M6.5](../../essentials/probability.md#m65-softmax-and-temperature)) raises or lowers the entropy of an LLM's next-token distribution.
 </div>
 
 How much information is in a message? Shannon's insight was to ignore meaning and focus on **uncertainty**.
