@@ -8,7 +8,7 @@ description: "Every key formula for large language models on one page, from soft
 !!! abstract "How to use this page"
     Every key result on the site, on one page, with a link to where it's derived. Review it after 1 day, 1 week and 1 month. For each line, try to re-derive it before clicking through.
 
-## Part I · Math foundations
+## Math Reference · Math foundations { #part-i-math-foundations }
 
 | Result | Formula | Where |
 |---|---|---|

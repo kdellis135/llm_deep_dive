@@ -10,6 +10,9 @@ Welcome back to math. This time it goes differently, for three reasons:
 2. **Everything is motivated.** You'll always know *why* a concept exists and where it's used, before being asked to work hard on it.
 3. **The path is short and ordered.** Topics that don't pay off for ML, algorithms, information theory or physics are left out. Topics that do are explained completely.
 
+!!! info "Do you need this course?"
+    Not to follow the LLM chapters. [Math Essentials](../../essentials/index.md) covers the math they use in about seven hours. This course is for understanding that math completely. Each lesson opens with a **Core path** line that tells you where its ideas come back, or that you can skip it.
+
 ## Your first hour
 
 1. Read [How to learn this without losing again](how-to-learn.md) (10 minutes). It's the most important page in this section.

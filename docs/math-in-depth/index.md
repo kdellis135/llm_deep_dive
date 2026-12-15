@@ -9,7 +9,12 @@ hide:
 
 **The math behind machine learning, algorithms, information theory and physics, rebuilt from the ground up.**
 
-This is the full math course behind [Part I](../math/linear-algebra.md). Part I gives you just enough math to keep moving towards transformers; this section goes slower, proves more, and covers everything around it. Use it as a first pass if your math is rusty, or come back to it whenever a Part I chapter goes too fast.
+This is the full math course behind the site's shorter math sections:
+
+- [Math Essentials](../essentials/index.md) (M1–M8, about seven hours) is the core path: just enough math, in pictures, to follow the LLM chapters.
+- The [Math Reference](../math/linear-algebra.md) (Ch. 1–5) proves the same results in compact form.
+
+This section goes slower, proves more, and covers everything around it. You don't need it to read the LLM chapters. Use it if you want to really own the math, or come back to it whenever a chapter goes too fast. Each lesson opens with a **Core path** line that says where its ideas come back in the LLM chapters.
 
 Each idea comes with:
 
