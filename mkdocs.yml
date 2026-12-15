@@ -111,6 +111,7 @@ extra_javascript:
   - javascripts/figs/frontier.js
   - javascripts/figs/applied.js
   - javascripts/figs/mid-a.js
+  - javascripts/figs/mathref.js
 
 extra_css:
   - stylesheets/extra.css

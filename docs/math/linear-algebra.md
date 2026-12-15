@@ -1,13 +1,12 @@
 ---
 seo_title: "Linear Algebra for Machine Learning & LLMs"
 description: "Linear algebra from scratch for deep learning: vectors, dot products, matrix multiplication, rank, eigenvalues, the SVD, projections, einsum and high-dimensional geometry."
+level: optional
 ---
 
 # 1. Linear Algebra
 
 !!! abstract "In this chapter"
-    **Prerequisites:** high-school algebra (solving equations, squaring, square roots) and basic trigonometry ($\sin$, $\cos$).
-
     **You will learn:**
 
     - vectors, dot products, lengths and angles
@@ -24,6 +23,16 @@ description: "Linear algebra from scratch for deep learning: vectors, dot produc
     - LoRA is a low-rank matrix.
     - RoPE is a rotation matrix.
     - The cost of everything is counted in matmul FLOPs.
+
+!!! prereq "Before you start"
+    This chapter is **optional depth**. The linear algebra the LLM chapters need is in two short core lessons. Do those first:
+
+    - [M2. Vectors & the Dot Product](../essentials/vectors.md): vectors, length, the dot product, cosine similarity.
+    - [M3. Matrices & Matrix Multiplication](../essentials/matrices.md): matrix × vector, matmul and its shape rule, transpose, rank and low rank.
+
+    Then use this chapter as a reference: later chapters link to its sections (for example "§1.9") when they need a proof or the full picture. Eigenvalues, the spectral theorem and the SVD are taught only here and in [Math in Depth](../math-in-depth/linear-algebra/index.md).
+
+    The chapter itself assumes only high-school algebra (solving equations, squares, square roots) and basic trigonometry ($\sin$, $\cos$).
 
 !!! watch "Watch first (highly recommended)"
     3Blue1Brown, *Essence of Linear Algebra*. Its 16 short videos build exactly the geometric intuition this chapter formalizes.
@@ -252,6 +261,10 @@ So the dot product measures **alignment**. Since lengths are positive, its sign 
 | $90^\circ$ | $0$ | $0$ | **orthogonal** (perpendicular) |
 | more than $90^\circ$ | negative | negative | roughly opposite |
 | $180^\circ$ | $-1$ | most negative | opposite |
+
+Drag the two vectors and watch the angle, the cosine and the dot product change together (the figure is shared with the core lesson M2):
+
+<div class="fig" data-fig="m2-dot-product"></div>
 
 ### Cosine similarity
 
@@ -1058,6 +1071,8 @@ The number $\mathbf{x}^\top\mathbf{A}\mathbf{x}$ is a **quadratic form**. For $\
 
 Eigen-decomposition needs a square matrix, and is only guaranteed to be nice for symmetric ones. The SVD works for **every** matrix. It is arguably the most useful theorem in applied linear algebra.
 
+<div class="fig" data-fig="c1-svd"></div>
+
 !!! theorem "Theorem 1.11 (SVD)"
     Any $\mathbf{A}\in\R^{m\times n}$ of rank $r$ can be written
 
@@ -1158,6 +1173,10 @@ To compare matrices we need a size for the error. Two standard choices:
     $$
 
     The error is $\mathbf{A}-\mathbf{A}_1 = \begin{psmallmatrix}1.5&-1.5\\-0.5&0.5\end{psmallmatrix}$. Its squared Frobenius norm is $2.25+2.25+0.25+0.25 = 5 = \sigma_2^2$. ✓ Exactly as the theorem predicts.
+
+The same theorem on a bigger matrix: a small picture is a matrix of brightness values, and keeping its $k$ largest singular values rebuilds it from the broad shapes down to the edges.
+
+<div class="fig" data-fig="mid-la-svd-lowrank"></div>
 
 ??? proof "Proof (spectral norm version)"
     **Step 1 · The truncation achieves error $\sigma_{k+1}$.** The leftover is $\mathbf{A}-\mathbf{A}_k = \sum_{i>k}\sigma_i\mathbf{u}_i\mathbf{v}_i^\top$. That is itself an SVD, whose largest singular value is $\sigma_{k+1}$.
