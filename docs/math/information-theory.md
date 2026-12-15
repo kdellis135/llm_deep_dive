@@ -1,13 +1,12 @@
 ---
 seo_title: "Information Theory: Entropy, Cross-Entropy & KL"
 description: "Why information is -log p, entropy, the source-coding theorem (compression = prediction), cross-entropy, KL divergence, perplexity, bits-per-byte and the KL estimators used in RLHF."
+level: optional
 ---
 
 # 4. Information Theory
 
 !!! abstract "In this chapter"
-    **Prerequisites:** [Ch. 3](probability.md) (distributions, expectation, MLE). Logarithms are refreshed below.
-
     **You will learn:**
 
     - why the information in an outcome is $-\log p$
@@ -25,6 +24,15 @@ description: "Why information is -log p, entropy, the source-coding theorem (com
     - Perplexity, the headline number for language models, is an exponentiated entropy.
     - KL divergence appears in distillation, in RLHF's penalty, in DPO's derivation, and in variational methods.
     - The deepest reason next-token prediction works is information-theoretic: **a model that predicts well compresses well**, and compressing human text requires modeling the world that produced it.
+
+!!! prereq "Before you start"
+    This chapter is **optional depth**. The information theory the LLM chapters need is in one short core lesson. Do it first:
+
+    - [M8. Surprise, Entropy, Cross-Entropy & KL](../essentials/information.md): surprise, entropy, cross-entropy (the LLM loss), KL divergence, perplexity, and the gradient $\mathbf p - \mathbf y$.
+
+    Use this chapter when you want the proofs (why KL is never negative, why compression equals prediction), or when a later chapter links to one of its sections.
+
+    It assumes distributions, expectation and maximum likelihood ([Ch. 3](probability.md), or just M6 and M7). Logarithms are refreshed below; the short version is [M1.4](../essentials/functions.md#m14-logarithms).
 
 !!! watch "Watch"
     - Aurélien Géron, [A Short Introduction to Entropy, Cross-Entropy and KL-Divergence](https://www.youtube.com/watch?v=ErfnhcEV1O8) (11 min). The clearest short treatment.
@@ -183,6 +191,10 @@ To *prove* things about entropy we need one inequality, used constantly in ML. I
 
     Geometrically: the midpoint of the chord from $(1,1)$ to $(3,9)$ is $(2, 5)$, which lies above the curve's point $(2, 4)$.
 
+The same picture, live: move the two values and their weights, and switch $\varphi$ to $-\log x$, the case that proves KL $\ge 0$.
+
+<div class="fig" data-fig="c4-jensen"></div>
+
 ??? proof "Proof (finite case, by induction)"
     **Step 1 · Two points.** For two values with weights $\lambda$ and $1-\lambda$, Jensen *is* the definition of convexity:
 
@@ -323,6 +335,10 @@ How short can codewords be? Short codewords are a limited resource:
     **Step 4 · Fractions of a whole sum to at most 1.** Since the owned sets don't overlap, $\sum_x2^{-\ell(x)}\le1$.
 
     **Step 5 · Converse.** Given lengths satisfying the inequality, assign codewords greedily, shortest first. Each choice uses up a fraction $2^{-\ell}$ of the tree, and the inequality guarantees we never run out. $\blacksquare$
+
+The tree from the proof, drawn for real codes. Each codeword claims a share $2^{-\ell}$ of the bottom row:
+
+<div class="fig" data-fig="c4-code-tree"></div>
 
 !!! theorem "Theorem 4.6 (Shannon's source-coding theorem)"
     1. **No code beats entropy:** every prefix code has expected length $\E[\ell(X)]\ge H_2(p)$ bits.
@@ -471,6 +487,10 @@ Suppose the truth $p$ has two peaks (bimodal), and we fit a $q_\theta$ that can 
 | resulting behavior | **covers every mode**, smeared between them | **locks onto one mode**, ignores the rest |
 | nickname | "mean-seeking", "mass-covering" | "mode-seeking" |
 | who uses it | **maximum likelihood** (Thm 4.9) | the RLHF penalty |
+
+Fit one Gaussian to a two-peaked distribution both ways and see the two behaviours:
+
+<div class="fig" data-fig="c4-forward-reverse"></div>
 
 Forward KL is why pretrained LMs put probability on everything people might write, including the bad stuff.
 
