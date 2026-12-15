@@ -9,6 +9,8 @@ level: optional
 **Phase 5 · Lesson 3** · ⏱ ~3 hours · Needs: [Probability, conditioning and Bayes](foundations.md), [Integrals](../calculus/integrals.md)
 
 :material-youtube: **MIT lectures:** 6.041 [L5 Discrete random variables](https://www.youtube.com/watch?v=3MOahpLxj6A) · [L6 Expectation and variance](https://www.youtube.com/watch?v=-qCEoqpwjf4) · [L8 Continuous random variables](https://www.youtube.com/watch?v=mHfn_7ym6to)
+
+:material-map-marker-path: **Core path:** [M6.1](../../essentials/probability.md#m61-probability-distributions) (distributions), [M7.1](../../essentials/statistics.md#m71-the-mean) and [M7.2](../../essentials/statistics.md#m72-variance-and-standard-deviation) (mean and variance). §5's expected loss is what every training run minimizes ([ML1.4](../../ml/what-is-ml.md#ml14-the-training-loop)).
 </div>
 
 A random variable attaches a number to each outcome: the number of heads, a measurement, a model's loss on a random example.
@@ -115,6 +117,10 @@ It's the **probability-weighted average** of the values:
     $$
 
     A fair game: on average you break even. Each value is weighted by how often it happens, so the rare big win and the common small loss balance.
+
+"Balance" is meant literally: stand the bars of the PMF on a seesaw, and $\E[X]$ is where it balances.
+
+<div class="fig" data-fig="mid-pr-balance"></div>
 
 !!! example "Example: a continuous expectation"
     $X$ uniform on $[0, 1]$: $\ \E[X] = \int_0^1 x \cdot 1\,dx = \frac12$, the midpoint, as symmetry suggests.

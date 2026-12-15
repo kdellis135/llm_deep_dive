@@ -1,0 +1,139 @@
+/* Figures for Math in Depth, phases 5–10 and logic (probability, statistics, optimization,
+ * information theory, discrete math, further topics). See AUTHORING.md §5.
+ *   Phase 5  mid-pr-birthday   Plotly   collisions among N equally likely values: likely after about √N draws
+ *            mid-pr-balance    Plotly   the expectation is the balance point of the PMF; σ measures the spread  */
+(function () {
+  "use strict";
+  if (!window.Figs) return;
+
+  /* ============================================================ Phase 5 · Probability */
+
+  Figs.define("mid-pr-birthday", {
+    title: "The birthday problem: among N equally likely values, a repeat is likely after about √N draws",
+    libs: ["plotly"],
+    hint: "Blue: the exact probability that n draws from N equally likely values contain a repeat, 1 − ∏(1 − i/N). Dashed: the approximation 1 − exp(−n(n − 1)/(2N)) from the text. The marker is the current n; the dotted line is where the chance passes 50%. Switch N from birthdays to hash values: the curve keeps the same shape, and the 50% point stays near 1.18·√N.",
+    render: function (F) {
+      var t = F.t;
+      var SETS = {
+        bday: { N: 365, name: "N = 365 birthdays", n0: 23 },
+        ids: { N: 1e6, name: "N = 1,000,000 six-digit IDs", n0: 1000 },
+        h32: { N: Math.pow(2, 32), name: "N = 2³² (a 32-bit hash)", n0: 77163 }
+      };
+      var key = "bday", n = 23;
+      var stage = F.stage(320), ro, sl;
+      function exactCurve(N, nmax) {
+        // log P(all distinct after n draws) = Σ_{i<n} log(1 − i/N), accumulated once
+        var xs = [], ys = [], logp = 0, step = Math.max(1, Math.floor(nmax / 240)), i;
+        for (i = 0; i <= nmax; i++) {
+          if (i % step === 0 || i === nmax) { xs.push(i); ys.push(1 - Math.exp(logp)); }
+          logp += Math.log1p(-i / N);
+        }
+        return { x: xs, y: ys };
+      }
+      function exactAt(N, m) { var lp = 0; for (var i = 0; i < m; i++) lp += Math.log1p(-i / N); return 1 - Math.exp(lp); }
+      function approx(N, m) { return 1 - Math.exp(-m * (m - 1) / (2 * N)); }
+      function big(v) { return v >= 1e4 ? Math.round(v).toLocaleString("en-US") : F.fmt(v, v < 10 ? 2 : 0); }
+      function draw() {
+        var S = SETS[key], N = S.N, nmax = Math.ceil(4 * Math.sqrt(N));
+        var ex = exactCurve(N, nmax);
+        var ap = ex.x.map(function (m) { return approx(N, m); });
+        var half = Math.sqrt(2 * N * Math.LN2);
+        var pn = exactAt(N, n);
+        var pr = F.plot(stage, [
+          { x: ex.x, y: ap, mode: "lines", name: "approximation 1 − exp(−n(n−1)/2N)", line: { color: t.c.orange, width: 2, dash: "dash" }, hoverinfo: "skip" },
+          { x: ex.x, y: ex.y, mode: "lines", name: "exact", line: { color: t.c.blue, width: 3 }, hovertemplate: "n = %{x}<br>P(repeat) = %{y:.3f}<extra></extra>" },
+          { x: [half, half], y: [0, 0.5], mode: "lines", line: { color: t.muted, width: 1.2, dash: "dot" }, hoverinfo: "skip", showlegend: false },
+          { x: [0, half], y: [0.5, 0.5], mode: "lines", line: { color: t.muted, width: 1.2, dash: "dot" }, hoverinfo: "skip", showlegend: false },
+          { x: [n], y: [pn], mode: "markers", marker: { color: t.c.red, size: 11, line: { color: t.bg, width: 1.5 } }, hoverinfo: "skip", showlegend: false }
+        ], {
+          showlegend: true, legend: { x: 0.99, xanchor: "right", y: 0.04, yanchor: "bottom" },
+          margin: { l: 56, r: 14, t: 10, b: 46 },
+          xaxis: { title: { text: "n = number of draws" }, range: [0, nmax], zeroline: false },
+          yaxis: { title: { text: "P(at least one repeat)" }, range: [0, 1.02], tickformat: ".0%", zeroline: false }
+        });
+        var pairs = n * (n - 1) / 2;
+        ro.set(S.name + ",  n = " + big(n) + " draws:   P(repeat) = " + F.fmt(100 * pn, pn > 0.999 ? 3 : 1) + "%   (approximation " + F.fmt(100 * approx(N, n), pn > 0.999 ? 3 : 1) + "%)" +
+          "\n" + big(pairs) + " pairs, each a repeat with chance 1/N   ·   50% is passed at n ≈ √(2N ln 2) ≈ 1.18·√N = " + (half < 1e4 ? F.fmt(half, 1) : big(half)));
+        return pr;
+      }
+      var c = F.controls();
+      F.select(c, "Values", [["bday", "N = 365 (birthdays)"], ["ids", "N = 10⁶ (random IDs)"], ["h32", "N = 2³² (32-bit hash)"]], key, function (v) {
+        key = v; var S = SETS[key], nmax = Math.ceil(4 * Math.sqrt(S.N));
+        sl.input.max = nmax; sl.input.step = Math.max(1, Math.floor(nmax / 400)); sl.set(S.n0); n = Math.round(sl.get()); draw();
+      });
+      sl = F.slider(c, "draws n", { min: 0, max: Math.ceil(4 * Math.sqrt(365)), step: 1, value: n, format: function (v) { return big(v); } }, function (v) { n = Math.round(v); draw(); });
+      ro = F.readout();
+      return draw();
+    }
+  });
+
+  Figs.define("mid-pr-balance", {
+    title: "The expectation is the balance point of the distribution",
+    libs: ["plotly"],
+    hint: "Bars: the PMF p(x). The triangle under the axis sits at E[X] = Σ x·p(x): put the bars on a seesaw and this is where it balances. The band shows E[X] ± σ, the typical distance from the balance point (variance is §4). Click a bar to give that outcome more weight and watch the balance point slide toward it. The raffle is the worked example: a rare +9 balances a common −1.",
+    render: function (F) {
+      var t = F.t;
+      var PRE = {
+        die: { name: "fair die", xs: [1, 2, 3, 4, 5, 6], w: [2, 2, 2, 2, 2, 2] },
+        two: { name: "sum of two dice", xs: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], w: [1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1] },
+        raffle: { name: "raffle ticket (net gain, $)", xs: [-1, 9], w: [9, 1] },
+        skew: { name: "a skewed count", xs: [0, 1, 2, 3, 4, 5, 6, 7, 8], w: [12, 10, 6, 4, 3, 2, 1, 1, 1] }
+      };
+      var key = "die", w = PRE[key].w.slice();
+      var stage = F.stage(300), ro, hooked = false;
+      function stats() {
+        var xs = PRE[key].xs, tot = w.reduce(function (a, b) { return a + b; }, 0);
+        var p = w.map(function (v) { return v / tot; });
+        var mu = 0, ex2 = 0;
+        xs.forEach(function (x, i) { mu += x * p[i]; ex2 += x * x * p[i]; });
+        var v = Math.max(0, ex2 - mu * mu);
+        return { xs: xs, p: p, mu: mu, ex2: ex2, v: v, sd: Math.sqrt(v) };
+      }
+      function draw() {
+        var S = stats(), xs = S.xs, pmax = Math.max.apply(null, S.p);
+        var lo = Math.min(xs[0], S.mu - S.sd) - 1, hi = Math.max(xs[xs.length - 1], S.mu + S.sd) + 1;
+        var top = Math.max(0.2, pmax * 1.4), yb = -0.1 * top, yband = 0.84 * top;
+        var traces = [
+          { type: "bar", x: xs, y: S.p, width: Math.min(0.7, 0.7 * (xs.length > 1 ? xs[1] - xs[0] : 1)), marker: { color: F.alpha(t.c.blue, 0.85) },
+            hovertemplate: "x = %{x}<br>p(x) = %{y:.3f}<extra>click to add weight</extra>" },
+          // the beam the bars stand on, and the band E[X] ± σ just above it
+          { x: [lo + 0.5, hi - 0.5], y: [0, 0], mode: "lines", line: { color: t.fg, width: 3 }, hoverinfo: "skip" },
+          { x: [S.mu - S.sd, S.mu + S.sd], y: [yband, yband], mode: "lines+markers", line: { color: t.c.green, width: 3 },
+            marker: { symbol: "line-ns-open", size: 12, color: t.c.green, line: { width: 2.5, color: t.c.green } }, hoverinfo: "skip" },
+          { x: [S.mu], y: [yband], mode: "text", text: ["E[X] ± σ = " + F.fmt(S.mu, 2) + " ± " + F.fmt(S.sd, 2)], textposition: "top center", textfont: { color: t.c.green, size: 12 }, hoverinfo: "skip" },
+          { x: [S.mu, S.mu], y: [0, yband], mode: "lines", line: { color: t.c.orange, width: 1.5, dash: "dot" }, hoverinfo: "skip" },
+          { x: [S.mu], y: [yb * 0.55], mode: "markers+text", marker: { symbol: "triangle-up", size: 22, color: t.c.orange },
+            text: ["E[X] = " + F.fmt(S.mu, 2)], textposition: "middle right", textfont: { color: t.c.orange, size: 13 }, hoverinfo: "skip" }
+        ];
+        var pr = F.plot(stage, traces, {
+          margin: { l: 52, r: 14, t: 10, b: 46 },
+          xaxis: { title: { text: "x  (" + PRE[key].name + ")" }, range: [lo, hi], zeroline: false, dtick: xs.length > 6 || hi - lo > 14 ? undefined : 1 },
+          yaxis: { title: { text: "p(x)" }, range: [yb, top], zeroline: false, rangemode: "normal" },
+          bargap: 0.2
+        });
+        var terms = xs.length <= 6 ? xs.map(function (x, i) { return F.fmt(x, 0) + "·" + F.fmt(S.p[i], 3); }).join(" + ") : "Σ x·p(x)";
+        ro.set("E[X] = " + terms + " = " + F.fmt(S.mu, 3) +
+          "\nE[X²] = " + F.fmt(S.ex2, 3) + "    Var(X) = E[X²] − (E[X])² = " + F.fmt(S.ex2, 3) + " − " + F.fmt(S.mu * S.mu, 3) + " = " + F.fmt(S.v, 3) + "    σ = " + F.fmt(S.sd, 3));
+        return Promise.resolve(pr).then(function () {
+          if (!hooked && stage.on) {
+            hooked = true;
+            stage.on("plotly_click", function (ev) {
+              var pt = ev && ev.points && ev.points[0];
+              if (!pt || pt.curveNumber !== 0) return;
+              var i = PRE[key].xs.indexOf(pt.x);
+              if (i < 0) return;
+              w[i] += Math.max(1, Math.round(w.reduce(function (a, b) { return a + b; }, 0) / 10));
+              draw();
+            });
+          }
+        });
+      }
+      var c = F.controls();
+      F.select(c, "Distribution", [["die", "fair die"], ["two", "sum of two dice"], ["raffle", "raffle ticket (the worked example)"], ["skew", "a skewed count"]], key,
+        function (v) { key = v; w = PRE[key].w.slice(); draw(); });
+      F.button(c, "Reset weights", function () { w = PRE[key].w.slice(); draw(); });
+      ro = F.readout();
+      return draw();
+    }
+  });
+})();

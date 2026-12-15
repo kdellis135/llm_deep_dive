@@ -26,6 +26,8 @@ Almost every result in this phase comes down to linearity of expectation plus a 
 
 **Time:** about 18–22 hours.
 
+**On the core path**, [M6. Probability & Distributions](../../essentials/probability.md) and [M7. Mean, Variance, the Normal Distribution & Maximum Likelihood](../../essentials/statistics.md) cover the probability the LLM chapters use. This phase is the slower version, with proofs.
+
 <div class="progress-list" markdown>
 
 1. [Counting](counting.md): permutations, combinations, the binomial theorem, inclusion–exclusion.

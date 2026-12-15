@@ -9,6 +9,8 @@ level: optional
 **Phase 5 · Lesson 1** · ⏱ ~2.5 hours · Needs: [Logic and proofs](../foundations/logic-and-proofs.md) (induction), [Sets](../foundations/sets-functions.md)
 
 :material-youtube: **MIT lectures:** 6.041 [L4 Counting](https://www.youtube.com/watch?v=6oV3pKLgW2I) · 6.042J [Sum and product rules](https://www.youtube.com/watch?v=yTrtVwKZkwU) · [Binomial theorem](https://www.youtube.com/watch?v=jwjDj4GoSV0) · [Inclusion–exclusion](https://www.youtube.com/watch?v=nwpzBE9IwJQ)
+
+:material-map-marker-path: **Core path:** not needed for it. Used later: exact deduplication of training data hashes every document and keeps one per hash value ([Ch. 15](../../scale/pretraining.md#deduplication-with-minhash)); §6's birthday bound says how long the hash must be so that two different documents almost never collide.
 </div>
 
 When all outcomes are equally likely, probability is counting: $P(A) = \frac{|A|}{|\Omega|}$.
@@ -277,6 +279,8 @@ This drops below $\frac12$ when $n(n-1) > 730\ln2 \approx 506$, i.e. **$n = 23$*
 | 30 | $\approx 71\%$ |
 | 50 | $\approx 97\%$ |
 | 70 | $\approx 99.9\%$ |
+
+<div class="fig" data-fig="mid-pr-birthday"></div>
 
 !!! intuition "Why so few?"
     It's not about matching *your* birthday. There are $\binom{23}{2} = 253$ *pairs*, each with a $1/365$ chance.

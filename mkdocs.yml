@@ -112,6 +112,7 @@ extra_javascript:
   - javascripts/figs/applied.js
   - javascripts/figs/mid-a.js
   - javascripts/figs/mathref.js
+  - javascripts/figs/mid-b.js
 
 extra_css:
   - stylesheets/extra.css

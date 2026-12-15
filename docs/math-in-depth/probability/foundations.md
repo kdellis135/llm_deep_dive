@@ -9,6 +9,8 @@ level: optional
 **Phase 5 · Lesson 2** · ⏱ ~3.5 hours · Needs: [Counting](counting.md), [Sets](../foundations/sets-functions.md)
 
 :material-youtube: **MIT lectures:** 6.041 [L1 Probability models](https://www.youtube.com/watch?v=j9WZyLZCBzs) · [L2 Conditioning and Bayes](https://www.youtube.com/watch?v=TluTv5V0RmE) · [L3 Independence](https://www.youtube.com/watch?v=19Ql_Q3l0GA)
+
+:material-map-marker-path: **Core path:** [M6.2](../../essentials/probability.md#m62-joint-and-conditional-probability) and [M6.4](../../essentials/probability.md#m64-bayes-rule) cover conditional probability and Bayes' rule. The chain rule of probability, which is how a language model scores a sentence, is [M6.3](../../essentials/probability.md#m63-the-chain-rule-how-a-language-model-scores-a-sentence).
 </div>
 
 Probability theory starts from three simple axioms.

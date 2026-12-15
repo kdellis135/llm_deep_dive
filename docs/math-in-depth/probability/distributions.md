@@ -9,6 +9,8 @@ level: optional
 **Phase 5 · Lesson 4** · ⏱ ~3 hours · Needs: [Random variables and expectation](random-variables.md), [Counting](counting.md)
 
 :material-youtube: **MIT lectures:** 6.041 [L8 Continuous random variables](https://www.youtube.com/watch?v=mHfn_7ym6to) · [L13 Bernoulli process](https://www.youtube.com/watch?v=gMTiAeE0NCw) · [L14 Poisson process](https://www.youtube.com/watch?v=jsqSScywvMc)
+
+:material-map-marker-path: **Core path:** [M6.1](../../essentials/probability.md#m61-probability-distributions) has the categorical distribution, the output of every LLM step, and [M7.3](../../essentials/statistics.md#m73-the-normal-distribution) the normal distribution.
 </div>
 
 A handful of distributions cover most of practice.

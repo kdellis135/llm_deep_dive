@@ -9,6 +9,8 @@ level: optional
 **Phase 5 · Lesson 5** · ⏱ ~3.5 hours · Needs: [The distribution zoo](distributions.md), [Multiple integrals](../multivariable/integrals.md), [Symmetric matrices](../linear-algebra/spectral.md)
 
 :material-youtube: **MIT lectures:** 6.041 [L7 Joint PMFs](https://www.youtube.com/watch?v=EObHWIEKGjA) · [L9 Multiple continuous variables](https://www.youtube.com/watch?v=CadZXGNauY0) · [L11 Covariance](https://www.youtube.com/watch?v=l4NoMKEHQwM) · [L12 Iterated expectations](https://www.youtube.com/watch?v=P7a4bjE6Crk)
+
+:material-map-marker-path: **Core path:** [M6.2](../../essentials/probability.md#m62-joint-and-conditional-probability) covers joint and conditional probability. The covariance matrix of §4 is what PCA diagonalizes ([ML7.3](../../ml/unsupervised.md#ml73-pca-the-directions-of-greatest-spread)).
 </div>
 
 Data points have many features, and the interesting questions are about how they *relate*:

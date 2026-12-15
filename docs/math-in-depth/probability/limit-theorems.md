@@ -9,6 +9,8 @@ level: optional
 **Phase 5 · Lesson 6** · ⏱ ~3.5 hours · Needs: [Several random variables](joint.md), [Series and Taylor](../calculus/series-taylor.md)
 
 :material-youtube: **MIT lectures:** 6.041 [L19 Law of large numbers](https://www.youtube.com/watch?v=3eiio3Tw7UQ) · [L20 Central limit theorem](https://www.youtube.com/watch?v=Tx7zzD4aeiA)
+
+:material-map-marker-path: **Core path:** [M7.5](../../essentials/statistics.md#m75-averages-settle-down-lln-and-clt) states the law of large numbers and the CLT without proofs. They are why a score on $n$ test examples is accurate to about $\pm 1/\sqrt n$ ([ML5.7](../../ml/evaluation.md#ml57-how-much-can-you-trust-a-test-score)).
 </div>
 
 Individual random events are unpredictable. Averages of many of them are almost certain. This lesson proves it:
