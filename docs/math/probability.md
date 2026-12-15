@@ -1,13 +1,12 @@
 ---
 seo_title: "Probability & Statistics for Machine Learning"
 description: "Probability for LLMs from coin flips up: the chain rule of probability, Bayes' theorem, expectation and variance, the CLT, maximum likelihood, MAP, and sampling from a softmax."
+level: optional
 ---
 
 # 3. Probability & Statistics
 
 !!! abstract "In this chapter"
-    **Prerequisites:** [Ch. 1](linear-algebra.md), [Ch. 2](calculus.md) (derivatives, integrals). No prior probability is assumed.
-
     **You will learn:**
 
     - random variables and distributions, from coin flips up
@@ -24,6 +23,16 @@ description: "Probability for LLMs from coin flips up: the chain rule of probabi
     - Training is maximum likelihood.
     - Sampling is drawing from a categorical distribution.
     - SGD is a Monte Carlo estimate of a gradient.
+
+!!! prereq "Before you start"
+    This chapter is **optional depth**. The probability and statistics the LLM chapters need are in two short core lessons. Do those first:
+
+    - [M6. Probability & Distributions](../essentials/probability.md): distributions, conditional probability, Bayes, the chain rule of probability, softmax, temperature and sampling.
+    - [M7. Mean, Variance, the Normal Distribution & Maximum Likelihood](../essentials/statistics.md): mean and variance, the normal distribution, the law of large numbers and the CLT, maximum likelihood, the NLL loss.
+
+    Use this chapter when you want the proofs, or when a later chapter links to one of its sections.
+
+    It assumes derivatives and integrals ([Ch. 2](calculus.md); §2.8 has just enough integration), vectors and matrices for the multivariate parts ([Ch. 1](linear-algebra.md)), and no prior probability.
 
 !!! watch "Watch"
     - 3Blue1Brown: [Bayes' theorem, the geometry of changing beliefs](https://www.youtube.com/watch?v=HZGCoVF3YvM) · [But what is the Central Limit Theorem?](https://www.youtube.com/watch?v=zeJD6dqJ5lo)
@@ -410,6 +419,10 @@ The Gaussian is everywhere for three reasons:
 
 The vector version: $\boldsymbol\mu$ is the center, and the **covariance matrix** $\boldsymbol\Sigma$ (with $\Sigma_{ij} = \Cov(x_i, x_j)$) is symmetric and PSD (Ch. 1, §1.8). Its eigenvectors are the axes of the elliptical "bell", and its eigenvalues are the variances along those axes.
 
+Change the spreads and the correlation, and watch the cloud and its axes turn:
+
+<div class="fig" data-fig="c3-mvn"></div>
+
 ---
 
 ## 3.6 Law of large numbers, CLT, and Monte Carlo
@@ -675,6 +688,8 @@ The prior becomes an extra **penalty term** in the loss.
 
 So **weight decay** has a Bayesian reading: "believe weights are small unless the data says otherwise". A smaller $\tau$ (stronger belief) means a bigger penalty.
 
+<div class="fig" data-fig="c3-map"></div>
+
 ### Smoothing counts
 
 A different prior (the *Dirichlet*) on a categorical distribution gives **add-$\alpha$ (Laplace) smoothing**:
@@ -769,6 +784,10 @@ The trick turns sampling into an argmax. That is handy for:
 - parallel samplers,
 - sampling *without* replacement (add fresh noise once, take the top-$k$),
 - the Gumbel-softmax relaxation (a differentiable approximation to sampling).
+
+Run the trick a few thousand times and count the winners:
+
+<div class="fig" data-fig="c3-gumbel"></div>
 
 ```python
 import torch

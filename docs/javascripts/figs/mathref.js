@@ -510,7 +510,7 @@
   Figs.define("c3-gumbel", {
     title: "The Gumbel-max trick: add noise to the logits, take the argmax, and you sample from the softmax",
     libs: ["plotly"],
-    hint: "Logits z = (2, 1, 0, −1), as in the code below. Each draw adds fresh standard Gumbel noise gₖ = −log(−log uₖ) to every logit and picks the largest zₖ + gₖ (left; the dashes mark zₖ alone). Right: how often each token has won so far, next to softmax(z). Press “Draw 1,000” a few times: the shares settle onto the softmax probabilities, as Theorem 3.10 promises.",
+    hint: "Logits z = (2, 1, 0, −1), as in the code below. Each draw adds fresh standard Gumbel noise gₖ = −log(−log uₖ) to every logit and picks the largest zₖ + gₖ (left; the dashes mark zₖ alone). Right: how often each token has won so far, next to softmax(z); the figure opens after 100 draws. Press “Draw 1,000” a few times: the shares settle onto the softmax probabilities, as Theorem 3.10 promises.",
     render: function (F) {
       var t = F.t, z = [2, 1, 0, -1], p = F.softmax(z), K = z.length;
       var CAT = z.map(function (v, k) { return "token " + (k + 1) + " (z = " + F.fmt(v, 0) + ")"; });
@@ -548,7 +548,7 @@
         ], {
           barmode: "group", showlegend: true, legend: { x: 0.99, xanchor: "right", y: 0.99, bgcolor: "rgba(0,0,0,0)" },
           margin: { l: 44, r: 8, t: 26, b: 56 },
-          yaxis: { range: [0, 0.8], title: { text: "probability" } },
+          yaxis: { range: [0, 1], title: { text: "probability" } },
           xaxis: { tickfont: { size: 10 } },
           annotations: [{ text: "wins so far vs softmax", x: 0.5, xref: "paper", y: 1, yref: "paper", yanchor: "bottom", showarrow: false, font: { size: 12, color: t.muted } }]
         });
@@ -559,7 +559,8 @@
           p.map(function (v) { return F.fmt(v, 3); }).join(", ") + ")   largest gap " + F.fmt(gap, 3));
         return Promise.all([p1, p2]);
       }
-      drawOnce();
+      // open after 100 draws, so the default already shows the shares approaching the softmax
+      for (var i0 = 0; i0 < 100; i0++) drawOnce();
       return draw();
     }
   });
