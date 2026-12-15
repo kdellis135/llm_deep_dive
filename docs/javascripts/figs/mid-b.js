@@ -1,7 +1,8 @@
 /* Figures for Math in Depth, phases 5–10 and logic (probability, statistics, optimization,
  * information theory, discrete math, further topics). See AUTHORING.md §5.
  *   Phase 5  mid-pr-birthday   Plotly   collisions among N equally likely values: likely after about √N draws
- *            mid-pr-balance    Plotly   the expectation is the balance point of the PMF; σ measures the spread  */
+ *            mid-pr-balance    Plotly   the expectation is the balance point of the PMF; σ measures the spread
+ *   Phase 6  mid-st-ci-coverage Plotly  100 experiments, 100 intervals: "95%" is the success rate of the procedure  */
 (function () {
   "use strict";
   if (!window.Figs) return;
@@ -134,6 +135,71 @@
       F.button(c, "Reset weights", function () { w = PRE[key].w.slice(); draw(); });
       ro = F.readout();
       return draw();
+    }
+  });
+
+  /* ============================================================ Phase 6 · Statistics */
+
+  Figs.define("mid-st-ci-coverage", {
+    title: "100 experiments, 100 confidence intervals: “95%” is the success rate of the procedure",
+    libs: ["plotly"],
+    hint: "Each row is one experiment: a model whose true accuracy is p = 0.85 (dashed line) is tested on n questions, giving an estimate p̂ (dot) and the interval p̂ ± z·√(p̂(1 − p̂)/n). Green intervals contain the true p, red ones miss it. Press “Run 100 new experiments” a few times: the count of misses wobbles around 5 for 95%. More data makes every interval narrower, not more often right. The second line gives the procedure's exact long-run success rate: close to the promise for large n, but only about 82% at n = 20, where this simple interval is too narrow. Simulated data.",
+    render: function (F) {
+      var t = F.t, P = 0.85, R = 100;
+      var Z = { "90": 1.645, "95": 1.96, "99": 2.576 };
+      var conf = "95", n = 400, seed = 1, runs = 0, hitsAll = 0, totAll = 0;
+      var stage = F.stage(420), ro;
+      function simulate() {
+        var r = F.rng(seed), out = [], i, k, h;
+        for (i = 0; i < R; i++) {
+          for (h = 0, k = 0; k < n; k++) if (r() < P) h++;
+          out.push(h / n);
+        }
+        return out;
+      }
+      var est = simulate();
+      // the exact long-run coverage of this interval for Binomial(n, P): sum the pmf over the k whose interval contains P
+      function coverage(z) {
+        var lp = n * Math.log(1 - P), cov = 0, k, ph, se;
+        for (k = 0; k <= n; k++) {
+          if (k > 0) lp += Math.log((n - k + 1) / k) + Math.log(P / (1 - P));
+          ph = k / n; se = Math.sqrt(Math.max(ph * (1 - ph), 1e-12) / n);
+          if (ph - z * se <= P && P <= ph + z * se) cov += Math.exp(lp);
+        }
+        return cov;
+      }
+      function draw(count) {
+        var z = Z[conf], inX = [], inY = [], outX = [], outY = [], dotX = [], dotY = [], dotC = [], hits = 0, wsum = 0;
+        est.forEach(function (ph, i) {
+          var se = Math.sqrt(Math.max(ph * (1 - ph), 1e-12) / n), lo = ph - z * se, hi = ph + z * se, ok = lo <= P && P <= hi, y = i + 1;
+          if (ok) { hits++; inX.push(lo, hi, null); inY.push(y, y, null); } else { outX.push(lo, hi, null); outY.push(y, y, null); }
+          dotX.push(ph); dotY.push(y); dotC.push(ok ? t.c.green : t.c.red); wsum += hi - lo;
+        });
+        if (count) { runs++; hitsAll += hits; totAll += R; }
+        var pr = F.plot(stage, [
+          { x: inX, y: inY, mode: "lines", line: { color: F.alpha(t.c.green, 0.85), width: 2.5 }, hoverinfo: "skip" },
+          { x: outX, y: outY, mode: "lines", line: { color: t.c.red, width: 3.5 }, hoverinfo: "skip" },
+          { x: dotX, y: dotY, mode: "markers", marker: { color: dotC, size: 4.5 }, hovertemplate: "p̂ = %{x:.3f}<extra>experiment %{y}</extra>" },
+          { x: [P, P], y: [0, R + 1], mode: "lines", line: { color: t.fg, width: 1.5, dash: "dash" }, hoverinfo: "skip" }
+        ], {
+          margin: { l: 56, r: 14, t: 26, b: 46 },
+          xaxis: { title: { text: "accuracy" }, range: [0.6, 1.0], zeroline: false, tickformat: ".0%" },
+          yaxis: { title: { text: "experiment" }, range: [0, R + 1], zeroline: false, showgrid: false },
+          annotations: [{ text: "true p = " + F.fmt(P, 2), x: P, y: R + 1, yref: "y", xanchor: "left", yanchor: "bottom", showarrow: false, font: { size: 12, color: t.muted } }]
+        });
+        ro.set(hits + " of " + R + " intervals contain the true p = " + F.fmt(P, 2) + "  (the procedure promises " + conf + "%)   ·   " + (R - hits) + " miss" +
+          "\nz = " + F.fmt(z, 3) + ",  n = " + n + " questions:  average width ±" + F.fmt(50 * wsum / R, 1) + " points   ·   exact long-run rate: " + F.fmt(100 * coverage(z), 1) + "%" +
+          (totAll > R ? "   ·   over all " + runs + " runs: " + F.fmt(100 * hitsAll / totAll, 1) + "% contained p" : ""));
+        return pr;
+      }
+      var c = F.controls();
+      F.select(c, "Confidence", [["90", "90%"], ["95", "95%"], ["99", "99%"]], conf, function (v) { conf = v; runs = 0; hitsAll = 0; totAll = 0; draw(true); });
+      F.select(c, "Questions n", [["20", "n = 20"], ["100", "n = 100"], ["400", "n = 400"], ["2000", "n = 2,000"]], String(n), function (v) {
+        n = parseInt(v, 10); est = simulate(); runs = 0; hitsAll = 0; totAll = 0; draw(true);
+      });
+      F.button(c, "Run 100 new experiments", function () { seed++; est = simulate(); draw(true); }).className = "primary";
+      ro = F.readout();
+      return draw(true);
     }
   });
 })();

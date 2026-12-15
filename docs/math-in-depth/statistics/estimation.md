@@ -9,6 +9,8 @@ level: optional
 **Phase 6 · Lesson 1** · ⏱ ~4 hours · Needs: [The distribution zoo](../probability/distributions.md), [Matrix calculus](../multivariable/matrix-calculus.md)
 
 :material-youtube: **MIT lectures:** 6.041 [L21 Bayesian inference](https://www.youtube.com/watch?v=1jDBM9UM9xk) · [L22 Bayesian inference II](https://www.youtube.com/watch?v=XtNXQJkgkhI) · 18.650 [Maximum likelihood](https://www.youtube.com/watch?v=rLlZpnT02ZU) · [MLE, continued](https://www.youtube.com/watch?v=0Va2dOLqUfM)
+
+:material-map-marker-path: **Core path:** [M7.6](../../essentials/statistics.md#m76-maximum-likelihood) and [M7.7](../../essentials/statistics.md#m77-negative-log-likelihood-the-loss) cover maximum likelihood and the NLL loss. §3's link between likelihoods and losses is how [ML2](../../ml/linear-regression.md) gets the squared error and [ML3](../../ml/classification.md) the cross-entropy.
 </div>
 
 You have data and a family of models with unknown parameters. Which parameters are best?

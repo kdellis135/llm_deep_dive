@@ -9,6 +9,8 @@ level: optional
 **Phase 6 · Lesson 3** · ⏱ ~2.5 hours · Needs: [Inequalities and limit theorems](../probability/limit-theorems.md), [Estimation](estimation.md)
 
 :material-youtube: **MIT lectures:** 6.041 [L24 Classical inference II](https://www.youtube.com/watch?v=tBUHRpFZy0s) · [L25 Classical inference III](https://www.youtube.com/watch?v=rYefUsYuEp0) · 18.650 [Hypothesis testing](https://www.youtube.com/watch?v=phbw9r1iUDI)
+
+:material-map-marker-path: **Core path:** [ML5.7](../../ml/evaluation.md#ml57-how-much-can-you-trust-a-test-score) uses confidence intervals to judge a test score, and [Ch. 29 §29.4](../../applied/production.md#294-the-statistics-of-evals) applies them, with paired comparisons, to LLM evals.
 </div>
 
 An estimate without an error bar is half an answer.
@@ -85,6 +87,10 @@ The distance between two points is the same measured from either end. So if the 
 
 !!! intuition "100 researchers"
     Imagine 100 researchers, each collecting their own dataset and computing a 95% interval. About 95 of the intervals capture the true value and about 5 miss it. Each researcher only sees their own interval and can't tell which group they're in. "95%" is the success rate of the method.
+
+Here are the 100 researchers, simulated:
+
+<div class="fig" data-fig="mid-st-ci-coverage"></div>
 
 **What controls the width** ($\pm z\cdot\text{SE}$):
 

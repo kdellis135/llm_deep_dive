@@ -22,6 +22,8 @@ Once you see this, deep learning's design choices stop looking like arbitrary tr
 
 **Time:** about 10–12 hours.
 
+**On the core path**, [M7](../../essentials/statistics.md) covers maximum likelihood, and [ML4](../../ml/generalization.md) and [ML5](../../ml/evaluation.md) cover generalization and how far to trust a test score. This phase adds the theory: estimators, the bias–variance decomposition, confidence intervals and tests.
+
 <div class="progress-list" markdown>
 
 1. [Estimation, MLE and MAP](estimation.md): likelihood, why squared error and cross-entropy are MLE, priors as regularizers.
