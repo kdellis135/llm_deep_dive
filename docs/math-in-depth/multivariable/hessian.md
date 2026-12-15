@@ -9,6 +9,8 @@ level: optional
 **Phase 4 · Lesson 3** · ⏱ ~3 hours · Needs: [Jacobians and the chain rule](chain-rule.md), [Symmetric matrices](../linear-algebra/spectral.md)
 
 :material-youtube: **MIT lectures:** 18.02 [L9 Max-min problems](https://www.youtube.com/watch?v=UYe98CcxPbs) · [L10 Second derivative test](https://www.youtube.com/watch?v=3_goGnJm5sA) · 18.06 [L27 Positive definite and minima](https://www.youtube.com/watch?v=vF7eyJ2g3kU)
+
+:material-map-marker-path: **Core path:** [M5.6](../../essentials/gradients.md#m56-momentum-and-adam) shows the long, narrow valleys that a badly conditioned Hessian makes (§4 here), and how momentum and Adam cope. Later, GPTQ quantization uses Hessian information ([Ch. 19 §19.5](../../inference/efficient.md#error-aware-rounding-gptq-and-awq)).
 </div>
 
 The gradient tells you the slope. The **Hessian** tells you the curvature:
@@ -174,6 +176,10 @@ $$
     - along $(1, -1)$ ($\lambda = -2$): $\ f(t, -t) = t^2 - 4t^2 + t^2 = -2t^2$, going down.
 
     Notice both diagonal entries are positive ($f$ curves up along each *axis*), yet it's still a saddle. Checking only $f_{xx}$ and $f_{yy}$ is a classic mistake. The cross term matters.
+
+The three critical points from the examples above, in 3D:
+
+<div class="fig" data-fig="mid-mv-hessian-saddle"></div>
 
 !!! example "Example: the inconclusive case"
     At the origin, $x^4 + y^4$ (a minimum), $-x^4 - y^4$ (a maximum) and $x^4 - y^4$ (a saddle) all have $H = 0$. The Hessian can't tell them apart; you have to look at higher-order terms.

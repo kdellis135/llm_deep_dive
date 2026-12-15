@@ -9,6 +9,8 @@ level: optional
 **Phase 2 · Lesson 1** · ⏱ ~3.5 hours · Needs: [Logic and proofs](../foundations/logic-and-proofs.md) (quantifiers!)
 
 :material-youtube: **MIT lectures:** 18.01 [Limits and continuity](https://www.youtube.com/watch?v=ryLdyDrBfvI) · [Trig limits](https://www.youtube.com/watch?v=kCPVBl953eY)
+
+:material-map-marker-path: **Core path:** [M4.1](../../essentials/derivatives.md#m41-the-slope-of-a-curve) uses limits informally, to get the slope of a curve from the slopes of secants. This lesson makes "approaches" precise.
 </div>
 
 All of calculus rests on one idea: what happens to $f(x)$ as $x$ gets *close* to $a$, without caring what happens *at* $a$.
@@ -330,6 +332,8 @@ The most important application:
     2. Take reciprocals. For positive numbers, $u \leq v$ means $\frac1u \geq \frac1v$ (e.g. $2 \leq 4$ but $\frac12 \geq \frac14$), so every inequality flips: $\ \cos x \leq \frac{\sin x}{x} \leq 1$.
     3. As $x \to 0^+$, $\cos x \to 1$, so by squeeze the limit from the right is 1.
     4. Since $\frac{\sin x}{x}$ is even, the same holds from the left.
+
+<div class="fig" data-fig="mid-calc-squeeze"></div>
 
 Numerically: $\frac{\sin 0.1}{0.1} \approx 0.99833$ and $\frac{\sin 0.01}{0.01} \approx 0.99998$. For small $x$, $\sin x \approx x$.
 

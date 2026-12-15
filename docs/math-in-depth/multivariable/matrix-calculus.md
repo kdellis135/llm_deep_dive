@@ -9,6 +9,8 @@ level: optional
 **Phase 4 · Lesson 4** · ⏱ ~3 hours · Needs: [Jacobians, the chain rule and backprop](chain-rule.md), [Hessian](hessian.md)
 
 :material-youtube: **MIT lectures:** 18.065 [L15 Derivative dA/dt](https://www.youtube.com/watch?v=z3SmljnD_nQ) · [L16 Derivatives of inverse and singular values](https://www.youtube.com/watch?v=AdTvkFsqcDc) · [L27 Backpropagation](https://www.youtube.com/watch?v=lZrIPRnoGQQ)
+
+:material-map-marker-path: **Core path:** [M8.6](../../essentials/information.md#m86-the-gradient-that-trains-every-llm-mathbfp-mathbfy) gets the softmax + cross-entropy gradient $\mathbf p - \mathbf y$ without matrix calculus; §5 here derives it in full. Backprop in matrix form is [Ch. 7 §7.4](../../nn/backprop.md#74-backprop-in-matrix-form).
 </div>
 
 ML papers write gradients of vector and matrix expressions in one line:

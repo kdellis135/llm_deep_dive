@@ -9,6 +9,8 @@ level: optional
 **Phase 3 · Lesson 5** · ⏱ ~2.5 hours · Needs: [Vector spaces, basis, rank](vector-spaces.md)
 
 :material-youtube: **MIT lectures:** 18.06 [L18 Properties](https://www.youtube.com/watch?v=srxexLishgY) · [L19 Formulas and cofactors](https://www.youtube.com/watch?v=23LLB9mNJvc) · [L20 Cramer's rule and volume](https://www.youtube.com/watch?v=QNpj-gOXW9M)
+
+:material-map-marker-path: **Core path:** not needed for it. The one idea used elsewhere: $\det A = 0$ means the map squashes space flat, so it can't be undone (Math Reference [§1.6](../../math/linear-algebra.md#16-inverses-and-determinants)). The volume-scaling picture comes back in the change of variables of [double integrals](../multivariable/integrals.md).
 </div>
 
 The determinant is usually taught as a formula to memorize. It's really an answer to a geometric question:

@@ -9,6 +9,8 @@ level: optional
 **Phase 1 · Lesson 3** · ⏱ ~3 hours · Needs: [Sets, functions and notation](sets-functions.md)
 
 :material-youtube: **MIT lectures:** 18.01 [Exponentials and logs](https://www.youtube.com/watch?v=9v25gg2qJYE) · [Derivatives of sin and cos](https://www.youtube.com/watch?v=kCPVBl953eY)
+
+:material-map-marker-path: **Core path:** exponentials and logarithms are in [M1](../../essentials/functions.md#m13-powers-and-the-exponential-function) (M1.3–M1.4). Sines and cosines come back in the position encodings of [Ch. 11 §11.3](../../transformer/positions.md#113-absolute-positions).
 </div>
 
 Three families of functions do most of the work in applied math:
@@ -169,6 +171,10 @@ Properties that follow from the exponential's shape:
 - **Graph.** The graph of $\ln x$ is the graph of $e^x$ reflected across the line $y = x$ (as with every inverse). It passes through $(1, 0)$, rises forever but ever more slowly, and plunges to $-\infty$ as $x \to 0^+$.
 
 A few values worth knowing by heart: $\ \ln 2 \approx 0.693$, $\ \ln 10 \approx 2.303$, $\ \log_2 10 \approx 3.32$, $\ \log_2 1000 \approx 10$.
+
+The mirror picture, live (this figure is shared with the core lesson M1):
+
+<div class="fig" data-fig="m1-exp-log"></div>
 
 !!! theorem "Theorem: the log rules"
     For $x, y > 0$:

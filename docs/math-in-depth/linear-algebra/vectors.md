@@ -9,6 +9,8 @@ level: optional
 **Phase 3 · Lesson 1** · ⏱ ~2.5 hours · Needs: [Exponentials, logarithms and trig](../foundations/exp-log-trig.md) (cosine), high-school geometry
 
 :material-youtube: **MIT lectures:** 18.06 [L1 Geometry of linear equations](https://www.youtube.com/watch?v=J7DzL2_Na80) · 18.02 [Dot product](https://www.youtube.com/watch?v=PxCxlsl_YwY)
+
+:material-map-marker-path: **Core path:** [M2. Vectors & the dot product](../../essentials/vectors.md) covers the essentials. Dot products score attention ([Ch. 12 §12.2](../../transformer/attention.md#122-scaled-dot-product-attention)), and cosine similarity ranks retrieved documents ([Ch. 26 §26.4](../../applied/rag.md#264-dense-retrieval-and-vector-indexes)).
 </div>
 
 A vector is a list of numbers, and also an arrow. Being able to switch between the two views at will is most of the skill of linear algebra.
@@ -196,6 +198,10 @@ Consequences:
     If $\vv u$ is a unit vector, **$\vv u\cdot\vv v$ is just the component of $\vv v$ in direction $\vv u$.**
 
     You'll see the projection picture in detail in [Orthogonality](orthogonality.md).
+
+Try it below, with **a** in the role of $\vv v$ and **b** in the role of $\vv u$ (the figure is shared with the core lesson M2):
+
+<div class="fig" data-fig="m2-dot-product"></div>
 
 ## 4. Cauchy–Schwarz and the triangle inequality
 

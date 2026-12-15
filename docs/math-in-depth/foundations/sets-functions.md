@@ -9,6 +9,8 @@ level: optional
 **Phase 1 · Lesson 2** · ⏱ ~2.5 hours · Needs: [Logic and proofs](logic-and-proofs.md)
 
 :material-youtube: **MIT lectures:** 6.042J [Sets](https://www.youtube.com/watch?v=KZ7jjLTQ9r4) · [Set operations](https://www.youtube.com/watch?v=Mhip1rljvRo) · [Relations](https://www.youtube.com/watch?v=FkfsmwAtDdY) · [Functions as mappings](https://www.youtube.com/watch?v=gFD1Lp6zK3w) · [Countable sets](https://www.youtube.com/watch?v=AipSRi3CyLg)
+
+:material-map-marker-path: **Core path:** [M1](../../essentials/functions.md#m11-a-function-is-a-machine) covers what you need: functions as machines (M1.1) and $\sum$ as a loop (M1.6). Composition is how layers stack into a network ([Ch. 6 §6.4](../../nn/mlp.md#64-the-multilayer-perceptron)).
 </div>
 
 Sets and functions are the nouns and verbs of mathematics. You already know them informally.
@@ -247,6 +249,8 @@ For example, $x^2$ *is* a bijection from $[0, \infty)$ to $[0, \infty)$.
     | bijective | every point of $B$ receives exactly one arrow | every such horizontal line hits exactly once |
 
     For finite sets this gives a counting fact: an injection $A \to B$ needs $\lvert A\rvert \leq \lvert B\rvert$, a surjection needs $\lvert A\rvert \geq \lvert B\rvert$, and a bijection needs $\lvert A\rvert = \lvert B\rvert$.
+
+<div class="fig" data-fig="mid-fd-function-types"></div>
 
 ### How to prove a function is injective or surjective
 

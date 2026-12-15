@@ -9,6 +9,8 @@ level: optional
 **Phase 4 · Lesson 6** · ⏱ ~2.5 hours · Needs: [Partial derivatives and the gradient](gradient.md)
 
 :material-youtube: **MIT lectures:** 18.02 [L13 Lagrange multipliers](https://www.youtube.com/watch?v=15HVevXRsBA) · [L14 Non-independent variables](https://www.youtube.com/watch?v=23xbkrpQuAo)
+
+:material-map-marker-path: **Core path:** not needed for it. Used later: Chinchilla's compute-optimal split between model size and data is a constrained minimization ([Ch. 17 §17.3](../../scale/scaling-laws.md#173-chinchilla-compute-optimal-training), Theorem 17.1).
 </div>
 
 Real optimization problems come with constraints:

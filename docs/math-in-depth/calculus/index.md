@@ -17,6 +17,8 @@ The derivative is the slope of that line. Nearly everything in this phase, and i
 
 **Time:** about 14–18 hours.
 
+**On the core path**, [M4. Derivatives & the chain rule](../../essentials/derivatives.md) covers the derivatives you need for the LLM chapters, without proofs. This phase proves them and adds integrals and Taylor series.
+
 <div class="progress-list" markdown>
 
 1. [Limits and continuity](limits.md): the ε–δ definition, and why it's exactly the right definition.

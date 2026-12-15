@@ -9,6 +9,8 @@ level: optional
 **Phase 4 · Lesson 2** · ⏱ ~4 hours · Needs: [Partial derivatives and the gradient](gradient.md), [Matrices are transformations](../linear-algebra/matrices.md)
 
 :material-youtube: **MIT lectures:** 18.02 [L11 Chain rule](https://www.youtube.com/watch?v=7eZVshlT33Q) · 18.065 [L27 Backpropagation](https://www.youtube.com/watch?v=lZrIPRnoGQQ)
+
+:material-map-marker-path: **Core path:** [M4.4–M4.6](../../essentials/derivatives.md#m44-the-chain-rule) (the chain rule, backprop by hand) and [M5.7](../../essentials/gradients.md#m57-a-first-look-at-the-jacobian) (the Jacobian). The full treatment for networks is [Ch. 7. Backpropagation & Autograd](../../nn/backprop.md).
 </div>
 
 A neural network is a long composition of functions, each turning a vector into another vector.
@@ -170,6 +172,10 @@ If a variable feeds into several nodes, add up the gradients flowing back from e
     - Total: $\frac{\partial f}{\partial x} = 4 + 1 = 5$.
 
     Check by ordinary calculus: $\frac{\partial}{\partial x}(xy + x) = y + 1 = 5$. ✓ Forgetting to add the two contributions is the most common hand-backprop mistake.
+
+The figure runs the same rule on a whole neuron, one step at a time: values flow forward, then gradients flow back, each multiplied by one local derivative. (It is shared with the core lesson M4 and uses its own numbers; §5 below does a two-input neuron by hand.)
+
+<div class="fig" data-fig="m4-backprop"></div>
 
 ## 4. Forward mode vs reverse mode
 

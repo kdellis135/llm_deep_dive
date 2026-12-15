@@ -9,6 +9,8 @@ level: optional
 **Phase 1 · Lesson 4** · ⏱ ~2.5 hours · Needs: [Exponentials, logarithms and trig](exp-log-trig.md)
 
 :material-youtube: **MIT lectures:** 18.03SC [Complex numbers and Euler's formula](https://www.youtube.com/watch?v=sn3orkHWqUQ) · [Sinusoidal functions](https://www.youtube.com/watch?v=2IBWxERRjvM)
+
+:material-map-marker-path: **Core path:** not needed for it. Complex numbers appear once later, in the short derivation of rotary position embeddings: [Ch. 11 §11.5](../../transformer/positions.md#the-2-d-case-with-complex-numbers).
 </div>
 
 Complex numbers sound like an exotic invention. In practice they're the most convenient way to describe **rotations and oscillations**:

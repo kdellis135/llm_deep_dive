@@ -18,6 +18,8 @@ The chain rule becomes matrix multiplication. Applied to a neural network, it be
 
 **Time:** about 18–22 hours.
 
+**On the core path**, [M5. Gradients & gradient descent](../../essentials/gradients.md) covers gradients and a first look at the Jacobian, and [M4.6](../../essentials/derivatives.md#m46-computation-graphs-and-backprop-by-hand) does backprop by hand. [Ch. 7. Backpropagation & Autograd](../../nn/backprop.md) then applies the chain rule to whole networks.
+
 <div class="progress-list" markdown>
 
 1. [Partial derivatives and the gradient](gradient.md): steepest ascent, contour lines, directional derivatives.

@@ -9,6 +9,8 @@ level: optional
 **Phase 2 · Lesson 3** · ⏱ ~3 hours · Needs: [Derivatives](derivatives.md)
 
 :material-youtube: **MIT lectures:** 18.01 [Linear approximation](https://www.youtube.com/watch?v=BSAA0akmPEU) · [Quadratic approximation](https://www.youtube.com/watch?v=eRCN3daFCmU) · [Optimization](https://www.youtube.com/watch?v=YN7k_bXXggY) · [Newton's method, mean value theorem](https://www.youtube.com/watch?v=4Q37iOyBq44) · [L'Hôpital](https://www.youtube.com/watch?v=PNTnmH6jsRI)
+
+:material-map-marker-path: **Core path:** [M5](../../essentials/gradients.md) finds minima by stepping downhill instead of solving $f'(x) = 0$. §4's one-variable least squares is [ML2. Linear regression](../../ml/linear-regression.md) in miniature.
 </div>
 
 Derivatives earn their keep by answering three kinds of question:
@@ -123,6 +125,8 @@ Real problems arrive in words. The derivative step is usually the easy part; the
     Somewhere, the tangent is parallel to the chord from $(a, f(a))$ to $(b, f(b))$.
 
     If you drove 120 km in 1 hour, at some instant your speedometer read exactly 120 km/h.
+
+<div class="fig" data-fig="mid-calc-mvt"></div>
 
 !!! example "Example: finding the $c$"
     $f(x) = x^2$ on $[1, 3]$.

@@ -9,6 +9,8 @@ level: optional
 **Phase 3 · Lesson 6** · ⏱ ~3.5 hours · Needs: [Vector spaces, basis, rank](vector-spaces.md), [Vectors and the dot product](vectors.md)
 
 :material-youtube: **MIT lectures:** 18.06 [L14 Orthogonal subspaces](https://www.youtube.com/watch?v=YzZUIYRCE38) · [L15 Projections](https://www.youtube.com/watch?v=Y_Ac6KiQ1t0) · [L16 Least squares](https://www.youtube.com/watch?v=osh80YCg_GM) · [L17 Gram–Schmidt](https://www.youtube.com/watch?v=0MtwqhIwdrI) · 18.065 [L9 Four ways to do least squares](https://www.youtube.com/watch?v=ZUU57Q3CFOU)
+
+:material-map-marker-path: **Core path:** the dot product as a projection is [M2.4](../../essentials/vectors.md#m24-the-dot-product); least squares is the loss of [ML2. Linear regression](../../ml/linear-regression.md), and its closed form ([ML2.7](../../ml/linear-regression.md#ml27-the-closed-form), optional) is §3 here.
 </div>
 
 Real data never fits a model exactly. The system $A\vv x = \vv b$ usually has *no* solution:

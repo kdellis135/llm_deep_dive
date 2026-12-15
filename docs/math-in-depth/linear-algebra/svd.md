@@ -9,6 +9,8 @@ level: optional
 **Phase 3 · Lesson 9** · ⏱ ~4 hours · Needs: [Symmetric matrices and the spectral theorem](spectral.md)
 
 :material-youtube: **MIT lectures:** 18.06 [L29 SVD](https://www.youtube.com/watch?v=TX_vooSnhm8) · 18.065 [L6 SVD](https://www.youtube.com/watch?v=rYz83XPxiZo) · [L7 Eckart–Young](https://www.youtube.com/watch?v=Y4f7K9XF04k) · 18.06 [L33 Pseudoinverse](https://www.youtube.com/watch?v=Go2aLo7ZOlU)
+
+:material-map-marker-path: **Core path:** [M3.7](../../essentials/matrices.md#m37-rank-and-low-rank-matrices) shows low-rank matrices and [ML7.3](../../ml/unsupervised.md#ml73-pca-the-directions-of-greatest-spread) uses PCA. Later, LoRA learns a low-rank weight update ([Ch. 23 §23.4](../../frontier/fine-tuning.md#234-lora)) and multi-head latent attention compresses keys and values through a low-rank bottleneck ([Ch. 20 §20.3](../../frontier/architectures.md#203-multi-head-latent-attention-mla)).
 </div>
 
 The spectral theorem only works for symmetric matrices. The **singular value decomposition** works for *every* matrix, square or not:
@@ -186,6 +188,8 @@ $$
     - It is usually visually close to the original.
 
     The first few terms capture broad shapes; later terms add fine detail.
+
+<div class="fig" data-fig="mid-la-svd-lowrank"></div>
 
 ## 4. PCA: principal component analysis
 

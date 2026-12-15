@@ -9,6 +9,8 @@ level: optional
 **Phase 2 · Lesson 2** · ⏱ ~4 hours · Needs: [Limits and continuity](limits.md)
 
 :material-youtube: **MIT lectures:** 18.01 [Derivatives](https://www.youtube.com/watch?v=7K1sB05pE0A) · [Product, quotient, chain rule](https://www.youtube.com/watch?v=4sTKcvYMNxk) · [Implicit differentiation](https://www.youtube.com/watch?v=5q_3FDOkVRQ)
+
+:material-map-marker-path: **Core path:** [M4. Derivatives & the chain rule](../../essentials/derivatives.md) covers the rules you need, without proofs. The chain rule proved here is the engine of backpropagation ([Ch. 7](../../nn/backprop.md)).
 </div>
 
 You probably remember the derivative rules. This lesson proves them.
@@ -124,6 +126,8 @@ The first term tends to $f'(x)$ by definition, so the difference tends to $0$.
     - "$f'(x)\,h$" becomes a dot product or a matrix–vector product.
 
     The definition itself stays the same.
+
+<div class="fig" data-fig="mid-calc-zoom-linear"></div>
 
 !!! theorem "Theorem: differentiable implies continuous"
     If $f$ is differentiable at $x$, it is continuous at $x$.

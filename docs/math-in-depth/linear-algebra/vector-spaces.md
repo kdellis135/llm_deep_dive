@@ -9,6 +9,8 @@ level: optional
 **Phase 3 · Lesson 4** · ⏱ ~3.5 hours · Needs: [Solving linear systems](linear-systems.md)
 
 :material-youtube: **MIT lectures:** 18.06 [L5 Vector spaces](https://www.youtube.com/watch?v=JibVXBElKL0) · [L6 Column space and nullspace](https://www.youtube.com/watch?v=8o5Cmfpeo6g) · [L7 Ax = 0](https://www.youtube.com/watch?v=VqP2tREMvt0) · [L8 Ax = b](https://www.youtube.com/watch?v=9Q1q7s1jTzU) · [L9 Basis and dimension](https://www.youtube.com/watch?v=yjBerM5jWsc) · [L10 Four subspaces](https://www.youtube.com/watch?v=nHlE7EgJFds)
+
+:material-map-marker-path: **Core path:** [M3.7](../../essentials/matrices.md#m37-rank-and-low-rank-matrices) introduces rank and low-rank matrices. Low rank is the idea behind LoRA fine-tuning ([Ch. 23 §23.4](../../frontier/fine-tuning.md#234-lora)).
 </div>
 
 This lesson gives you the vocabulary for asking *how much* a matrix can do:
@@ -209,6 +211,8 @@ For an $m\times n$ matrix $A$ (a map $\R^n \to \R^m$):
     Every output $A\vv x = x_1(1, 2) + x_2(2, 4) = (x_1 + 2x_2)(1, 2)$ is a multiple of $(1, 2)$. So $A$ squashes the whole plane onto one line, and the direction $(-2, 1)$ is crushed to zero: $A(-2, 1) = (-2 + 2, -4 + 4) = (0, 0)$.
 
     Notice $(1, 2) \cdot (-2, 1) = 0$: the null space is perpendicular to the row space. Section 7 explains why that always happens.
+
+<div class="fig" data-fig="mid-la-rank-collapse"></div>
 
 **How to find bases in general:**
 

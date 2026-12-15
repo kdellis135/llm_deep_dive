@@ -9,6 +9,8 @@ level: optional
 **Phase 2 · Lesson 4** · ⏱ ~3.5 hours · Needs: [Derivatives](derivatives.md), [Using derivatives](applications.md) (MVT)
 
 :material-youtube: **MIT lectures:** 18.01 [Antiderivatives, substitution](https://www.youtube.com/watch?v=-MI0b4h3rS0) · [Riemann sums](https://www.youtube.com/watch?v=hjZhPczMkL4) · [Fundamental theorem](https://www.youtube.com/watch?v=1RLctDS2hUQ) · [Second fundamental theorem](https://www.youtube.com/watch?v=Pd2xP5zDsRw) · [Integration by parts](https://www.youtube.com/watch?v=aeXp1zC6Hls) · [Improper integrals](https://www.youtube.com/watch?v=KhwQKE_tld0)
+
+:material-map-marker-path: **Core path:** [M7.3](../../essentials/statistics.md#m73-the-normal-distribution) uses one idea from here: for a continuous quantity, probabilities are areas under a density curve.
 </div>
 
 The integral answers "how much in total?":
@@ -119,6 +121,8 @@ How fast does it grow as $x$ moves right?
     **The rate at which area accumulates is the height of the curve.**
 
     A physical version: if $f(t)$ is your speed at time $t$, then $F(x)$ is the distance traveled by time $x$. The rate at which distance grows is, of course, your speed.
+
+<div class="fig" data-fig="mid-calc-ftc"></div>
 
 !!! theorem "Fundamental theorem of calculus, part 1"
     If $f$ is continuous on $[a, b]$, then $F(x) = \int_a^x f(t)\,dt$ is differentiable and $F'(x) = f(x)$.

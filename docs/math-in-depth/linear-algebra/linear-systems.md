@@ -9,6 +9,8 @@ level: optional
 **Phase 3 · Lesson 3** · ⏱ ~2.5 hours · Needs: [Matrices are transformations](matrices.md)
 
 :material-youtube: **MIT lectures:** 18.06 [L2 Elimination](https://www.youtube.com/watch?v=QVKj3LADCnA) · [L3 Inverses](https://www.youtube.com/watch?v=FX4C-JpTFgY) · [L4 A = LU](https://www.youtube.com/watch?v=MsIvs_6vC38)
+
+:material-map-marker-path: **Core path:** not needed for it. Used later: the closed-form fit of linear regression solves a linear system, the normal equations ([ML2.7](../../ml/linear-regression.md#ml27-the-closed-form), optional).
 </div>
 
 Solving $A\vv x = \vv b$ is the most common computation in applied math. Behind every least-squares fit, every Newton step and every physics simulation there's a linear system.
@@ -29,6 +31,8 @@ $$
 - **Column picture:** find the combination $x\begin{pmatrix}2\\1\end{pmatrix} + y\begin{pmatrix}-1\\1\end{pmatrix}$ that equals $\begin{pmatrix}1\\5\end{pmatrix}$. With $x = 2$, $y = 3$: $\begin{pmatrix}4 - 3\\ 2 + 3\end{pmatrix}$. ✓
 
 To confirm $(2, 3)$ in the row picture, plug it into both equations: $2(2) - 3 = 1$ ✓ and $2 + 3 = 5$ ✓. A point is on a line exactly when it satisfies that line's equation, so $(2, 3)$ is on both lines.
+
+<div class="fig" data-fig="mid-la-row-column"></div>
 
 Two lines in the plane can meet in three ways, and these are the only possibilities for *any* linear system:
 

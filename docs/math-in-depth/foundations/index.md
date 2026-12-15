@@ -16,6 +16,8 @@ University courses assume you can read a proof and parse $\forall \varepsilon > 
 
 **Time:** about 8–12 hours.
 
+**On the core path**, [M1. Functions, exponentials & logarithms](../../essentials/functions.md) covers the part of this phase you need for the LLM chapters in about 45 minutes. This phase is the slower version, with proofs.
+
 <div class="progress-list" markdown>
 
 1. [Logic and proofs](logic-and-proofs.md): implication, quantifiers, and the five proof techniques you'll see everywhere.

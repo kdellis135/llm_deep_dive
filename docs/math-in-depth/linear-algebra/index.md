@@ -22,6 +22,8 @@ Choose a clever basis (eigenvectors, singular vectors) and the function becomes 
 
 **Time:** about 25–30 hours. This is the longest phase, and it's worth it.
 
+**On the core path**, [M2. Vectors & the dot product](../../essentials/vectors.md) and [M3. Matrices & matrix multiplication](../../essentials/matrices.md) cover the linear algebra the LLM chapters use. Eigenvalues, the spectral theorem and the SVD live only here and in [Math Reference Ch. 1](../../math/linear-algebra.md).
+
 <div class="progress-list" markdown>
 
 1. [Vectors and the dot product](vectors.md): length, angle, Cauchy–Schwarz, cosine similarity.

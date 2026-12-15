@@ -9,6 +9,8 @@ level: optional
 **Phase 4 · Lesson 5** · ⏱ ~3 hours · Needs: [Integrals](../calculus/integrals.md), [Determinants](../linear-algebra/determinants.md), [Jacobians](chain-rule.md)
 
 :material-youtube: **MIT lectures:** 18.02 [L16 Double integrals](https://www.youtube.com/watch?v=YP_B0AapU0c) · [L17 Polar coordinates](https://www.youtube.com/watch?v=60e4hdCi1D4) · [L18 Change of variables](https://www.youtube.com/watch?v=UZb9hZIAvL4)
+
+:material-map-marker-path: **Core path:** [M7.3](../../essentials/statistics.md#m73-the-normal-distribution) uses the normal density; §3 here proves where its factor $\frac{1}{\sqrt{2\pi}}$ comes from.
 </div>
 
 Probability over several variables lives in multiple integrals:
@@ -116,6 +118,8 @@ $$
 Geometrically, the polar "rectangle" between radii $r$ and $r + dr$ and angles $\theta$ and $\theta + d\theta$ is approximately a rectangle of sides $dr$ and $r\,d\theta$ (arc length).
 
 Cells far from the origin are bigger, hence the factor $r$.
+
+<div class="fig" data-fig="mid-mv-polar-jacobian"></div>
 
 !!! example "Example: area of a disk"
     $\iint_{x^2+y^2\leq R^2}1\,dA = \int_0^{2\pi}\int_0^R r\,dr\,d\theta = 2\pi\cdot\frac{R^2}{2} = \pi R^2$.

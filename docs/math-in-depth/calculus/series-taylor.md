@@ -9,6 +9,8 @@ level: optional
 **Phase 2 · Lesson 5** · ⏱ ~4 hours · Needs: [Integrals](integrals.md), [Using derivatives](applications.md)
 
 :material-youtube: **MIT lectures:** 18.01 [Infinite series](https://www.youtube.com/watch?v=MK_0QHbUnIA) · [Power and Taylor series](https://www.youtube.com/watch?v=wOHrNt9ScYs) · [Taylor series, continued](https://www.youtube.com/watch?v=--lPz7VFnKI)
+
+:material-map-marker-path: **Core path:** not needed for it. Used later: a geometric series gives the expected speed-up of speculative decoding ([Ch. 19 §19.6](../../inference/efficient.md#196-speculative-decoding)), and a first-order Taylor expansion is the idea behind attribution patching ([Ch. 24 §24.5](../../frontier/interpretability.md#245-circuits-and-causal-interventions)).
 </div>
 
 The derivative gives the best *linear* approximation of a function. Why stop there?

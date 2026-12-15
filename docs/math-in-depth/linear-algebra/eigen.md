@@ -9,6 +9,8 @@ level: optional
 **Phase 3 · Lesson 7** · ⏱ ~4 hours · Needs: [Determinants](determinants.md), [Vector spaces, basis, rank](vector-spaces.md), [Complex numbers](../foundations/complex-numbers.md)
 
 :material-youtube: **MIT lectures:** 18.06 [L21 Eigenvalues](https://www.youtube.com/watch?v=cdZnhQjJu4I) · [L22 Diagonalization and powers](https://www.youtube.com/watch?v=13r9QY6cmjc) · 18.065 [L4 Eigenvalues](https://www.youtube.com/watch?v=k095NdrHxY4)
+
+:material-map-marker-path: **Core path:** not covered in the Essentials. Eigenvectors appear once on the core path: PCA's directions are the eigenvectors of the covariance matrix ([ML7.3](../../ml/unsupervised.md#ml73-pca-the-directions-of-greatest-spread)).
 </div>
 
 Most vectors change direction when a matrix acts on them. A few special ones don't: they only get stretched (or flipped). These **eigenvectors** reveal the matrix's skeleton.
@@ -240,6 +242,10 @@ $$
 
 - Components with $|\lambda| < 1$ die out.
 - Components with $|\lambda| > 1$ explode.
+
+The figure has this section's examples as presets: the matrix above, the Fibonacci matrix and the Markov chain below, and a rotation with complex eigenvalues from §5.
+
+<div class="fig" data-fig="mid-la-eigen-powers"></div>
 
 !!! example "Example: Fibonacci in closed form"
     $F_{k+2} = F_{k+1} + F_k$ can be written as

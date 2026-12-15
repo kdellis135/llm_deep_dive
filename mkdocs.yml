@@ -110,6 +110,7 @@ extra_javascript:
   - javascripts/figs/scale.js
   - javascripts/figs/frontier.js
   - javascripts/figs/applied.js
+  - javascripts/figs/mid-a.js
 
 extra_css:
   - stylesheets/extra.css

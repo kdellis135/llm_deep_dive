@@ -9,6 +9,8 @@ level: optional
 **Phase 3 · Lesson 8** · ⏱ ~3 hours · Needs: [Eigenvalues and eigenvectors](eigen.md), [Orthogonality](orthogonality.md)
 
 :material-youtube: **MIT lectures:** 18.06 [L25 Symmetric matrices](https://www.youtube.com/watch?v=UCc9q_cAhho) · [L27 Positive definite matrices](https://www.youtube.com/watch?v=vF7eyJ2g3kU) · 18.065 [L5 Positive definite](https://www.youtube.com/watch?v=xsP-S7yKaRA)
+
+:material-map-marker-path: **Core path:** not covered in the Essentials. Used in [ML7.3 PCA](../../ml/unsupervised.md#ml73-pca-the-directions-of-greatest-spread): a covariance matrix is symmetric, which is why its principal directions are perpendicular.
 </div>
 
 General matrices can be badly behaved:
@@ -166,6 +168,10 @@ Why $1/\sqrt{\lambda_i}$: walking along $\vv q_1$ means $y_2 = 0$, so the equati
 For our example, $3y_1^2 + y_2^2 = 1$ is an ellipse with semi-axis $\frac{1}{\sqrt3} \approx 0.58$ along the diagonal and $1$ along the anti-diagonal.
 
 Quadratic forms are what you get from the second-order Taylor expansion of any function ([Hessian](../multivariable/hessian.md)). So this is the local shape of every loss surface.
+
+The figure previews the next two sections as well: the signs of the eigenvalues decide the shape (§3), and on the unit circle the form is largest and smallest along the eigenvectors (§4).
+
+<div class="fig" data-fig="mid-la-quadratic-form"></div>
 
 ## 3. Positive definite matrices
 
