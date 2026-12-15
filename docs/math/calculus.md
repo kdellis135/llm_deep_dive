@@ -1,13 +1,12 @@
 ---
 seo_title: "Calculus & Matrix Calculus for Deep Learning"
 description: "Derivatives, the chain rule with proof, gradients, Jacobians and vector-Jacobian products, and every matrix-calculus identity a Transformer needs, including softmax and cross-entropy."
+level: optional
 ---
 
 # 2. Calculus & Matrix Calculus
 
 !!! abstract "In this chapter"
-    **Prerequisites:** [Ch. 1](linear-algebra.md) (vectors, matrices, dot products, transpose). No prior calculus is assumed: we start from slopes.
-
     **You will learn:**
 
     - derivatives as "best linear approximations", from the definition up
@@ -19,6 +18,16 @@ description: "Derivatives, the chain rule with proof, gradients, Jacobians and v
     - numerical gradient checking, and just enough integration for probability
 
     **Why it matters:** training = following gradients. Backpropagation (Ch. 7) is *nothing but* the chain rule applied to a computation graph, organized as vector–Jacobian products. If you know this chapter, you can derive the gradient of any layer by hand.
+
+!!! prereq "Before you start"
+    This chapter is **optional depth**. The calculus the LLM chapters need is in two short core lessons. Do those first:
+
+    - [M4. Derivatives & the Chain Rule](../essentials/derivatives.md): the derivative as a slope, the rules, the chain rule, backprop by hand on a small graph.
+    - [M5. Gradients & Gradient Descent](../essentials/gradients.md): partial derivatives, the gradient, gradient descent, a first look at the Jacobian.
+
+    The softmax + cross-entropy gradient $\mathbf p - \mathbf y$ is also in the core path, without matrix calculus: [M8.6](../essentials/information.md#m86-the-gradient-that-trains-every-llm-mathbfp-mathbfy). Use this chapter when you want the proofs, or when a later chapter links to one of its sections.
+
+    It assumes vectors, matrices, dot products and the transpose ([Ch. 1](linear-algebra.md), or just M2 and M3), and no prior calculus: it starts from slopes.
 
 !!! watch "Watch"
     3Blue1Brown, *Essence of Calculus*. Start with [Visualizing the chain rule and product rule](https://www.youtube.com/watch?v=YG15m2VwSjA).
@@ -402,6 +411,10 @@ Which direction gives the fastest increase?
     $$
     \mathbf{J} = \begin{pmatrix}\partial(xy)/\partial x & \partial(xy)/\partial y\\ \partial(x+y)/\partial x & \partial(x+y)/\partial y\end{pmatrix} = \begin{pmatrix}y & x\\ 1 & 1\end{pmatrix}.
     $$
+
+See the approximation $\mathbf{f}(\mathbf{x}+\mathbf{h}) \approx \mathbf{f}(\mathbf{x}) + \mathbf{J}\mathbf{h}$ happen: zoom in on a curved map and its effect on a tiny square becomes the linear map $\mathbf{J}$.
+
+<div class="fig" data-fig="c2-jacobian"></div>
 
 One picture covers every case:
 
@@ -793,6 +806,10 @@ $$
     | $1 + 0.1$ (linear) | $1.1$ | $0.0052$ |
     | $1 + 0.1 + \frac12(0.1)^2$ (quadratic) | $1.105$ | $0.00017$ |
 
+Each extra term hugs the curve over a wider range, and near the point the error shrinks faster:
+
+<div class="fig" data-fig="c2-taylor"></div>
+
 What the sign of $f''$ says:
 
 | $f''(x)$ | Shape near $x$ | Example |
@@ -924,6 +941,10 @@ print(torch.allclose(W.grad, numerical_grad(f, W.detach()), atol=1e-8))  # True
     - In `float32`, each $f$ value carries rounding error of size $\epsilon\approx10^{-7}$.
     - Dividing by $h$ blows that up to $\epsilon/h$, which swamps the $O(h^2)$ accuracy.
     - PyTorch ships `torch.autograd.gradcheck` for exactly this job.
+
+The two errors pull in opposite directions: shrinking $h$ cuts the truncation error but grows the rounding error. The best $h$ sits where they cross:
+
+<div class="fig" data-fig="c2-gradcheck"></div>
 
 ---
 
