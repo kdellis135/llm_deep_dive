@@ -2,7 +2,8 @@
  * information theory, discrete math, further topics). See AUTHORING.md §5.
  *   Phase 5  mid-pr-birthday   Plotly   collisions among N equally likely values: likely after about √N draws
  *            mid-pr-balance    Plotly   the expectation is the balance point of the PMF; σ measures the spread
- *   Phase 6  mid-st-ci-coverage Plotly  100 experiments, 100 intervals: "95%" is the success rate of the procedure  */
+ *   Phase 6  mid-st-ci-coverage Plotly  100 experiments, 100 intervals: "95%" is the success rate of the procedure
+ *   Phase 7  mid-op-kkt-ball   JSXGraph projection onto the unit disk: an inequality is inactive (λ = 0) or active (−∇f = λ∇g)  */
 (function () {
   "use strict";
   if (!window.Figs) return;
@@ -200,6 +201,60 @@
       F.button(c, "Run 100 new experiments", function () { seed++; est = simulate(); draw(true); }).className = "primary";
       ro = F.readout();
       return draw(true);
+    }
+  });
+
+  /* ============================================================ Phase 7 · Optimization */
+
+  Figs.define("mid-op-kkt-ball", {
+    title: "An inequality constraint is either inactive (λ = 0) or active, pushing back with λ ≥ 0",
+    libs: ["jsxgraph"],
+    hint: "Minimize ‖x − a‖² subject to ‖x‖ ≤ 1: find the allowed point closest to a. Drag the orange point a. Inside the green disk the answer is a itself and the constraint is inactive (λ = 0). Outside, the answer x* is a pulled back onto the circle, the constraint is active, and at x* the two gradients line up: −∇f (toward a) is λ times ∇g (straight out), with λ = ‖a‖ − 1 ≥ 0. Reading a as a gradient vector, this is exactly gradient clipping at norm 1.",
+    render: function (F) {
+      var t = F.t;
+      var stage = F.stage(380);
+      stage.style.maxWidth = "620px"; stage.style.margin = "0 auto";
+      var b = F.board(stage, { boundingbox: [-2.9, 2.3, 2.9, -2.3] });
+      function ink(color, width, more) {
+        var o = { strokeColor: color, highlightStrokeColor: color, strokeWidth: width || 2, highlight: false, fixed: true }, k;
+        for (k in (more || {})) o[k] = more[k];
+        return o;
+      }
+      b.create("circle", [[0, 0], 1], ink(t.c.green, 2, { fillColor: t.c.green, fillOpacity: 0.16, highlightFillOpacity: 0.16 }));
+      b.create("text", [-0.8, 0.42, "‖x‖ ≤ 1"], { fontSize: 13, strokeColor: t.c.green, fixed: true, highlight: false });
+      var A = b.create("point", [2.0, 1.2], { name: "a", size: 6, layer: 10, fillColor: t.c.orange, strokeColor: t.c.orange, highlightFillColor: t.c.orange,
+        highlightStrokeColor: t.c.orange, showInfobox: false, label: { offset: [10, 10], fontSize: 15, strokeColor: t.c.orange, highlight: false } });
+      function na() { return Math.sqrt(A.X() * A.X() + A.Y() * A.Y()); }
+      function act() { return na() > 1; }
+      function sx() { return act() ? A.X() / na() : A.X(); }
+      function sy() { return act() ? A.Y() / na() : A.Y(); }
+      // a level set of f = ‖x − a‖² through x*: the circle around a that just touches the disk
+      b.create("circle", [A, function () { return act() ? na() - 1 : 0.0001; }], ink(t.muted, 1.2, { dash: 2, fillOpacity: 0 }));
+      // −½∇f(x*) = a − x* (runs from x* to a) and ½∇g(x*) = x* (unit length, straight out)
+      b.create("segment", [[sx, sy], [function () { return A.X(); }, function () { return A.Y(); }]],
+        ink(t.c.orange, 3, { lastArrow: { type: 2, size: 5 }, visible: true }));
+      b.create("segment", [[sx, sy], [function () { return sx() * (act() ? 1.6 : 1); }, function () { return sy() * (act() ? 1.6 : 1); }]],
+        ink(t.c.purple, 3, { lastArrow: { type: 2, size: 5 }, dash: 0 }));
+      b.create("text", [function () { return sx() * 1.6 + 0.08; }, function () { return sy() * 1.6 - 0.12; }, function () { return act() ? "∇g" : ""; }],
+        { fontSize: 14, strokeColor: t.c.purple, fixed: true, highlight: false });
+      b.create("text", [function () { return (sx() + A.X()) / 2 - 0.1; }, function () { return (sy() + A.Y()) / 2 + 0.2; }, function () { return act() ? "−∇f" : ""; }],
+        { fontSize: 14, strokeColor: t.c.orange, fixed: true, highlight: false });
+      b.create("point", [sx, sy], { name: "x*", size: 5, fixed: true, fillColor: t.fg, strokeColor: t.fg, showInfobox: false,
+        label: { offset: [-26, -14], fontSize: 15, strokeColor: t.fg, highlight: false } });
+      var ro = F.readout();
+      function upd() {
+        var n = na(), lam = act() ? n - 1 : 0;
+        var head = "a = (" + F.fmt(A.X(), 2) + ", " + F.fmt(A.Y(), 2) + "),  ‖a‖ = " + F.fmt(n, 2);
+        if (!act()) {
+          ro.set(head + " ≤ 1:  the constraint is INACTIVE.  x* = a,  λ = 0,  g(x*) = " + F.fmt(n * n - 1, 2) + " < 0" +
+            "\ncomplementary slackness: λ·g(x*) = 0 · " + F.fmt(n * n - 1, 2) + " = 0.   (Clipping leaves a vector this short alone.)");
+        } else {
+          ro.set(head + " > 1:  the constraint is ACTIVE.  x* = a/‖a‖ = (" + F.fmt(sx(), 2) + ", " + F.fmt(sy(), 2) + "),  g(x*) = 0" +
+            "\nstationarity: −∇f(x*) = 2(a − x*) = λ·∇g(x*) = λ·2x*  with  λ = ‖a‖ − 1 = " + F.fmt(lam, 2) + " ≥ 0.  (Clipping: ×1/" + F.fmt(n, 2) + ")");
+        }
+      }
+      b.on("update", upd);
+      upd();
     }
   });
 })();

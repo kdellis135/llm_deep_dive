@@ -9,6 +9,8 @@ level: optional
 **Phase 7 · Lesson 2** · ⏱ ~4 hours · Needs: [Convexity and Jensen](convexity.md), [The Hessian](../multivariable/hessian.md), [Limit theorems](../probability/limit-theorems.md) (for SGD)
 
 :material-youtube: **MIT lectures:** 18.065 [L22 Gradient descent](https://www.youtube.com/watch?v=AeRwohPuUHQ) · [L23 Momentum](https://www.youtube.com/watch?v=wrEcHhoJxjM) · [L25 SGD](https://www.youtube.com/watch?v=k3AiUhwHQ28)
+
+:material-map-marker-path: **Core path:** [M5.3–M5.6](../../essentials/gradients.md#m53-gradient-descent) cover gradient descent, the learning rate, SGD and momentum and Adam, without proofs. [Math Reference Ch. 5](../../math/optimization.md) proves the same results in the site's step-by-step style.
 </div>
 
 Gradient descent is the simplest optimization algorithm, and in its stochastic form it trains nearly every neural network.

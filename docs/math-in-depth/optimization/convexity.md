@@ -9,6 +9,8 @@ level: optional
 **Phase 7 · Lesson 1** · ⏱ ~3 hours · Needs: [The Hessian](../multivariable/hessian.md), [Symmetric matrices](../linear-algebra/spectral.md)
 
 :material-youtube: **MIT lectures:** 18.065 [L21 Minimizing a function step by step](https://www.youtube.com/watch?v=nvXRJIBOREc)
+
+:material-map-marker-path: **Core path:** not needed for it. Used later: the squared-error loss of linear regression is a convex bowl, so gradient descent finds its one minimum ([ML2](../../ml/linear-regression.md)); a neural network's loss is not convex, which is why training one takes the care of [Ch. 8](../../nn/training.md). Jensen's inequality (§5) is what proves that KL divergence ([M8.4](../../essentials/information.md#m84-kl-divergence-the-price-of-a-wrong-model)) is never negative.
 </div>
 
 Most optimization problems are hard. A function can have countless local minima, and no local method can tell whether a better one exists elsewhere.

@@ -9,6 +9,8 @@ level: optional
 **Phase 7 · Lesson 3** · ⏱ ~3 hours · Needs: [Lagrange multipliers](../multivariable/lagrange.md), [Convexity and Jensen](convexity.md)
 
 :material-youtube: **MIT lectures:** 18.065 [L11 Minimizing ‖x‖ subject to Ax = b](https://www.youtube.com/watch?v=MuEW9pG9oxE) · [L24 Linear programming and duality](https://www.youtube.com/watch?v=feb9j65Iz4w) · 18.02 [L13 Lagrange multipliers](https://www.youtube.com/watch?v=15HVevXRsBA)
+
+:material-map-marker-path: **Core path:** not needed for it. Used later: gradient clipping, the projection at the end of §2, is in every LLM training loop ([Ch. 14](../../transformer/gpt.md); in full: [Math Reference §5.8](../../math/optimization.md#58-gradient-clipping)). RLHF's "reward minus $\beta$ times KL" ([Ch. 21 §21.4](../../frontier/post-training.md#214-the-rlhf-objective-and-its-optimal-policy)) is the Lagrangian form of "maximize reward within a KL budget".
 </div>
 
 Lagrange multipliers handle equality constraints. Real problems also have **inequalities**:
@@ -105,6 +107,10 @@ The next example does exactly this, with one constraint and two cases.
     - If $\norm{\vv a} > 1$: the constraint must be active, $\norm{\vv x} = 1$, so $1 + \lambda = \norm{\vv a}$ and $\vv x = \vv a/\norm{\vv a}$, with $\lambda = \norm{\vv a} - 1\geq0$. ✓ **Active**: we scale back to the sphere.
 
     This exact operation, "rescale if the norm is too big," is **gradient clipping**.
+
+Drag $\vv a$ in and out of the disk and watch the constraint switch between the two cases:
+
+<div class="fig" data-fig="mid-op-kkt-ball"></div>
 
 ## 3. The dual problem
 

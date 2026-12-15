@@ -20,6 +20,8 @@ description: "Phase 7 of a free math-for-ML course: convexity and Jensen's inequ
 
 **Time:** about 10–14 hours.
 
+**On the core path**, [M5. Gradients & Gradient Descent](../../essentials/gradients.md) covers gradient descent, SGD, momentum and Adam in pictures, and [Math Reference Ch. 5](../../math/optimization.md) has the convergence proofs. This phase is the course version, with convexity and constrained optimization.
+
 <div class="progress-list" markdown>
 
 1. [Convexity and Jensen](convexity.md): convex sets and functions, local = global, Jensen's inequality.
