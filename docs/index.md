@@ -59,7 +59,7 @@ The optional depth (Math Reference and Math in Depth) sits beside the path; page
 
 | Track | What you'll be able to do | Time |
 |---|---|---|
-| **[Start here](start/path.md)** | Follow the path, track your progress, run all the code | 30 min |
+| **[Start here](start/path.md)** | Follow the path, track your progress, run all the code; or [watch it instead](start/videos.md) | 30 min |
 | **[Math Essentials](essentials/index.md)** · M1–M8 | Read every formula on the site: vectors, matrices, derivatives, gradient descent, probability, cross-entropy | ~7 h |
 | **[ML Fundamentals](ml/index.md)** · ML1–ML7 | Train and evaluate models; diagnose overfitting; understand embeddings | ~6.5 h |
 | **II · Neural networks** · Ch. 6–9 | Build an autograd engine; derive backprop; explain initialization, normalization and residuals; train small language models | ~5 h |

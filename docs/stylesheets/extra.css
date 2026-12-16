@@ -260,3 +260,18 @@ mjx-container[display="true"] { margin: 1.1em 0 !important; }
 .md-typeset .path-stage > p:first-child { margin-bottom: .4rem; }
 .md-typeset .path-stage h3 { margin-top: .4rem; }
 .md-typeset .path-meta { font-size: .74rem; color: var(--md-default-fg-color--light); }
+.md-typeset .path-stage > h2 { margin-top: .4rem; }
+
+/* ---------- Video path (start/videos.md): tick boxes added by javascripts/progress.js ---------- */
+.md-typeset .video-list.has-ticks ul { list-style: none; }
+.md-typeset .video-list.has-ticks li { position: relative; margin-left: 0; padding-left: 1.6rem; }
+.md-typeset .video-list li > input.video-tick {
+  position: absolute; left: 0; top: .2em; width: 1rem; height: 1rem; margin: 0;
+  accent-color: #12a37f; cursor: pointer;
+}
+.md-typeset .video-list li.is-watched { color: var(--md-default-fg-color--light); }
+.md-typeset .video-list li.is-watched > a { text-decoration: line-through; text-decoration-color: #12a37f; }
+.md-typeset .video-list .video-extra,
+.md-typeset .video-list .video-repeat { font-size: .74rem; color: var(--md-default-fg-color--light); }
+.md-typeset .video-list .video-extra { margin-top: -.3rem; }
+.md-typeset .video-label { font-size: .74rem; margin-bottom: 0; color: var(--md-default-fg-color--light); }

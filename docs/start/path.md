@@ -13,6 +13,7 @@ time: "10 min"
     - **Tick pages off** with the "Mark as complete" button at the bottom of each page. Your progress is saved in this browser and shown below.
     - **Each stage ends with a checkpoint.** If you can do it, move on. If not, revisit the page that covers it.
     - **"Core" pages are the path. "Optional" sections and pages are depth**, for later or for when you're curious. You never need an optional section to follow a core page.
+    - **Rather watch than read?** [The Video Path](videos.md) is this same path as a watch list, with the same stages and checkpoints.
 
 <p class="progress-label">Your progress</p>
 <div class="progress-meter"><div></div></div>

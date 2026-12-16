@@ -121,6 +121,7 @@ nav:
   - Home: index.md
   - Start Here:
       - The Learning Path: start/path.md
+      - The Video Path: start/videos.md
       - Setup & How to Study: start/setup.md
       - Notation & Conventions: start/notation.md
   - "Math Essentials":

@@ -6,7 +6,7 @@ description: "The best videos, books, courses, papers and code for learning larg
 # Resources
 
 !!! abstract "How to use this page"
-    The authoritative sources this site builds on, grouped by type, with what each is best for. Every chapter also ends with its own references.
+    The authoritative sources this site builds on, grouped by type, with what each is best for. Every chapter also ends with its own references. For the videos in learning order, one by one, see [The Video Path](../start/videos.md).
 
 ## Video series
 
